@@ -2194,6 +2194,23 @@
         document.getElementById(role + "NewPass").value = "";
       }
     }
+
+    // تحويل أي رقم عربي إلى إنجليزي تلقائياً في كامل التطبيق
+function toEnglishNumbers(val) {
+  return String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+// مراقب تلقائي يحوّل الأرقام فور ظهورها أو تحديثها في الواجهة
+const numObserver = new MutationObserver(() => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (/[٠-٩]/.test(node.nodeValue)) {
+      node.nodeValue = toEnglishNumbers(node.nodeValue);
+    }
+  }
+});
+numObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   </script>
 </body>
 </html>
