@@ -1201,6 +1201,9 @@
     // ⚠️ ضع رابط Web App URL الخاص بك من Google Apps Script هنا:
     const API_URL = "https://script.google.com/macros/s/AKfycbx1RZk1XN4zrHB3XjcqQXFBSgz2Bogbc05Bka6QLftH-PPjafQH6qfR-dqH4_yhwu0z/exec";
 
+    const SESSION_STORAGE_KEY = "tahadi_alabtal_session_v1";
+    const VIEW_STORAGE_KEY = "tahadi_alabtal_view_v1";
+
     let selectedRole = null;
     let currentUser = null;
     let childDataCache = null;
@@ -1212,6 +1215,27 @@
     let currentSubscriptionPrice = "3000";
     let currentViewState = { view: "gate", role: null, tab: "home" };
     let isHandlingPopState = false;
+
+    function saveAppState() {
+      try {
+        if (currentUser && selectedRole) {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+            role: selectedRole,
+            user: currentUser
+          }));
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+        localStorage.setItem(VIEW_STORAGE_KEY, JSON.stringify(currentViewState));
+      } catch (e) {}
+    }
+
+    function clearAppState() {
+      try {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+        localStorage.removeItem(VIEW_STORAGE_KEY);
+      } catch (e) {}
+    }
 
     function formatDisplayDate(dateVal) {
       if (!dateVal) return "";
@@ -1234,6 +1258,7 @@
 
     function pushNavState(view, role = null, tab = "home") {
       currentViewState = { view, role, tab };
+      saveAppState();
       if (!isHandlingPopState) {
         try {
           history.pushState({ view, role, tab }, "");
@@ -1241,10 +1266,56 @@
       }
     }
 
-    window.addEventListener("load", () => {
+    window.addEventListener("load", async () => {
       try {
+        const savedSessionRaw = localStorage.getItem(SESSION_STORAGE_KEY);
+        const savedViewRaw = localStorage.getItem(VIEW_STORAGE_KEY);
+        const savedView = savedViewRaw ? JSON.parse(savedViewRaw) : null;
+
+        if (savedSessionRaw) {
+          const parsedSession = JSON.parse(savedSessionRaw);
+          if (parsedSession && parsedSession.user && parsedSession.role) {
+            selectedRole = parsedSession.role;
+            currentUser = parsedSession.user;
+            const targetTab = (savedView && savedView.role === selectedRole && savedView.tab) ? savedView.tab : "home";
+
+            document.getElementById("gateScreen").classList.add("hidden");
+            document.getElementById("loginScreen").classList.add("hidden");
+
+            if (selectedRole === "child") {
+              document.body.classList.remove("parent-mode");
+              document.getElementById("childApp").classList.remove("hidden");
+              switchChildTab(targetTab, true);
+              history.replaceState({ view: "child", role: "child", tab: targetTab }, "");
+              await refreshChildDashboard();
+              return;
+            } else if (selectedRole === "parent") {
+              document.body.classList.add("parent-mode");
+              document.getElementById("parentApp").classList.remove("hidden");
+              document.getElementById("parentNameDisplay").textContent = currentUser.username;
+              document.getElementById("parentFamilyCode").textContent = currentUser.familyCode || "";
+              document.getElementById("parentNewUser").value = currentUser.username;
+              updateSupportButtonUI(currentUser.isSubscribed, currentUser.supportWhatsapp);
+              switchParentTab(targetTab, true);
+              history.replaceState({ view: "parent", role: "parent", tab: targetTab }, "");
+              await refreshParentDashboard();
+              return;
+            }
+          }
+        }
+
+        if (savedView && savedView.view === "login" && savedView.role) {
+          openLogin(savedView.role, true);
+          history.replaceState({ view: "login", role: savedView.role, tab: "home" }, "");
+          return;
+        }
+
         history.replaceState({ view: "gate", role: null, tab: "home" }, "");
-      } catch (e) {}
+      } catch (e) {
+        try {
+          history.replaceState({ view: "gate", role: null, tab: "home" }, "");
+        } catch (err) {}
+      }
     });
 
     window.addEventListener("popstate", (event) => {
@@ -1378,6 +1449,7 @@
         pushNavState("login", role, "home");
       } else {
         currentViewState = { view: "login", role, tab: "home" };
+        saveAppState();
       }
     }
 
@@ -1389,6 +1461,7 @@
         pushNavState("gate", null, "home");
       } else {
         currentViewState = { view: "gate", role: null, tab: "home" };
+        saveAppState();
       }
     }
 
@@ -1407,10 +1480,12 @@
 
     function performLogout() {
       currentUser = null;
+      selectedRole = null;
       childDataCache = null;
       parentTasksCache = [];
       parentChildrenCache = [];
       currentSupportWhatsapp = "";
+      clearAppState();
       updateSupportButtonUI(false, "");
       cancelEditTask();
       document.getElementById("childApp").classList.add("hidden");
@@ -1534,6 +1609,7 @@
         pushNavState("child", "child", tab);
       } else {
         currentViewState = { view: "child", role: "child", tab };
+        saveAppState();
       }
       if (currentUser && ["home", "tasks", "history", "store"].includes(tab)) {
         refreshChildDashboard();
@@ -1754,6 +1830,7 @@
         pushNavState("parent", "parent", tab);
       } else {
         currentViewState = { view: "parent", role: "parent", tab };
+        saveAppState();
       }
       if (currentUser) {
         refreshParentDashboard();
@@ -1883,6 +1960,7 @@
         return;
       }
 
+      emptyMsg.classList.remove("hidden");
       emptyMsg.classList.add("hidden");
       container.classList.remove("hidden");
 
@@ -2191,6 +2269,7 @@
       showToast(res.message);
       if (res.success) {
         currentUser.username = newUsername;
+        saveAppState();
         document.getElementById(role + "NewPass").value = "";
       }
     }
