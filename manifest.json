@@ -1,0 +1,20 @@
+﻿{
+  "name": "تحدي الأبطال - مهام ومكافآت الأطفال",
+  "short_name": "تحدي الأبطال",
+  "description": "نظام المهام والمكافآت الذكي للأطفال والعائلة",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff3e0",
+  "theme_color": "#ff6f00",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

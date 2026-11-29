@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff9800" />
+  <title>تحدي الأبطال - تطبيق الأطفال والأبوين</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-child: linear-gradient(160deg, #e0f7fa 0%, #fffde7 50%, #fff3e0 100%);
+      --bg-parent: #f1f5f9;
+      --primary-child: #ff6f00;
+      --secondary-child: #0288d1;
+      --accent-gold: #ffc107;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --parent-dark: #0f172a;
+      --parent-teal: #0d9488;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --radius: 20px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-child);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    body.parent-mode {
+      background: var(--bg-parent);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+    }
+
+    /* شاشة البداية - اختيار الحساب */
+    .gate-screen {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--primary-child);
+      box-shadow: var(--shadow);
+      margin: 0 auto;
+      font-size: 14px;
+    }
+
+    .gate-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .gate-subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .role-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .role-card {
+      border: none;
+      border-radius: 26px;
+      padding: 26px 20px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-card:active {
+      transform: scale(0.97);
+    }
+
+    .role-card.child-card {
+      background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+      color: #fff;
+      border: 4px solid #ffe082;
+    }
+
+    .role-card.parent-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border: 4px solid #334155;
+    }
+
+    .role-icon {
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    .role-name {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .role-desc {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    /* البطاقات والحقول */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary-child);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--secondary-child);
+      color: #fff;
+    }
+
+    .btn-parent {
+      background: var(--parent-teal);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-child);
+      background: #fff;
+    }
+
+    /* عدادات النقاط والرصيد في الصفحة الرئيسية للطفل */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      border-radius: 22px;
+      padding: 16px;
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-points {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    }
+
+    .stat-balance {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      opacity: 0.95;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* بطاقة متجر المكافآت المميزة في رئيسية الطفل */
+    .store-hero-banner {
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f59e0b 100%);
+      border-radius: 24px;
+      padding: 18px;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px -6px rgba(124, 58, 237, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      border: 3px solid #fde68a;
+      transition: transform 0.18s ease;
+    }
+
+    .store-hero-banner:active {
+      transform: scale(0.98);
+    }
+
+    .store-hero-icon {
+      font-size: 46px;
+      background: rgba(255, 255, 255, 0.22);
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .store-hero-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .streak-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 2px solid #fdba74;
+      border-radius: 18px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* بطاقة المهمة */
+    .task-item {
+      border: 2px solid #f1f5f9;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item.locked-item {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.78;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .points-badge {
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-repeat {
+      font-size: 12px;
+      color: #0288d1;
+      background: #e0f2fe;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .tag-once {
+      font-size: 12px;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .tag-locked {
+      font-size: 12px;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip:active {
+      transform: scale(0.96);
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active.child-nav {
+      color: var(--primary-child);
+      background: #fff7ed;
+    }
+
+    .nav-btn.active.parent-nav {
+      color: var(--parent-teal);
+      background: #f0fdfa;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* تنبيهات */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    /* نافذة منبثقة لطيفة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 300;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 24px 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 3px solid #fde68a;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-Pending { background: #fef9c3; color: #854d0e; }
+    .status-Approved { background: #dcfce7; color: #166534; }
+    .status-Rejected { background: #fee2e2; color: #991b1b; }
+
+    .preview-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #22c55e;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0;
+      font-weight: 700;
+      color: #15803d;
+      text-align: center;
+    }
+
+    .otp-verify-box {
+      background: #f0fdfa;
+      border: 2px solid #5eead4;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-btn {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* صفحة الاشتراك والباقات */
+    .sub-status-card {
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .sub-status-card.active-sub {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border: 2px solid #99f6e4;
+    }
+
+    .sub-status-card.free-sub {
+      background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+      border: 2px solid #cbd5e1;
+    }
+
+    .plan-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+    }
+
+    .plan-card.vip-plan {
+      border: 3px solid #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+      position: relative;
+    }
+
+    .vip-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 12px;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .btn-vip {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #fff;
+      font-size: 15px;
+      padding: 13px 16px;
+      box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- نافذة رسالة متجر المكافآت للحساب المجاني -->
+  <div id="storeLockedModal" class="modal-backdrop hidden" onclick="closeStoreLockedModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-size:52px; margin-bottom:8px;">🎁✨</div>
+      <h3 style="margin:0 0 8px; color:#7c3aed;">متجر المكافآت الرائع</h3>
+      <p style="font-size:14px; line-height:1.7; color:#475569; margin:0 0 16px;">
+        يا بطل! متجر المكافآت والهدايا المميزة متاح حصرياً للعائلات المشتركة 🌟<br>
+        اطلب من بابا أو ماما تفعيل الاشتراك لتتمكن من استبدال نقاطك بهدايا ومكافآت رائعة!
+      </p>
+      <button class="btn btn-primary btn-block" onclick="closeStoreLockedModal()">حسناً، فهمت! 👍</button>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد تسجيل الخروج -->
+  <div id="logoutConfirmModal" class="modal-backdrop hidden" onclick="closeLogoutModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-size:48px; margin-bottom:8px;">🚪</div>
+      <h3 style="margin:0 0 8px; color:#0f172a;">تأكيد تسجيل الخروج</h3>
+      <p style="font-size:15px; line-height:1.7; color:#475569; margin:0 0 18px;">
+        هل انت متأكد من تسجيل الخروج؟
+      </p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-danger" style="flex:1;" onclick="confirmLogout()">نعم، خروج</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeLogoutModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 1. شاشة البداية: اختيار نوع الحساب -->
+    <div id="gateScreen" class="gate-screen">
+      <div class="hero-badge">⭐ نظام المهام والمكافآت الذكي</div>
+      <div>
+        <h1 class="gate-title">أهلاً بك في عالم الأبطال!</h1>
+        <p class="gate-subtitle">اختر نوع الحساب للمتابعة إلى صفحة تسجيل الدخول</p>
+      </div>
+
+      <div class="role-cards">
+        <button class="role-card child-card" onclick="openLogin('child')">
+          <span class="role-icon">🦁🚀</span>
+          <span class="role-name">حساب الطفل</span>
+          <span class="role-desc">أنجز مهامك، اجمع النقاط، وحوّلها إلى دينار عراقي</span>
+        </button>
+
+        <button class="role-card parent-card" onclick="openLogin('parent')">
+          <span class="role-icon">👨‍👩‍👧‍👦🛡️</span>
+          <span class="role-name">حساب الأبوين</span>
+          <span class="role-desc">أدر حسابات الأطفال، وراجع طلبات المهام والسحب</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. شاشة تسجيل الدخول (منفصلة لكل حساب) -->
+    <div id="loginScreen" class="hidden">
+      <div class="top-bar">
+        <button class="btn btn-ghost" onclick="backToGate()">⬅️ رجوع للبداية</button>
+        <span id="loginRoleBadge" class="points-badge">تسجيل الدخول</span>
+      </div>
+
+      <div class="card">
+        <h2 id="loginHeading" style="margin-top:0; text-align:center;">تسجيل الدخول</h2>
+        <div class="form-group">
+          <label id="loginUsernameLabel">اسم المستخدم</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="أدخل اسم المستخدم" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="أدخل كلمة المرور" />
+        </div>
+        <button class="btn btn-primary btn-block" id="loginSubmitBtn" onclick="handleLogin()">دخول</button>
+
+        <div id="parentRegisterBox" class="hidden" style="margin-top:16px; border-top:1px solid #e2e8f0; padding-top:14px;">
+          <p style="font-size:13px; color:#64748b; margin:0 0 10px;">ليس لديك حساب أبوين بعد؟ أنشئ حساباً جديداً (تجربة مجانية 7 أيام):</p>
+          <div id="parentRegStep1">
+            <div class="form-group">
+              <input type="text" id="regParentUser" class="form-control" placeholder="اسم مستخدم جديد للأبوين" />
+            </div>
+            <div class="form-group">
+              <input type="tel" id="regParentPhone" class="form-control" placeholder="رقم الهاتف واتساب (مثال: 07701234567)" />
+            </div>
+            <div class="form-group">
+              <input type="password" id="regParentPass" class="form-control" placeholder="كلمة مرور جديدة" />
+            </div>
+            <button class="btn btn-parent btn-block" id="sendOtpBtn" onclick="handleSendParentOtp()">إرسال رمز التحقق عبر واتساب 📲</button>
+          </div>
+
+          <div id="parentRegStep2" class="otp-verify-box hidden">
+            <p style="font-size:13px; color:#0f766e; font-weight:700; margin:0 0 8px;">
+              تم إرسال رمز التحقق عبر واتساب إلى الرقم: <span id="otpTargetPhoneDisplay" dir="ltr"></span>
+            </p>
+            <div class="form-group">
+              <input type="text" id="regParentOtpCode" class="form-control" inputmode="numeric" maxlength="6" placeholder="أدخل رمز التحقق (OTP)" style="text-align:center; letter-spacing:4px; font-weight:800; font-size:18px;" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-success" style="flex:2;" id="verifyOtpBtn" onclick="handleRegisterParent()">تأكيد الرمز وإنشاء الحساب ✅</button>
+              <button class="btn btn-ghost" style="flex:1;" onclick="resetParentOtpStep()">تعديل الرقم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. واجهة حساب الطفل -->
+    <div id="childApp" class="hidden">
+      <div class="top-bar">
+        <div class="user-pill">
+          <span id="childAvatar" style="font-size:22px;">🦁</span>
+          <span id="childNameDisplay">البطل</span>
+          <span id="childStreakPill" class="points-badge hidden">🔥 0</span>
+        </div>
+        <button class="btn btn-ghost" onclick="logout()">خروج</button>
+      </div>
+
+      <!-- تبويب الرئيسية -->
+      <div id="childTab-home">
+        <div class="stats-grid">
+          <div class="stat-box stat-points">
+            <div class="stat-label">🌟 مجموع النقاط</div>
+            <div class="stat-value" id="childPointsVal">0</div>
+          </div>
+          <div class="stat-box stat-balance">
+            <div class="stat-label">💵 الرصيد المالي</div>
+            <div class="stat-value" id="childBalanceVal">0 د.ع</div>
+          </div>
+        </div>
+
+        <!-- شريط الالتزام الأسبوعي (يظهر للمشتركين) -->
+        <div id="childStreakBanner" class="streak-banner hidden">
+          <div>
+            <div style="font-weight:800; font-size:14px; color:#9a3412;">🔥 تحدي الالتزام الأسبوعي (7 أيام متواصلة)</div>
+            <div style="font-size:12px; color:#c2410c;" id="childStreakText">أكمل 7 أيام متتالية لتحصل على مكافأة إضافية!</div>
+          </div>
+          <span class="points-badge" id="childStreakCountBadge">0 / 7</span>
+        </div>
+
+        <!-- بطاقة متجر المكافآت المميزة في الصفحة الرئيسية -->
+        <div class="store-hero-banner" onclick="openChildRewardsStore()">
+          <div style="text-align:right;">
+            <span class="store-hero-badge">✨ استبدل نقاطك بهدايا</span>
+            <div style="font-size:20px; font-weight:800; margin-bottom:3px;">متجر المكافآت</div>
+            <div style="font-size:12px; opacity:0.95;">اكتشف الهدايا والمكافآت التي جهّزها لك الأهل!</div>
+          </div>
+          <div class="store-hero-icon">🎁</div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🎯 كيف تكسب وتستفيد؟</h3>
+          <p style="font-size:14px; line-height:1.7; color:#475569; margin:0 0 12px;">
+            • نفّذ مهامك اليومية واضغط <b>إنجاز</b> ليوافق عليها الأهل وتضاف نقاطك.<br>
+            • كل <b>100 نقطة = 250 دينار عراقي</b> (أقل تحويل <b>200 نقطة</b>).<br>
+            • أقل مبلغ لطلب سحب الأموال هو <b>1,000 دينار عراقي</b>.
+          </p>
+          <div class="quick-grid">
+            <div class="quick-btn" onclick="switchChildTab('tasks')">📋 المهام اليومية</div>
+            <div class="quick-btn" onclick="switchChildTab('convert')">🔄 تحويل النقاط</div>
+            <div class="quick-btn" onclick="switchChildTab('withdraw')">💰 سحب الأموال</div>
+            <div class="quick-btn" onclick="switchChildTab('history')">📜 سجل الحركات</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويب متجر المكافآت للطفل -->
+      <div id="childTab-store" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">🎁 متجر المكافآت</h3>
+            <span class="points-badge">نقاطك: <span id="storeChildPts">0</span></span>
+          </div>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">اختر المكافأة التي تحبها واستبدلها بنقاطك مباشرة!</p>
+          <div id="childStoreList">جاري تحميل المكافآت...</div>
+        </div>
+      </div>
+
+      <!-- تبويب المهام اليومية -->
+      <div id="childTab-tasks" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">📋 المهام اليومية</h3>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">المهام المميزة بـ (قابلة للتكرار) يمكن إرسالها أكثر من مرة في اليوم، والبقية مرة واحدة يومياً.</p>
+          <div id="childTasksList">جاري تحميل المهام...</div>
+        </div>
+      </div>
+
+      <!-- تبويب تحويل النقاط -->
+      <div id="childTab-convert" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">🔄 تحويل النقاط إلى رصيد مالي</h3>
+          <p style="font-size:13px; color:#64748b;">نقاطك الحالية: <b id="convertAvailablePts">0</b> نقطة | الحد الأدنى: <b>200 نقطة</b> (كل 100 نقطة = 250 دينار)</p>
+          <div class="form-group">
+            <label>عدد النقاط المراد تحويلها</label>
+            <input type="number" id="convertPointsInput" class="form-control" min="200" step="10" placeholder="مثال: 200 أو جميع نقاطك" oninput="updateConvertPreview()" />
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="fillAllPoints()">تحويل جميع النقاط</button>
+          </div>
+          <div class="preview-box" id="convertPreview">المبلغ الناتج: 0 دينار عراقي</div>
+          <button class="btn btn-success btn-block" onclick="handleConvertPoints()">تأكيد التحويل الآن</button>
+        </div>
+      </div>
+
+      <!-- تبويب سحب الأموال -->
+      <div id="childTab-withdraw" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">💰 طلب سحب الأموال</h3>
+          <p style="font-size:13px; color:#64748b;">رصيدك الحالي: <b id="withdrawAvailableBal">0</b> دينار | أقل مبلغ للسحب: <b>1,000 دينار</b></p>
+          <div class="form-group">
+            <label>المبلغ المراد سحبه (بالدينار العراقي)</label>
+            <input type="number" id="withdrawAmountInput" class="form-control" min="1000" step="250" placeholder="أدخل المبلغ (1000 فأكثر)" />
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="fillAllBalance()">سحب كامل الرصيد</button>
+          </div>
+          <button class="btn btn-secondary btn-block" onclick="handleWithdrawRequest()">إرسال طلب السحب للأبوين</button>
+        </div>
+      </div>
+
+      <!-- تبويب الحركات -->
+      <div id="childTab-history" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">📜 سجل الحركات</h3>
+          <div id="childTransactionsList">لا توجد حركات بعد.</div>
+        </div>
+      </div>
+
+      <!-- شريط التنقل السفلي للطفل -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active child-nav" data-ctab="home" onclick="switchChildTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
+        <button class="nav-btn child-nav" data-ctab="tasks" onclick="switchChildTab('tasks')"><span class="nav-icon">⭐</span>المهام</button>
+        <button class="nav-btn child-nav" data-ctab="convert" onclick="switchChildTab('convert')"><span class="nav-icon">🔄</span>تحويل</button>
+        <button class="nav-btn child-nav" data-ctab="withdraw" onclick="switchChildTab('withdraw')"><span class="nav-icon">💵</span>سحب</button>
+        <button class="nav-btn child-nav" data-ctab="history" onclick="switchChildTab('history')"><span class="nav-icon">📜</span>الحركات</button>
+      </nav>
+    </div>
+
+    <!-- 4. واجهة حساب الأبوين -->
+    <div id="parentApp" class="hidden">
+      <div class="top-bar">
+        <div class="user-pill">
+          <span>👨‍👩‍👧‍👦</span>
+          <span id="parentNameDisplay">الأبوين</span>
+          <span id="parentFamilyCode" class="tag-once"></span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="supportWhatsappBtn" class="btn btn-whatsapp hidden" onclick="openSupportWhatsapp()">💬 الدعم</button>
+          <button class="btn btn-ghost" onclick="logout()">خروج</button>
+        </div>
+      </div>
+
+      <!-- الرئيسية للأبوين -->
+      <div id="parentTab-home">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="margin:0;">📊 نظرة عامة على العائلة</h3>
+            <span class="points-badge" id="familyChildrenCounter">0 / 1</span>
+          </div>
+          <p style="font-size:14px; color:#475569; margin-top:0;">
+            من هنا يمكنك متابعة نقاط وأرصدة الأطفال، إضافة طفل جديد، وإدارة مهام العائلة.
+          </p>
+          <div id="parentChildrenSummary">جاري التحميل...</div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0;">➕ إضافة حساب طفل جديد</h4>
+          <div class="form-group">
+            <label>اسم الطفل</label>
+            <input type="text" id="newChildName" class="form-control" placeholder="مثال: علي" />
+          </div>
+          <div class="form-group">
+            <label>اسم المستخدم للطفل</label>
+            <input type="text" id="newChildUser" class="form-control" placeholder="مثال: ali2026" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور للطفل</label>
+            <input type="text" id="newChildPass" class="form-control" placeholder="أدخل كلمة مرور" />
+          </div>
+          <div class="form-group">
+            <label>رمز الطفل (Avatar)</label>
+            <select id="newChildAvatar" class="form-control">
+              <option value="🦁">🦁 أسد شجاع</option>
+              <option value="🚀">🚀 رائد فضاء</option>
+              <option value="🦄">🦄 وحيد القرن</option>
+              <option value="🦖">🦖 ديناصور لطيف</option>
+              <option value="👑">👑 أميرة النجوم</option>
+            </select>
+          </div>
+          <button class="btn btn-parent btn-block" onclick="handleAddChild()">إضافة الطفل وربطه بالحساب</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h4 style="margin:0;" id="taskFormHeading">📝 إضافة مهام العائلة</h4>
+            <span class="points-badge" id="familyTasksCounter">0 / 1</span>
+          </div>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">اقتراحات سريعة للتعبئة (يمكنك تعديلها قبل الحفظ):</p>
+          <div class="preset-chips">
+            <button type="button" class="preset-chip" onclick="fillPresetTask('إنجاز الواجب المنزلي بالكامل قبل العاشرة مساءً', 150, false)">+ الواجب المنزلي (150)</button>
+            <button type="button" class="preset-chip" onclick="fillPresetTask('سماع كلام الأهل والالتزام بالتوجيهات', 30, false)">+ سماع كلام الأهل (30)</button>
+            <button type="button" class="preset-chip" onclick="fillPresetTask('إنجاز عمل بسيط يكلف به', 20, true)">+ عمل بسيط (20 🔁)</button>
+            <button type="button" class="preset-chip" onclick="fillPresetTask('الحصول على علامة كاملة في الامتحان اليومي', 50, true)">+ امتحان يومي (50 🔁)</button>
+          </div>
+
+          <input type="hidden" id="editingTaskId" value="" />
+          <div class="form-group">
+            <label>عنوان المهمة</label>
+            <input type="text" id="newTaskTitle" class="form-control" placeholder="اكتب عنوان المهمة هنا" />
+          </div>
+          <div class="form-group">
+            <label>عدد النقاط</label>
+            <input type="number" id="newTaskPoints" class="form-control" placeholder="مثال: 30" />
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="newTaskRepeatable" /> يمكن إرسالها أكثر من مرة في اليوم الواحد</label>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" style="flex:1;" id="saveTaskBtn" onclick="handleSaveTask()">إضافة المهمة</button>
+            <button class="btn btn-ghost hidden" id="cancelEditTaskBtn" onclick="cancelEditTask()">إلغاء التعديل</button>
+          </div>
+          <div id="parentTasksManageList" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- إدارة متجر المكافآت للأبوين (للمشتركين) -->
+        <div class="card" id="parentRewardsStoreCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h4 style="margin:0;">🎁 متجر مكافآت العائلة</h4>
+            <span class="points-badge" id="familyRewardsCounter">0 / 10</span>
+          </div>
+          <div id="rewardsStoreLockedNotice" class="hidden" style="background:#fef3c7; color:#92400e; padding:12px; border-radius:14px; font-size:13px; font-weight:700;">
+            🔒 متجر المكافآت ميزة حصرية للمشتركين. فعّل اشتراكك لإضافة حتى 10 مكافآت رائعة لأطفالك!
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="switchParentTab('subscription')">👑 عرض باقات الاشتراك</button>
+            </div>
+          </div>
+          <div id="rewardsStoreEditorBox">
+            <p style="font-size:12px; color:#64748b; margin-top:0;">أضف مكافآت غير مالية ليشتريها أطفالك بنقاطهم:</p>
+            <div class="preset-chips">
+              <button type="button" class="preset-chip" onclick="fillPresetReward('ساعة ألعاب إلكترونية إضافية', 150, '🎮')">+ ساعة ألعاب (150)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('نزهة أو رحلة ممتعة في نهاية الأسبوع', 300, '🎡')">+ نزهة ممتعة (300)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('وجبة مفضلة أو آيس كريم', 100, '🍦')">+ وجبة مفضلة (100)</button>
+            </div>
+            <div class="form-group">
+              <label>اسم المكافأة</label>
+              <input type="text" id="newRewardTitle" class="form-control" placeholder="مثال: ساعة لعب إضافية" />
+            </div>
+            <div class="form-group">
+              <label>سعر المكافأة بالنقاط</label>
+              <input type="number" id="newRewardPoints" class="form-control" placeholder="مثال: 150" />
+            </div>
+            <div class="form-group">
+              <label>أيقونة المكافأة</label>
+              <select id="newRewardIcon" class="form-control">
+                <option value="🎁">🎁 هدية مفاجئة</option>
+                <option value="🎮">🎮 ألعاب إلكترونية</option>
+                <option value="🍦">🍦 حلوى أو وجبة</option>
+                <option value="🎡">🎡 نزهة أو رحلة</option>
+                <option value="⚽">⚽ لعبة أو كرة</option>
+                <option value="📱">📱 وقت إضافي للشاشة</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="handleAddReward()">إضافة المكافأة للمتجر</button>
+            <div id="parentRewardsList" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- طلبات إنجاز المهام -->
+      <div id="parentTab-tasks" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">✅ طلبات إنجاز المهام</h3>
+          <div id="pendingTasksList">لا توجد طلبات معلقة حالياً.</div>
+        </div>
+      </div>
+
+      <!-- طلبات سحب الأموال -->
+      <div id="parentTab-withdraws" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">💸 طلبات سحب الأموال</h3>
+          <div id="pendingWithdrawsList">لا توجد طلبات سحب معلقة حالياً.</div>
+        </div>
+      </div>
+
+      <!-- صفحة الاشتراك والباقات للأبوين -->
+      <div id="parentTab-subscription" class="hidden">
+        <div id="parentSubStatusCard" class="sub-status-card free-sub">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-size:12px; opacity:0.85;">حالة اشتراك العائلة الحالية</div>
+              <div id="subCurrentPlanTitle" style="font-size:18px; font-weight:800; margin-top:2px;">الباقة الأساسية (مجاناً)</div>
+            </div>
+            <span id="subStatusBadge" class="points-badge">غير مشترك</span>
+          </div>
+          <div id="subExpiryText" style="font-size:13px; margin-top:8px; opacity:0.95;">
+            اشترك الآن لتفعيل جميع ميزات العائلة بلا قيود.
+          </div>
+        </div>
+
+        <!-- باقة الأبطال بلس (VIP) -->
+        <div class="plan-card vip-plan">
+          <span class="vip-ribbon">👑 الباقة الموصى بها للعائلات</span>
+          <h3 style="margin:0; font-size:20px; color:#0f172a;">باقة الأبطال بلس (VIP)</h3>
+          <div class="plan-price"><span id="vipPlanPriceDisplay" style="font-size:24px; font-weight:800; color:#ea580c;">3,000</span> <span>دينار عراقي / شهرياً</span></div>
+          <ul class="plan-features">
+            <li>✅ إضافة حتى <b>12 حساب طفل</b> في نفس العائلة</li>
+            <li>✅ إضافة حتى <b>10 مهام مخصصة</b> خاصة بعائلتك</li>
+            <li>✅ تفعيل <b>متجر المكافآت والهدايا</b> (حتى 10 مكافآت)</li>
+            <li>✅ تفعيل <b>مكافأة الالتزام الأسبوعي</b> (7 أيام متواصلة)</li>
+            <li>✅ عرض آخر <b>10 حركات</b> في سجل كل طفل</li>
+            <li>✅ <b>دعم فني مباشر عبر واتساب</b> على مدار الساعة</li>
+          </ul>
+          <button type="button" class="btn btn-vip btn-block" id="subscribeNowBtn" onclick="subscribeViaWhatsapp()">
+            👑 اشترك الآن عبر واتساب
+          </button>
+        </div>
+
+        <!-- الباقة الأساسية المجانية -->
+        <div class="plan-card">
+          <h3 style="margin:0; font-size:18px; color:#334155;">الباقة الأساسية</h3>
+          <div class="plan-price" style="font-size:20px; color:#16a34a;">مجاناً <span>للأبد</span></div>
+          <ul class="plan-features">
+            <li>✔️ حساب <b>طفل واحد (1)</b> فقط</li>
+            <li>✔️ جميع المهام اليومية العامة متاحة</li>
+            <li>✔️ إضافة <b>مهمة واحدة (1)</b> مخصصة للعائلة</li>
+            <li>✔️ تحويل النقاط إلى دينار وطلب سحب الأموال</li>
+            <li>🔒 متجر المكافآت والهدايا (مقفل)</li>
+            <li>🔒 مكافأة الالتزام الأسبوعي (مقفلة)</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-block" disabled id="freePlanStatusBtn">
+            الباقة الأساسية
+          </button>
+        </div>
+      </div>
+
+      <!-- إعدادات الأبوين والأطفال -->
+      <div id="parentTab-settings" class="hidden">
+        <div class="card" id="parentStreakSettingCard">
+          <h3 style="margin-top:0;">🔥 مكافأة الالتزام الأسبوعي (7 أيام متواصلة)</h3>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">
+            عندما ينجز الطفل مهامه 7 أيام متتالية دون انقطاع، يحصل تلقائياً على هذه النقاط الإضافية:
+          </p>
+          <div id="streakLockedNotice" class="hidden" style="background:#fef3c7; color:#92400e; padding:12px; border-radius:14px; font-size:13px; font-weight:700;">
+            🔒 ميزة مكافأة الالتزام الأسبوعي متاحة لحسابات المشتركين فقط.
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="switchParentTab('subscription')">👑 عرض باقات الاشتراك</button>
+            </div>
+          </div>
+          <div id="streakEditorBox">
+            <div class="form-group">
+              <label>عدد نقاط المكافأة الأسبوعية</label>
+              <input type="number" id="parentStreakBonusInput" class="form-control" min="1" placeholder="مثال: 100" />
+            </div>
+            <button class="btn btn-primary btn-block" onclick="handleUpdateStreakBonus()">حفظ نقاط المكافأة الأسبوعية</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">⚙️ إعدادات حساب الأبوين</h3>
+          <div class="form-group">
+            <label>اسم المستخدم الجديد</label>
+            <input type="text" id="parentNewUser" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="parentNewPass" class="form-control" />
+          </div>
+          <button class="btn btn-parent btn-block" onclick="handleUpdateCredentials('parent')">حفظ بيانات الدخول</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🧒 تعديل بيانات وحسابات الأطفال</h3>
+          <div id="editChildEmptyMsg" style="color:#64748b; font-size:13px;">لا يوجد أطفال مسجلون حالياً.</div>
+          <div id="editChildFormContainer" class="hidden">
+            <div class="form-group">
+              <label>اختر الطفل</label>
+              <select id="editChildSelect" class="form-control" onchange="populateChildEditForm()"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم الطفل</label>
+              <input type="text" id="editChildName" class="form-control" placeholder="اسم الطفل" />
+            </div>
+            <div class="form-group">
+              <label>رمز الطفل (Avatar)</label>
+              <select id="editChildAvatar" class="form-control">
+                <option value="🦁">🦁 أسد شجاع</option>
+                <option value="🚀">🚀 رائد فضاء</option>
+                <option value="🦄">🦄 وحيد القرن</option>
+                <option value="🦖">🦖 ديناصور لطيف</option>
+                <option value="👑">👑 أميرة النجوم</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>اسم المستخدم للطفل</label>
+              <input type="text" id="editChildUsername" class="form-control" placeholder="اسم المستخدم" />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور الجديدة (اتركها فارغة للإبقاء على الحالية)</label>
+              <input type="text" id="editChildPassword" class="form-control" placeholder="أدخل كلمة مرور جديدة أو اتركها فارغة" />
+            </div>
+            <button class="btn btn-secondary btn-block" onclick="handleUpdateChildProfile()">حفظ بيانات الطفل</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active parent-nav" data-ptab="home" onclick="switchParentTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
+        <button class="nav-btn parent-nav" data-ptab="tasks" onclick="switchParentTab('tasks')"><span class="nav-icon">📋</span>طلبات المهام</button>
+        <button class="nav-btn parent-nav" data-ptab="withdraws" onclick="switchParentTab('withdraws')"><span class="nav-icon">💰</span>طلبات السحب</button>
+        <button class="nav-btn parent-nav" data-ptab="subscription" onclick="switchParentTab('subscription')"><span class="nav-icon">👑</span>الاشتراك</button>
+        <button class="nav-btn parent-nav" data-ptab="settings" onclick="switchParentTab('settings')"><span class="nav-icon">⚙️</span>الإعدادات</button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ ضع رابط Web App URL الخاص بك من Google Apps Script هنا:
+    const API_URL = "https://script.google.com/macros/s/AKfycbx1RZk1XN4zrHB3XjcqQXFBSgz2Bogbc05Bka6QLftH-PPjafQH6qfR-dqH4_yhwu0z/exec";
+
+    let selectedRole = null;
+    let currentUser = null;
+    let childDataCache = null;
+    let parentTasksCache = [];
+    let parentChildrenCache = [];
+    let pendingOtpRequestId = "";
+    let currentSupportWhatsapp = "";
+    let currentSalesWhatsapp = "07803342472";
+    let currentSubscriptionPrice = "3000";
+    let currentViewState = { view: "gate", role: null, tab: "home" };
+    let isHandlingPopState = false;
+
+    function formatDisplayDate(dateVal) {
+      if (!dateVal) return "";
+      const str = String(dateVal).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(str)) return str.slice(0, 16);
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime()) && str.includes("-")) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, "0");
+        const d = String(parsed.getDate()).padStart(2, "0");
+        const hasTime = /T|\d{2}:\d{2}/.test(str);
+        if (!hasTime) return `${y}-${m}-${d}`;
+        const hh = String(parsed.getHours()).padStart(2, "0");
+        const mm = String(parsed.getMinutes()).padStart(2, "0");
+        return `${y}-${m}-${d} ${hh}:${mm}`;
+      }
+      return str;
+    }
+
+    function pushNavState(view, role = null, tab = "home") {
+      currentViewState = { view, role, tab };
+      if (!isHandlingPopState) {
+        try {
+          history.pushState({ view, role, tab }, "");
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener("load", () => {
+      try {
+        history.replaceState({ view: "gate", role: null, tab: "home" }, "");
+      } catch (e) {}
+    });
+
+    window.addEventListener("popstate", (event) => {
+      const logoutModal = document.getElementById("logoutConfirmModal");
+      if (logoutModal && !logoutModal.classList.contains("hidden")) {
+        closeLogoutModal();
+        pushNavState(currentViewState.view, currentViewState.role, currentViewState.tab);
+        return;
+      }
+
+      const storeModal = document.getElementById("storeLockedModal");
+      if (storeModal && !storeModal.classList.contains("hidden")) {
+        closeStoreLockedModal();
+        pushNavState(currentViewState.view, currentViewState.role, currentViewState.tab);
+        return;
+      }
+
+      isHandlingPopState = true;
+      try {
+        const state = event.state;
+
+        if (currentUser) {
+          if (selectedRole === "child") {
+            if (state && state.view === "child" && state.tab && state.tab !== currentViewState.tab) {
+              switchChildTab(state.tab, true);
+              return;
+            }
+            if (currentViewState.tab !== "home") {
+              switchChildTab("home", true);
+              pushNavState("child", "child", "home");
+              return;
+            }
+            pushNavState("child", "child", "home");
+            logout();
+            return;
+          } else if (selectedRole === "parent") {
+            if (state && state.view === "parent" && state.tab && state.tab !== currentViewState.tab) {
+              switchParentTab(state.tab, true);
+              return;
+            }
+            if (currentViewState.tab !== "home") {
+              switchParentTab("home", true);
+              pushNavState("parent", "parent", "home");
+              return;
+            }
+            pushNavState("parent", "parent", "home");
+            logout();
+            return;
+          }
+        } else {
+          if (currentViewState.view === "login") {
+            backToGate(true);
+            return;
+          }
+          try {
+            history.pushState({ view: "gate", role: null, tab: "home" }, "");
+          } catch (e) {}
+          showToast("اضغط مرة أخرى أو اختر نوع الحساب للمتابعة");
+        }
+      } finally {
+        isHandlingPopState = false;
+      }
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    function updateSupportButtonUI(isSubscribed, whatsappNumber) {
+      const btn = document.getElementById("supportWhatsappBtn");
+      currentSupportWhatsapp = String(whatsappNumber || "").trim();
+      if (isSubscribed && currentSupportWhatsapp) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    function openSupportWhatsapp() {
+      if (!currentSupportWhatsapp) return;
+      let cleanNum = currentSupportWhatsapp.replace(/\D/g, "");
+      if (cleanNum.startsWith("0")) {
+        cleanNum = "964" + cleanNum.slice(1);
+      }
+      const msg = encodeURIComponent(`مرحباً، أحتاج إلى الدعم الفني بخصوص حسابي (${currentUser ? currentUser.username : ""}).`);
+      window.open(`https://wa.me/${cleanNum}?text=${msg}`, "_blank");
+    }
+
+    async function callApi(payload) {
+      if (!API_URL || API_URL.includes("ضع_رابط_WEB_APP_URL_هنا")) {
+        showToast("يرجى وضع رابط Web App URL أولاً في الكود");
+        return { success: false, message: "API_URL غير مهيأ" };
+      }
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function openLogin(role, skipHistory = false) {
+      selectedRole = role;
+      document.getElementById("gateScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("loginPassword").value = "";
+      resetParentOtpStep();
+
+      if (role === "child") {
+        document.body.classList.remove("parent-mode");
+        document.getElementById("loginRoleBadge").textContent = "حساب الطفل 🦁";
+        document.getElementById("loginHeading").textContent = "دخول البطل الصغير";
+        document.getElementById("loginUsernameLabel").textContent = "اسم المستخدم";
+        document.getElementById("loginUsername").placeholder = "أدخل اسم المستخدم";
+        document.getElementById("parentRegisterBox").classList.add("hidden");
+      } else {
+        document.body.classList.add("parent-mode");
+        document.getElementById("loginRoleBadge").textContent = "حساب الأبوين 👨‍👩‍👧‍👦";
+        document.getElementById("loginHeading").textContent = "دخول الأبوين";
+        document.getElementById("loginUsernameLabel").textContent = "اسم المستخدم أو رقم الهاتف";
+        document.getElementById("loginUsername").placeholder = "أدخل اسم المستخدم أو رقم الهاتف";
+        document.getElementById("parentRegisterBox").classList.remove("hidden");
+      }
+
+      if (!skipHistory) {
+        pushNavState("login", role, "home");
+      } else {
+        currentViewState = { view: "login", role, tab: "home" };
+      }
+    }
+
+    function backToGate(skipHistory = false) {
+      document.body.classList.remove("parent-mode");
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("gateScreen").classList.remove("hidden");
+      if (!skipHistory) {
+        pushNavState("gate", null, "home");
+      } else {
+        currentViewState = { view: "gate", role: null, tab: "home" };
+      }
+    }
+
+    function logout() {
+      document.getElementById("logoutConfirmModal").classList.remove("hidden");
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logoutConfirmModal").classList.add("hidden");
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      performLogout();
+    }
+
+    function performLogout() {
+      currentUser = null;
+      childDataCache = null;
+      parentTasksCache = [];
+      parentChildrenCache = [];
+      currentSupportWhatsapp = "";
+      updateSupportButtonUI(false, "");
+      cancelEditTask();
+      document.getElementById("childApp").classList.add("hidden");
+      document.getElementById("parentApp").classList.add("hidden");
+      backToGate();
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      if (!username || !password) return showToast("أدخل اسم المستخدم وكلمة المرور");
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الدخول...";
+
+      try {
+        const res = await callApi({ action: "login", role: selectedRole, username, password });
+        if (!res.success) return showToast(res.message || "بيانات الدخول غير صحيحة");
+
+        currentUser = res.user;
+        document.getElementById("loginScreen").classList.add("hidden");
+
+        if (selectedRole === "child") {
+          document.getElementById("childApp").classList.remove("hidden");
+          switchChildTab("home");
+          await refreshChildDashboard();
+        } else {
+          document.getElementById("parentApp").classList.remove("hidden");
+          document.getElementById("parentNameDisplay").textContent = currentUser.username;
+          document.getElementById("parentFamilyCode").textContent = currentUser.familyCode || "";
+          document.getElementById("parentNewUser").value = currentUser.username;
+          updateSupportButtonUI(currentUser.isSubscribed, currentUser.supportWhatsapp);
+          switchParentTab("home");
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، تحقق من رابط API");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "دخول";
+      }
+    }
+
+    function resetParentOtpStep() {
+      pendingOtpRequestId = "";
+      document.getElementById("regParentOtpCode").value = "";
+      document.getElementById("parentRegStep2").classList.add("hidden");
+      document.getElementById("parentRegStep1").classList.remove("hidden");
+    }
+
+    async function handleSendParentOtp() {
+      const username = document.getElementById("regParentUser").value.trim();
+      const phone = document.getElementById("regParentPhone").value.trim();
+      const password = document.getElementById("regParentPass").value.trim();
+      if (!username || !phone || !password) return showToast("أدخل اسم المستخدم ورقم الهاتف وكلمة المرور");
+
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري إرسال الرمز...";
+
+      try {
+        const res = await callApi({ action: "sendParentOtp", username, phone, password });
+        showToast(res.message);
+        if (res.success && res.requestId) {
+          pendingOtpRequestId = res.requestId;
+          document.getElementById("otpTargetPhoneDisplay").textContent = res.phone || phone;
+          document.getElementById("parentRegStep1").classList.add("hidden");
+          document.getElementById("parentRegStep2").classList.remove("hidden");
+          document.getElementById("regParentOtpCode").focus();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم لإرسال رمز التحقق");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال رمز التحقق عبر واتساب 📲";
+      }
+    }
+
+    async function handleRegisterParent() {
+      const code = document.getElementById("regParentOtpCode").value.trim();
+      if (!pendingOtpRequestId) return showToast("يرجى طلب رمز التحقق أولاً");
+      if (!code) return showToast("أدخل رمز التحقق المرسل عبر واتساب");
+
+      const btn = document.getElementById("verifyOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+
+      try {
+        const res = await callApi({
+          action: "registerParent",
+          requestId: pendingOtpRequestId,
+          code: code
+        });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("loginUsername").value = res.username || document.getElementById("regParentUser").value.trim();
+          document.getElementById("loginPassword").value = res.password || document.getElementById("regParentPass").value.trim();
+          document.getElementById("regParentUser").value = "";
+          document.getElementById("regParentPhone").value = "";
+          document.getElementById("regParentPass").value = "";
+          resetParentOtpStep();
+        }
+      } catch (e) {
+        showToast("تعذر التحقق من الرمز، حاول مرة أخرى");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تأكيد الرمز وإنشاء الحساب ✅";
+      }
+    }
+
+    // --- وظائف حساب الطفل ---
+    function switchChildTab(tab, skipHistory = false) {
+      ["home", "tasks", "convert", "withdraw", "history", "store"].forEach(t => {
+        document.getElementById("childTab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".child-nav").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ctab === tab);
+      });
+      if (!skipHistory) {
+        pushNavState("child", "child", tab);
+      } else {
+        currentViewState = { view: "child", role: "child", tab };
+      }
+      if (currentUser && ["home", "tasks", "history", "store"].includes(tab)) {
+        refreshChildDashboard();
+      }
+    }
+
+    function openChildRewardsStore() {
+      if (!childDataCache || !childDataCache.isSubscribed) {
+        document.getElementById("storeLockedModal").classList.remove("hidden");
+        return;
+      }
+      switchChildTab("store");
+    }
+
+    function closeStoreLockedModal() {
+      document.getElementById("storeLockedModal").classList.add("hidden");
+    }
+
+    async function refreshChildDashboard() {
+      const res = await callApi({ action: "getChildDashboard", childId: currentUser.id });
+      if (!res.success) {
+        if (res.locked) {
+          showToast(res.message);
+          performLogout();
+        }
+        return;
+      }
+
+      childDataCache = res;
+      const c = res.child;
+      document.getElementById("childNameDisplay").textContent = c.name;
+      document.getElementById("childAvatar").textContent = c.avatar || "🦁";
+      document.getElementById("childPointsVal").textContent = c.points;
+      document.getElementById("childBalanceVal").textContent = Number(c.balance).toLocaleString() + " د.ع";
+      document.getElementById("convertAvailablePts").textContent = c.points;
+      document.getElementById("withdrawAvailableBal").textContent = Number(c.balance).toLocaleString();
+      document.getElementById("storeChildPts").textContent = c.points;
+
+      // عرض شارة وشريط الالتزام الأسبوعي للمشتركين فقط
+      const streakPill = document.getElementById("childStreakPill");
+      const streakBanner = document.getElementById("childStreakBanner");
+      if (res.isSubscribed) {
+        const sCount = Number(c.streakCount || 0);
+        streakPill.textContent = `🔥 ${sCount}`;
+        streakPill.classList.remove("hidden");
+        streakBanner.classList.remove("hidden");
+        document.getElementById("childStreakCountBadge").textContent = `${sCount} / 7 أيام`;
+        document.getElementById("childStreakText").textContent = `أكمل 7 أيام متتالية لتحصل على +${res.streakBonusPoints || 100} نقطة إضافية!`;
+      } else {
+        streakPill.classList.add("hidden");
+        streakBanner.classList.add("hidden");
+      }
+
+      renderChildTasks(res.tasks, res.todayStatus);
+      renderChildStore(res.storeRewards, c.points);
+      renderChildTransactions(res.transactions);
+    }
+
+    function renderChildStore(rewards, currentPts) {
+      const container = document.getElementById("childStoreList");
+      if (!rewards || !rewards.length) {
+        container.innerHTML = "<p style='color:#64748b;'>لم يقم الأبوان بإضافة مكافآت في المتجر بعد.</p>";
+        return;
+      }
+
+      container.innerHTML = rewards.map(r => {
+        const canAfford = Number(currentPts) >= Number(r.points);
+        return `
+          <div class="task-item">
+            <div class="task-header">
+              <div class="task-title" style="font-size:16px;">${r.icon || "🎁"} ${r.title}</div>
+              <span class="points-badge">${r.points} نقطة</span>
+            </div>
+            <div class="task-footer">
+              <span class="${canAfford ? "tag-repeat" : "tag-once"}">
+                ${canAfford ? "نقاطك تكفي للشراء ✨" : "اجمع المزيد من النقاط"}
+              </span>
+              <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${r.id}')">
+                استبدال 🎁
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function redeemStoreReward(rewardId) {
+      const res = await callApi({
+        action: "redeemReward",
+        childId: currentUser.id,
+        rewardId
+      });
+      showToast(res.message);
+      if (res.success) await refreshChildDashboard();
+    }
+
+    function renderChildTasks(tasks, todayStatus) {
+      const container = document.getElementById("childTasksList");
+      if (!tasks || !tasks.length) {
+        container.innerHTML = "<p style='color:#64748b;'>لم يقم الأبوان بإضافة مهام بعد.</p>";
+        return;
+      }
+
+      container.innerHTML = tasks.map(t => {
+        const doneToday = todayStatus && todayStatus[t.id];
+        const isLocked = !t.repeatable && !!doneToday;
+        let btnLabel = "إنجاز";
+        if (isLocked) {
+          btnLabel = doneToday === "Approved" ? "تم الإنجاز ✅" : "قيد المراجعة ⏳";
+        }
+
+        return `
+          <div class="task-item">
+            <div class="task-header">
+              <div class="task-title">${t.title}</div>
+              <span class="points-badge">+${t.points} نقطة</span>
+            </div>
+            <div class="task-footer">
+              <span class="${t.repeatable ? "tag-repeat" : "tag-once"}">
+                ${t.repeatable ? "قابلة للتكرار في اليوم" : "مرة واحدة يومياً"}
+              </span>
+              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}')">
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitTaskRequest(taskId) {
+      const res = await callApi({
+        action: "submitTask",
+        childId: currentUser.id,
+        childName: currentUser.name,
+        taskId
+      });
+      showToast(res.message);
+      if (res.success) await refreshChildDashboard();
+    }
+
+    function fillAllPoints() {
+      if (!childDataCache) return;
+      document.getElementById("convertPointsInput").value = childDataCache.child.points;
+      updateConvertPreview();
+    }
+
+    function updateConvertPreview() {
+      const pts = Number(document.getElementById("convertPointsInput").value || 0);
+      const iqd = pts >= 200 ? Math.floor((pts / 100) * 250) : 0;
+      document.getElementById("convertPreview").textContent = `المبلغ الناتج: ${iqd.toLocaleString()} دينار عراقي`;
+    }
+
+    async function handleConvertPoints() {
+      const pts = Number(document.getElementById("convertPointsInput").value);
+      if (!pts || pts < 200) return showToast("أقل عدد للتحويل هو 200 نقطة");
+
+      const res = await callApi({ action: "convertPoints", childId: currentUser.id, points: pts });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("convertPointsInput").value = "";
+        updateConvertPreview();
+        await refreshChildDashboard();
+      }
+    }
+
+    function fillAllBalance() {
+      if (!childDataCache) return;
+      document.getElementById("withdrawAmountInput").value = childDataCache.child.balance;
+    }
+
+    async function handleWithdrawRequest() {
+      const amount = Number(document.getElementById("withdrawAmountInput").value);
+      if (!amount || amount < 1000) return showToast("أقل مبلغ للسحب هو 1000 دينار عراقي");
+
+      const res = await callApi({ action: "requestWithdraw", childId: currentUser.id, amount });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("withdrawAmountInput").value = "";
+        await refreshChildDashboard();
+      }
+    }
+
+    function renderChildTransactions(list) {
+      const container = document.getElementById("childTransactionsList");
+      if (!list || !list.length) {
+        container.innerHTML = "<p style='color:#64748b;'>لا توجد حركات مسجلة حتى الآن.</p>";
+        return;
+      }
+
+      container.innerHTML = list.map(tr => `
+        <div class="task-item">
+          <div class="task-header">
+            <div>
+              <b>${tr.type}</b>
+              <div style="font-size:13px; color:#475569;">${tr.details}</div>
+              <div style="font-size:11px; color:#94a3b8;">${formatDisplayDate(tr.date)}</div>
+            </div>
+            <span class="status-pill status-${tr.status}">${tr.status}</span>
+          </div>
+          <div style="font-size:13px; font-weight:700;">
+            ${tr.pointsChange !== 0 ? `النقاط: ${tr.pointsChange > 0 ? "+" : ""}${tr.pointsChange}` : ""}
+            ${tr.iqdChange !== 0 ? ` | المبلغ: ${tr.iqdChange > 0 ? "+" : ""}${tr.iqdChange.toLocaleString()} د.ع` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- وظائف حساب الأبوين ---
+    function switchParentTab(tab, skipHistory = false) {
+      ["home", "tasks", "withdraws", "subscription", "settings"].forEach(t => {
+        document.getElementById("parentTab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".parent-nav").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ptab === tab);
+      });
+      if (!skipHistory) {
+        pushNavState("parent", "parent", tab);
+      } else {
+        currentViewState = { view: "parent", role: "parent", tab };
+      }
+      if (currentUser) {
+        refreshParentDashboard();
+      }
+    }
+
+    async function refreshParentDashboard() {
+      const res = await callApi({ action: "getParentDashboard", parentId: currentUser.id });
+      if (!res.success) return;
+
+      parentTasksCache = res.allTasks || [];
+      parentChildrenCache = res.children || [];
+      updateSupportButtonUI(res.isSubscribed, res.supportWhatsapp);
+      if (res.salesWhatsapp) currentSalesWhatsapp = String(res.salesWhatsapp).trim();
+      if (res.subscriptionPrice) currentSubscriptionPrice = String(res.subscriptionPrice).trim();
+      renderParentSubscriptionUI(res);
+
+      document.getElementById("familyChildrenCounter").textContent = `${(res.children || []).length} / ${res.maxChildren || 1}`;
+      document.getElementById("familyTasksCounter").textContent = `${res.familyTasksCount || 0} / ${res.maxFamilyTasks || 1}`;
+      document.getElementById("familyRewardsCounter").textContent = `${(res.rewardsList || []).length} / 10`;
+
+      // تحديث واجهة متجر المكافآت للأبوين حسب حالة الاشتراك
+      document.getElementById("rewardsStoreLockedNotice").classList.toggle("hidden", !!res.isSubscribed);
+      document.getElementById("rewardsStoreEditorBox").classList.toggle("hidden", !res.isSubscribed);
+
+      // تحديث إعدادات الالتزام الأسبوعي للأبوين حسب حالة الاشتراك
+      document.getElementById("streakLockedNotice").classList.toggle("hidden", !!res.isSubscribed);
+      document.getElementById("streakEditorBox").classList.toggle("hidden", !res.isSubscribed);
+      if (res.streakBonusPoints) {
+        document.getElementById("parentStreakBonusInput").value = res.streakBonusPoints;
+      }
+
+      renderParentChildren(res.children);
+      renderParentChildEditor(res.children);
+      renderPendingTasks(res.pendingTasks);
+      renderPendingWithdraws(res.pendingWithdraws);
+      renderParentTasksManage(res.allTasks);
+      renderParentRewardsManage(res.rewardsList);
+    }
+
+    function renderParentSubscriptionUI(res) {
+      const priceNum = Number(res.subscriptionPrice || currentSubscriptionPrice || 3000);
+      const priceFormatted = !isNaN(priceNum) ? priceNum.toLocaleString() : (res.subscriptionPrice || "3,000");
+      const priceEl = document.getElementById("vipPlanPriceDisplay");
+      if (priceEl) priceEl.textContent = priceFormatted;
+
+      const statusCard = document.getElementById("parentSubStatusCard");
+      const titleEl = document.getElementById("subCurrentPlanTitle");
+      const badgeEl = document.getElementById("subStatusBadge");
+      const expiryEl = document.getElementById("subExpiryText");
+      const subBtn = document.getElementById("subscribeNowBtn");
+      const freeBtn = document.getElementById("freePlanStatusBtn");
+
+      const endDate = res.subscriptionEndDate || res.expiryDate || "";
+
+      if (res.isSubscribed) {
+        statusCard.classList.remove("free-sub");
+        statusCard.classList.add("active-sub");
+        titleEl.textContent = "باقة الأبطال بلس (VIP)";
+        badgeEl.textContent = "مفعّلة ✅";
+        expiryEl.textContent = endDate
+          ? `اشتراكك نشط حتى تاريخ: ${endDate}`
+          : "اشتراكك نشط ومفعّل بالكامل.";
+        subBtn.textContent = "🔄 تجديد أو تمديد الاشتراك عبر واتساب";
+        freeBtn.textContent = "الباقة الأساسية";
+      } else {
+        statusCard.classList.remove("active-sub");
+        statusCard.classList.add("free-sub");
+        titleEl.textContent = "الباقة الأساسية (مجاناً)";
+        badgeEl.textContent = res.subscriptionStatus === "Expired" ? "منتهي ⏳" : "مجاني";
+        expiryEl.textContent = endDate
+          ? `انتهت صلاحية الاشتراك بتاريخ: ${endDate}. اشترك الآن لاستعادة جميع الميزات.`
+          : "أنت حالياً على الباقة المجانية. اشترك في باقة الأبطال بلس لفتح جميع الميزات.";
+        subBtn.textContent = "👑 اشترك الآن عبر واتساب";
+        freeBtn.textContent = "باقتك الحالية";
+      }
+    }
+
+    function subscribeViaWhatsapp() {
+      let cleanNum = String(currentSalesWhatsapp || "07803342472").replace(/\D/g, "");
+      if (cleanNum.startsWith("0")) {
+        cleanNum = "964" + cleanNum.slice(1);
+      }
+      const famCode = currentUser && currentUser.familyCode ? currentUser.familyCode : "";
+      const uName = currentUser && currentUser.username ? currentUser.username : "";
+      const priceText = Number(currentSubscriptionPrice || 3000).toLocaleString();
+      const msg = encodeURIComponent(
+        `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.
+` +
+        `اسم الحساب: ${uName}
+` +
+        `كود العائلة: ${famCode}`
+      );
+      window.open(`https://wa.me/${cleanNum}?text=${msg}`, "_blank");
+    }
+
+    function renderParentChildren(children) {
+      const box = document.getElementById("parentChildrenSummary");
+      if (!children || !children.length) {
+        box.innerHTML = "<p style='color:#64748b;'>لم تقم بإضافة أي طفل بعد. أضف طفلك من النموذج بالأسفل.</p>";
+        return;
+      }
+      box.innerHTML = children.map(ch => `
+        <div class="task-item ${ch.isLocked ? "locked-item" : ""}">
+          <div class="task-header">
+            <div>
+              <b>${ch.avatar || "🦁"} ${ch.name}</b> <span style="font-size:12px; color:#64748b;">(@${ch.username})</span>
+              ${ch.isLocked ? `<span class="tag-locked">مقفل مؤقتاً 🔒</span>` : ""}
+            </div>
+            <span class="points-badge">${ch.points} نقطة</span>
+          </div>
+          <div style="font-size:14px; font-weight:700; color:#0369a1;">
+            الرصيد المالي: ${Number(ch.balance).toLocaleString()} دينار عراقي
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderParentChildEditor(children) {
+      const emptyMsg = document.getElementById("editChildEmptyMsg");
+      const container = document.getElementById("editChildFormContainer");
+      const select = document.getElementById("editChildSelect");
+
+      if (!children || !children.length) {
+        emptyMsg.classList.remove("hidden");
+        container.classList.add("hidden");
+        return;
+      }
+
+      emptyMsg.classList.add("hidden");
+      container.classList.remove("hidden");
+
+      const prevSelected = select.value;
+      select.innerHTML = children.map(ch =>
+        `<option value="${ch.id}">${ch.avatar || "🦁"} ${ch.name} (@${ch.username})</option>`
+      ).join("");
+
+      if (prevSelected && children.some(ch => ch.id === prevSelected)) {
+        select.value = prevSelected;
+      }
+      populateChildEditForm();
+    }
+
+    function populateChildEditForm() {
+      const selectedId = document.getElementById("editChildSelect").value;
+      const child = parentChildrenCache.find(ch => ch.id === selectedId);
+      if (!child) return;
+
+      document.getElementById("editChildName").value = child.name || "";
+      document.getElementById("editChildUsername").value = child.username || "";
+      document.getElementById("editChildPassword").value = "";
+
+      const avatarSelect = document.getElementById("editChildAvatar");
+      const knownAvatars = Array.from(avatarSelect.options).map(o => o.value);
+      avatarSelect.value = knownAvatars.includes(child.avatar) ? child.avatar : "🦁";
+    }
+
+    async function handleUpdateChildProfile() {
+      const childId = document.getElementById("editChildSelect").value;
+      const newName = document.getElementById("editChildName").value.trim();
+      const newAvatar = document.getElementById("editChildAvatar").value;
+      const newUsername = document.getElementById("editChildUsername").value.trim();
+      const newPassword = document.getElementById("editChildPassword").value.trim();
+
+      if (!childId || !newName || !newUsername) {
+        return showToast("يرجى إدخال اسم الطفل واسم المستخدم");
+      }
+
+      const res = await callApi({
+        action: "updateChildProfile",
+        parentId: currentUser.id,
+        childId,
+        newName,
+        newAvatar,
+        newUsername,
+        newPassword
+      });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("editChildPassword").value = "";
+        await refreshParentDashboard();
+      }
+    }
+
+    async function handleAddChild() {
+      const name = document.getElementById("newChildName").value.trim();
+      const username = document.getElementById("newChildUser").value.trim();
+      const password = document.getElementById("newChildPass").value.trim();
+      const avatar = document.getElementById("newChildAvatar").value;
+      if (!name || !username || !password) return showToast("يرجى تعبئة جميع حقول الطفل");
+
+      const res = await callApi({
+        action: "addChild",
+        parentId: currentUser.id,
+        name, username, password, avatar
+      });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("newChildName").value = "";
+        document.getElementById("newChildUser").value = "";
+        document.getElementById("newChildPass").value = "";
+        await refreshParentDashboard();
+      }
+    }
+
+    function renderPendingTasks(requests) {
+      const box = document.getElementById("pendingTasksList");
+      if (!requests || !requests.length) {
+        box.innerHTML = "<p style='color:#64748b;'>لا توجد طلبات إنجاز مهام بانتظار الموافقة.</p>";
+        return;
+      }
+      box.innerHTML = requests.map(r => `
+        <div class="task-item">
+          <div class="task-header">
+            <div>
+              <b>الطفل: ${r.childName}</b>
+              <div style="font-size:14px;">${r.taskTitle}</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ: ${formatDisplayDate(r.date)}</div>
+            </div>
+            <span class="points-badge">+${r.points} نقطة</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-success" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Approved')">موافقة</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Rejected')">رفض</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function reviewTaskReq(reqId, decision) {
+      const res = await callApi({ action: "reviewTask", reqId, decision });
+      showToast(res.message);
+      if (res.success) await refreshParentDashboard();
+    }
+
+    function renderPendingWithdraws(list) {
+      const box = document.getElementById("pendingWithdrawsList");
+      if (!list || !list.length) {
+        box.innerHTML = "<p style='color:#64748b;'>لا توجد طلبات سحب أموال معلقة.</p>";
+        return;
+      }
+      box.innerHTML = list.map(w => `
+        <div class="task-item">
+          <div class="task-header">
+            <div>
+              <b>الطفل: ${w.childName}</b>
+              <div style="font-size:15px; font-weight:800; color:#0369a1;">المبلغ المطلوب: ${Number(w.amount).toLocaleString()} دينار</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ: ${formatDisplayDate(w.date)}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-success" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Approved')">موافقة وخصم</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Rejected')">رفض</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function reviewWithdrawReq(transId, decision) {
+      const res = await callApi({ action: "reviewWithdraw", transId, decision });
+      showToast(res.message);
+      if (res.success) await refreshParentDashboard();
+    }
+
+    function fillPresetTask(title, points, repeatable) {
+      cancelEditTask();
+      document.getElementById("newTaskTitle").value = title;
+      document.getElementById("newTaskPoints").value = points;
+      document.getElementById("newTaskRepeatable").checked = repeatable;
+    }
+
+    function startEditTask(taskId) {
+      const task = parentTasksCache.find(t => t.id === taskId);
+      if (!task || task.isFixed || task.isLocked) return;
+
+      document.getElementById("editingTaskId").value = task.id;
+      document.getElementById("newTaskTitle").value = task.title;
+      document.getElementById("newTaskPoints").value = task.points;
+      document.getElementById("newTaskRepeatable").checked = !!task.repeatable;
+
+      document.getElementById("taskFormHeading").textContent = "✏️ تعديل المهمة";
+      document.getElementById("saveTaskBtn").textContent = "حفظ التعديلات";
+      document.getElementById("cancelEditTaskBtn").classList.remove("hidden");
+      document.getElementById("newTaskTitle").focus();
+    }
+
+    function cancelEditTask() {
+      document.getElementById("editingTaskId").value = "";
+      document.getElementById("newTaskTitle").value = "";
+      document.getElementById("newTaskPoints").value = "";
+      document.getElementById("newTaskRepeatable").checked = false;
+
+      document.getElementById("taskFormHeading").textContent = "📝 إضافة مهام العائلة";
+      document.getElementById("saveTaskBtn").textContent = "إضافة المهمة";
+      document.getElementById("cancelEditTaskBtn").classList.add("hidden");
+    }
+
+    async function handleSaveTask() {
+      const editingId = document.getElementById("editingTaskId").value.trim();
+      const title = document.getElementById("newTaskTitle").value.trim();
+      const points = Number(document.getElementById("newTaskPoints").value);
+      const repeatable = document.getElementById("newTaskRepeatable").checked;
+      if (!title || !points) return showToast("أدخل عنوان المهمة وعدد النقاط");
+
+      const payload = editingId
+        ? { action: "manageTaskMaster", subAction: "edit", parentId: currentUser.id, taskId: editingId, title, points, repeatable }
+        : { action: "manageTaskMaster", subAction: "add", parentId: currentUser.id, title, points, repeatable };
+
+      const res = await callApi(payload);
+      showToast(res.message);
+      if (res.success) {
+        cancelEditTask();
+        await refreshParentDashboard();
+      }
+    }
+
+    function renderParentTasksManage(tasks) {
+      const box = document.getElementById("parentTasksManageList");
+      if (!tasks || !tasks.length) {
+        box.innerHTML = "<p style='font-size:13px; color:#64748b;'>لم تقم بإضافة أي مهام لعائلتك بعد.</p>";
+        return;
+      }
+      box.innerHTML = tasks.map(t => `
+        <div class="task-item ${t.isLocked ? "locked-item" : ""}" style="padding:10px;">
+          <div class="task-header">
+            <div>
+              <div style="font-size:13px; font-weight:700;">${t.title} (${t.points} نقطة)</div>
+              <span class="${t.repeatable ? "tag-repeat" : "tag-once"}" style="font-size:11px;">
+                ${t.repeatable ? "أكثر من مرة باليوم" : "مرة واحدة باليوم"}
+              </span>
+              ${t.isLocked ? `<span class="tag-locked" style="font-size:11px;">مقفلة لانتهاء الاشتراك 🔒</span>` : ""}
+            </div>
+            ${t.isFixed
+              ? `<span class="tag-once">مهمة عامة من الإدارة</span>`
+              : `<div style="display:flex; gap:6px;">
+                  ${t.isLocked ? "" : `<button class="btn btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="startEditTask('${t.id}')">تعديل</button>`}
+                  <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteTaskItem('${t.id}')">حذف</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function deleteTaskItem(taskId) {
+      if (document.getElementById("editingTaskId").value === taskId) {
+        cancelEditTask();
+      }
+      const res = await callApi({ action: "manageTaskMaster", subAction: "delete", parentId: currentUser.id, taskId });
+      showToast(res.message);
+      if (res.success) await refreshParentDashboard();
+    }
+
+    // إدارة مكافآت المتجر في حساب الأبوين
+    function fillPresetReward(title, points, icon) {
+      document.getElementById("newRewardTitle").value = title;
+      document.getElementById("newRewardPoints").value = points;
+      document.getElementById("newRewardIcon").value = icon;
+    }
+
+    async function handleAddReward() {
+      const title = document.getElementById("newRewardTitle").value.trim();
+      const points = Number(document.getElementById("newRewardPoints").value);
+      const icon = document.getElementById("newRewardIcon").value;
+      if (!title || !points) return showToast("أدخل اسم المكافأة وسعرها بالنقاط");
+
+      const res = await callApi({
+        action: "manageRewardsStore",
+        subAction: "add",
+        parentId: currentUser.id,
+        title,
+        points,
+        icon
+      });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("newRewardTitle").value = "";
+        document.getElementById("newRewardPoints").value = "";
+        await refreshParentDashboard();
+      }
+    }
+
+    function renderParentRewardsManage(rewards) {
+      const box = document.getElementById("parentRewardsList");
+      if (!rewards || !rewards.length) {
+        box.innerHTML = "<p style='font-size:13px; color:#64748b;'>لم تقم بإضافة أي مكافآت في المتجر بعد.</p>";
+        return;
+      }
+      box.innerHTML = rewards.map(r => `
+        <div class="task-item" style="padding:10px;">
+          <div class="task-header">
+            <div style="font-size:13px; font-weight:700;">${r.icon || "🎁"} ${r.title} (${r.points} نقطة)</div>
+            <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteRewardItem('${r.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function deleteRewardItem(rewardId) {
+      const res = await callApi({
+        action: "manageRewardsStore",
+        subAction: "delete",
+        parentId: currentUser.id,
+        rewardId
+      });
+      showToast(res.message);
+      if (res.success) await refreshParentDashboard();
+    }
+
+    async function handleUpdateStreakBonus() {
+      const bonus = Number(document.getElementById("parentStreakBonusInput").value);
+      if (!bonus || bonus < 1) return showToast("أدخل عدد نقاط صحيح للمكافأة الأسبوعية");
+
+      const res = await callApi({
+        action: "updateStreakBonus",
+        parentId: currentUser.id,
+        bonus
+      });
+      showToast(res.message);
+      if (res.success) await refreshParentDashboard();
+    }
+
+    async function handleUpdateCredentials(role) {
+      const newUsername = document.getElementById(role + "NewUser").value.trim();
+      const newPassword = document.getElementById(role + "NewPass").value.trim();
+      if (!newUsername || !newPassword) return showToast("أدخل اسم المستخدم وكلمة المرور الجديدة");
+
+      const res = await callApi({
+        action: "updateCredentials",
+        role,
+        userId: currentUser.id,
+        newUsername,
+        newPassword
+      });
+      showToast(res.message);
+      if (res.success) {
+        currentUser.username = newUsername;
+        document.getElementById(role + "NewPass").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
