@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.tahadi.alabtal",
-        "sha256_cert_fingerprints": ["A0:B6:17:91:B6:FD:8C:26:60:DA:4B:70:E2:C2:D5:55:62:D0:E1:9A:6D:C0:AE:81:94:DD:8F:41:57:AF:FB:B6"]
-      }
-    }]
