@@ -1203,6 +1203,8 @@
 
     const SESSION_STORAGE_KEY = "tahadi_alabtal_session_v1";
     const VIEW_STORAGE_KEY = "tahadi_alabtal_view_v1";
+    const PARENT_HIDDEN_AT_KEY = "tahadi_alabtal_parent_hidden_at_v1";
+    const PARENT_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 دقائق
 
     let selectedRole = null;
     let currentUser = null;
@@ -1234,8 +1236,48 @@
       try {
         localStorage.removeItem(SESSION_STORAGE_KEY);
         localStorage.removeItem(VIEW_STORAGE_KEY);
+        localStorage.removeItem(PARENT_HIDDEN_AT_KEY);
       } catch (e) {}
     }
+
+    function recordParentHiddenTime() {
+      if (currentUser && selectedRole === "parent") {
+        try {
+          if (!localStorage.getItem(PARENT_HIDDEN_AT_KEY)) {
+            localStorage.setItem(PARENT_HIDDEN_AT_KEY, String(Date.now()));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function checkParentIdleExpiry() {
+      if (!currentUser || selectedRole !== "parent") return false;
+      try {
+        const hiddenAtRaw = localStorage.getItem(PARENT_HIDDEN_AT_KEY);
+        if (hiddenAtRaw) {
+          const hiddenAt = Number(hiddenAtRaw);
+          if (!isNaN(hiddenAt) && (Date.now() - hiddenAt) >= PARENT_IDLE_TIMEOUT_MS) {
+            performLogout();
+            showToast("تم تسجيل الخروج تلقائياً من حساب الأبوين لمرور 5 دقائق لحماية الحساب 🔒");
+            return true;
+          }
+          localStorage.removeItem(PARENT_HIDDEN_AT_KEY);
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        recordParentHiddenTime();
+      } else {
+        checkParentIdleExpiry();
+      }
+    });
+
+    window.addEventListener("pagehide", recordParentHiddenTime);
+    window.addEventListener("blur", recordParentHiddenTime);
+    window.addEventListener("focus", checkParentIdleExpiry);
 
     function formatDisplayDate(dateVal) {
       if (!dateVal) return "";
@@ -1275,6 +1317,20 @@
         if (savedSessionRaw) {
           const parsedSession = JSON.parse(savedSessionRaw);
           if (parsedSession && parsedSession.user && parsedSession.role) {
+            if (parsedSession.role === "parent") {
+              const hiddenAtRaw = localStorage.getItem(PARENT_HIDDEN_AT_KEY);
+              if (hiddenAtRaw) {
+                const hiddenAt = Number(hiddenAtRaw);
+                if (!isNaN(hiddenAt) && (Date.now() - hiddenAt) >= PARENT_IDLE_TIMEOUT_MS) {
+                  clearAppState();
+                  history.replaceState({ view: "gate", role: null, tab: "home" }, "");
+                  showToast("تم تسجيل الخروج تلقائياً من حساب الأبوين لمرور 5 دقائق لحماية الحساب 🔒");
+                  return;
+                }
+                localStorage.removeItem(PARENT_HIDDEN_AT_KEY);
+              }
+            }
+
             selectedRole = parsedSession.role;
             currentUser = parsedSession.user;
             const targetTab = (savedView && savedView.role === selectedRole && savedView.tab) ? savedView.tab : "home";
@@ -1507,6 +1563,7 @@
         if (!res.success) return showToast(res.message || "بيانات الدخول غير صحيحة");
 
         currentUser = res.user;
+        try { localStorage.removeItem(PARENT_HIDDEN_AT_KEY); } catch (e) {}
         document.getElementById("loginScreen").classList.add("hidden");
 
         if (selectedRole === "child") {
