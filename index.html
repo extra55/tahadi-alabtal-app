@@ -563,6 +563,27 @@
     .status-Approved { background: #dcfce7; color: #166534; }
     .status-Rejected { background: #fee2e2; color: #991b1b; }
 
+    .pending-box-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #fcd34d;
+    }
+
+    .pending-item-row {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pending-item-row:last-child {
+      margin-bottom: 0;
+    }
+
     .preview-box {
       background: #f0fdf4;
       border: 1.5px dashed #22c55e;
@@ -882,7 +903,7 @@
             <button class="btn btn-ghost" style="flex:1;" onclick="fillAllPoints()">تحويل جميع النقاط</button>
           </div>
           <div class="preview-box" id="convertPreview">المبلغ الناتج: 0 دينار عراقي</div>
-          <button class="btn btn-success btn-block" onclick="handleConvertPoints()">تأكيد التحويل الآن</button>
+          <button class="btn btn-success btn-block" id="convertSubmitBtn" onclick="handleConvertPoints()">تأكيد التحويل الآن</button>
         </div>
       </div>
 
@@ -898,12 +919,21 @@
           <div style="display:flex; gap:8px; margin-bottom:12px;">
             <button class="btn btn-ghost" style="flex:1;" onclick="fillAllBalance()">سحب كامل الرصيد</button>
           </div>
-          <button class="btn btn-secondary btn-block" onclick="handleWithdrawRequest()">إرسال طلب السحب للأبوين</button>
+          <button class="btn btn-secondary btn-block" id="withdrawSubmitBtn" onclick="handleWithdrawRequest()">إرسال طلب السحب للأبوين</button>
         </div>
       </div>
 
       <!-- تبويب الحركات -->
       <div id="childTab-history" class="hidden">
+        <!-- قسم الطلبات المعلقة بانتظار موافقة الأهل -->
+        <div id="childPendingApprovalsCard" class="card pending-box-card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:16px; color:#92400e;">⏳ طلبات بانتظار موافقة الأهل</h3>
+            <span class="points-badge" id="childPendingCountBadge">0</span>
+          </div>
+          <div id="childPendingApprovalsList"></div>
+        </div>
+
         <div class="card">
           <h3 style="margin-top:0;">📜 سجل الحركات</h3>
           <div id="childTransactionsList">لا توجد حركات بعد.</div>
@@ -1217,6 +1247,14 @@
     let currentSubscriptionPrice = "3000";
     let currentViewState = { view: "gate", role: null, tab: "home" };
     let isHandlingPopState = false;
+
+    function translateStatusArabic(status) {
+      const s = String(status || "").trim();
+      if (s === "Pending") return "قيد المراجعة";
+      if (s === "Approved") return "تمت الموافقة";
+      if (s === "Rejected") return "مرفوض";
+      return s;
+    }
 
     function saveAppState() {
       try {
@@ -1722,6 +1760,7 @@
 
       renderChildTasks(res.tasks, res.todayStatus);
       renderChildStore(res.storeRewards, c.points);
+      renderChildPendingApprovals(res.pendingTaskRequests, res.transactions);
       renderChildTransactions(res.transactions);
     }
 
@@ -1744,7 +1783,7 @@
               <span class="${canAfford ? "tag-repeat" : "tag-once"}">
                 ${canAfford ? "نقاطك تكفي للشراء ✨" : "اجمع المزيد من النقاط"}
               </span>
-              <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${r.id}')">
+              <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${r.id}', this)">
                 استبدال 🎁
               </button>
             </div>
@@ -1753,14 +1792,31 @@
       }).join("");
     }
 
-    async function redeemStoreReward(rewardId) {
-      const res = await callApi({
-        action: "redeemReward",
-        childId: currentUser.id,
-        rewardId
-      });
-      showToast(res.message);
-      if (res.success) await refreshChildDashboard();
+    async function redeemStoreReward(rewardId, btnEl) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "جاري الاستبدال... ⏳";
+      }
+      try {
+        const res = await callApi({
+          action: "redeemReward",
+          childId: currentUser.id,
+          rewardId
+        });
+        showToast(res.message);
+        if (res.success) {
+          await refreshChildDashboard();
+        } else if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "استبدال 🎁";
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "استبدال 🎁";
+        }
+      }
     }
 
     function renderChildTasks(tasks, todayStatus) {
@@ -1788,7 +1844,7 @@
               <span class="${t.repeatable ? "tag-repeat" : "tag-once"}">
                 ${t.repeatable ? "قابلة للتكرار في اليوم" : "مرة واحدة يومياً"}
               </span>
-              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}')">
+              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}', ${t.repeatable}, this)">
                 ${btnLabel}
               </button>
             </div>
@@ -1797,15 +1853,33 @@
       }).join("");
     }
 
-    async function submitTaskRequest(taskId) {
-      const res = await callApi({
-        action: "submitTask",
-        childId: currentUser.id,
-        childName: currentUser.name,
-        taskId
-      });
-      showToast(res.message);
-      if (res.success) await refreshChildDashboard();
+    async function submitTaskRequest(taskId, isRepeatable, btnEl) {
+      if (btnEl) {
+        if (btnEl.disabled) return;
+        btnEl.disabled = true;
+        btnEl.textContent = "جاري الإرسال... ⏳";
+      }
+      try {
+        const res = await callApi({
+          action: "submitTask",
+          childId: currentUser.id,
+          childName: currentUser.name,
+          taskId
+        });
+        showToast(res.message);
+        if (res.success) {
+          await refreshChildDashboard();
+        } else if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "إنجاز";
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "إنجاز";
+        }
+      }
     }
 
     function fillAllPoints() {
@@ -1824,12 +1898,26 @@
       const pts = Number(document.getElementById("convertPointsInput").value);
       if (!pts || pts < 200) return showToast("أقل عدد للتحويل هو 200 نقطة");
 
-      const res = await callApi({ action: "convertPoints", childId: currentUser.id, points: pts });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("convertPointsInput").value = "";
-        updateConvertPreview();
-        await refreshChildDashboard();
+      const btn = document.getElementById("convertSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "جاري التحويل... ⏳";
+      }
+      try {
+        const res = await callApi({ action: "convertPoints", childId: currentUser.id, points: pts });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("convertPointsInput").value = "";
+          updateConvertPreview();
+          await refreshChildDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "تأكيد التحويل الآن";
+        }
       }
     }
 
@@ -1842,12 +1930,81 @@
       const amount = Number(document.getElementById("withdrawAmountInput").value);
       if (!amount || amount < 1000) return showToast("أقل مبلغ للسحب هو 1000 دينار عراقي");
 
-      const res = await callApi({ action: "requestWithdraw", childId: currentUser.id, amount });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("withdrawAmountInput").value = "";
-        await refreshChildDashboard();
+      const btn = document.getElementById("withdrawSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "جاري إرسال طلب السحب... ⏳";
       }
+      try {
+        const res = await callApi({ action: "requestWithdraw", childId: currentUser.id, amount });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("withdrawAmountInput").value = "";
+          await refreshChildDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "إرسال طلب السحب للأبوين";
+        }
+      }
+    }
+
+    function renderChildPendingApprovals(pendingTaskReqs, transactions) {
+      const card = document.getElementById("childPendingApprovalsCard");
+      const listEl = document.getElementById("childPendingApprovalsList");
+      const countBadge = document.getElementById("childPendingCountBadge");
+      if (!card || !listEl) return;
+
+      const items = [];
+
+      if (Array.isArray(pendingTaskReqs)) {
+        pendingTaskReqs.forEach(t => {
+          items.push({
+            kindLabel: "⭐ طلب إنجاز مهمة",
+            title: t.taskTitle,
+            amountText: `+${t.points} نقطة`,
+            date: t.date
+          });
+        });
+      }
+
+      if (Array.isArray(transactions)) {
+        transactions.forEach(tr => {
+          if (String(tr.status).trim() === "Pending") {
+            const absIQD = Math.abs(Number(tr.iqdChange || 0));
+            items.push({
+              kindLabel: `💰 ${tr.type}`,
+              title: tr.details,
+              amountText: absIQD > 0 ? `${absIQD.toLocaleString()} د.ع (محجوز)` : "",
+              date: tr.date
+            });
+          }
+        });
+      }
+
+      if (!items.length) {
+        card.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      card.classList.remove("hidden");
+      if (countBadge) countBadge.textContent = `${items.length}`;
+
+      listEl.innerHTML = items.map(it => `
+        <div class="pending-item-row">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#92400e;">${it.kindLabel}</div>
+            <div style="font-size:14px; font-weight:700; color:#1e293b; margin-top:2px;">${it.title}</div>
+            ${it.amountText ? `<div style="font-size:12px; font-weight:700; color:#0369a1; margin-top:2px;">${it.amountText}</div>` : ""}
+            <div style="font-size:11px; color:#64748b; margin-top:3px;">🕒 ${formatDisplayDate(it.date)}</div>
+          </div>
+          <span class="status-pill status-Pending">${translateStatusArabic("Pending")}</span>
+        </div>
+      `).join("");
     }
 
     function renderChildTransactions(list) {
@@ -1865,7 +2022,7 @@
               <div style="font-size:13px; color:#475569;">${tr.details}</div>
               <div style="font-size:11px; color:#94a3b8;">${formatDisplayDate(tr.date)}</div>
             </div>
-            <span class="status-pill status-${tr.status}">${tr.status}</span>
+            <span class="status-pill status-${tr.status}">${translateStatusArabic(tr.status)}</span>
           </div>
           <div style="font-size:13px; font-weight:700;">
             ${tr.pointsChange !== 0 ? `النقاط: ${tr.pointsChange > 0 ? "+" : ""}${tr.pointsChange}` : ""}
@@ -1975,10 +2132,8 @@
       const uName = currentUser && currentUser.username ? currentUser.username : "";
       const priceText = Number(currentSubscriptionPrice || 3000).toLocaleString();
       const msg = encodeURIComponent(
-        `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.
-` +
-        `اسم الحساب: ${uName}
-` +
+        `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.\n` +
+        `اسم الحساب: ${uName}\n` +
         `كود العائلة: ${famCode}`
       );
       window.open(`https://wa.me/${cleanNum}?text=${msg}`, "_blank");
@@ -2106,22 +2261,41 @@
             <div>
               <b>الطفل: ${r.childName}</b>
               <div style="font-size:14px;">${r.taskTitle}</div>
-              <div style="font-size:12px; color:#64748b;">التاريخ: ${formatDisplayDate(r.date)}</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${formatDisplayDate(r.date)}</div>
             </div>
             <span class="points-badge">+${r.points} نقطة</span>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Approved')">موافقة</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Rejected')">رفض</button>
+            <button class="btn btn-success" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Approved', this)">موافقة</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Rejected', this)">رفض</button>
           </div>
         </div>
       `).join("");
     }
 
-    async function reviewTaskReq(reqId, decision) {
-      const res = await callApi({ action: "reviewTask", reqId, decision });
-      showToast(res.message);
-      if (res.success) await refreshParentDashboard();
+    async function reviewTaskReq(reqId, decision, btnEl) {
+      let rowButtons = [];
+      if (btnEl && btnEl.parentElement) {
+        rowButtons = Array.from(btnEl.parentElement.querySelectorAll("button"));
+        rowButtons.forEach(b => { b.disabled = true; });
+        btnEl.textContent = decision === "Approved" ? "جاري الموافقة... ⏳" : "جاري الرفض... ⏳";
+      }
+      try {
+        const res = await callApi({ action: "reviewTask", reqId, decision });
+        showToast(res.message);
+        if (res.success) {
+          await refreshParentDashboard();
+        } else if (rowButtons.length) {
+          rowButtons.forEach(b => { b.disabled = false; });
+          if (btnEl) btnEl.textContent = decision === "Approved" ? "موافقة" : "رفض";
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+        if (rowButtons.length) {
+          rowButtons.forEach(b => { b.disabled = false; });
+          if (btnEl) btnEl.textContent = decision === "Approved" ? "موافقة" : "رفض";
+        }
+      }
     }
 
     function renderPendingWithdraws(list) {
@@ -2136,21 +2310,40 @@
             <div>
               <b>الطفل: ${w.childName}</b>
               <div style="font-size:15px; font-weight:800; color:#0369a1;">المبلغ المطلوب: ${Number(w.amount).toLocaleString()} دينار</div>
-              <div style="font-size:12px; color:#64748b;">التاريخ: ${formatDisplayDate(w.date)}</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${formatDisplayDate(w.date)}</div>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Approved')">موافقة وخصم</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Rejected')">رفض</button>
+            <button class="btn btn-success" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Approved', this)">موافقة</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Rejected', this)">رفض</button>
           </div>
         </div>
       `).join("");
     }
 
-    async function reviewWithdrawReq(transId, decision) {
-      const res = await callApi({ action: "reviewWithdraw", transId, decision });
-      showToast(res.message);
-      if (res.success) await refreshParentDashboard();
+    async function reviewWithdrawReq(transId, decision, btnEl) {
+      let rowButtons = [];
+      if (btnEl && btnEl.parentElement) {
+        rowButtons = Array.from(btnEl.parentElement.querySelectorAll("button"));
+        rowButtons.forEach(b => { b.disabled = true; });
+        btnEl.textContent = decision === "Approved" ? "جاري الموافقة... ⏳" : "جاري الرفض... ⏳";
+      }
+      try {
+        const res = await callApi({ action: "reviewWithdraw", transId, decision });
+        showToast(res.message);
+        if (res.success) {
+          await refreshParentDashboard();
+        } else if (rowButtons.length) {
+          rowButtons.forEach(b => { b.disabled = false; });
+          if (btnEl) btnEl.textContent = decision === "Approved" ? "موافقة" : "رفض";
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
+        if (rowButtons.length) {
+          rowButtons.forEach(b => { b.disabled = false; });
+          if (btnEl) btnEl.textContent = decision === "Approved" ? "موافقة" : "رفض";
+        }
+      }
     }
 
     function fillPresetTask(title, points, repeatable) {
