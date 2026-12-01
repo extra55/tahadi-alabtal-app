@@ -168,7 +168,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -182,6 +182,99 @@
       box-shadow: var(--shadow);
       font-weight: 700;
       flex-wrap: wrap;
+    }
+
+    .top-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .icon-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-action-btn.spinning {
+      animation: spinIcon 0.8s linear infinite;
+    }
+
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* شريط تنبيه انقطاع الإنترنت */
+    .offline-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* مؤشر التحميل (Loading Overlay & Skeleton) */
+    .loading-pill {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 180;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .spinner-dot {
+      width: 14px;
+      height: 14px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      animation: spinIcon 0.7s linear infinite;
+    }
+
+    .skeleton-box {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 14px;
+      height: 68px;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .btn {
@@ -232,6 +325,11 @@
       color: #fff;
     }
 
+    .btn-warning {
+      background: #d97706;
+      color: #fff;
+    }
+
     .btn-whatsapp {
       background: #25d366;
       color: #fff;
@@ -273,6 +371,31 @@
     .form-control:focus {
       border-color: var(--primary-child);
       background: #fff;
+    }
+
+    /* أيام الأسبوع لاختيار جدول المهمة */
+    .days-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .day-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-chip.active {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #fff;
     }
 
     /* بطاقة الرتبة والأوسمة (Feature 3) */
@@ -573,6 +696,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tag-repeat {
@@ -665,6 +789,7 @@
     }
 
     .nav-btn {
+      position: relative;
       background: none;
       border: none;
       display: flex;
@@ -691,6 +816,29 @@
 
     .nav-icon {
       font-size: 20px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -4px;
+      right: -8px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
     }
 
     .hidden {
@@ -709,7 +857,7 @@
       border-radius: 14px;
       font-weight: 700;
       font-size: 14px;
-      z-index: 200;
+      z-index: 450;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       max-width: 90%;
       text-align: center;
@@ -750,6 +898,34 @@
     .status-Pending { background: #fef9c3; color: #854d0e; }
     .status-Approved { background: #dcfce7; color: #166534; }
     .status-Rejected { background: #fee2e2; color: #991b1b; }
+
+    .history-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 16px;
+    }
+
+    .history-subtab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .history-subtab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
 
     .pending-box-card {
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -907,6 +1083,12 @@
 
   <div id="toast" class="toast hidden"></div>
 
+  <!-- مؤشر تحميل خفيف عائم -->
+  <div id="globalLoadingPill" class="loading-pill hidden">
+    <div class="spinner-dot"></div>
+    <span>جاري مزامنة البيانات...</span>
+  </div>
+
   <!-- نافذة رسالة متجر المكافآت للحساب المجاني -->
   <div id="storeLockedModal" class="modal-backdrop hidden" onclick="closeStoreLockedModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -983,6 +1165,77 @@
     </div>
   </div>
 
+  <!-- نافذة رمز الحماية PIN السريع لحساب الأبوين -->
+  <div id="parentPinModal" class="modal-backdrop hidden">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-size:48px; margin-bottom:8px;">🔐🛡️</div>
+      <h3 style="margin:0 0 6px; color:#0f172a;">قفل حماية حساب الأبوين</h3>
+      <p style="font-size:13px; color:#64748b; margin:0 0 14px;">
+        أدخل رمز الحماية السريع (4 أرقام) للمتابعة إلى لوحة الأبوين
+      </p>
+      <div class="form-group">
+        <input type="password" id="parentPinVerifyInput" class="form-control" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center; font-size:24px; letter-spacing:8px; font-weight:800;" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-parent" style="flex:2;" onclick="verifyParentPinEntry()">فتح الحساب ✅</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="cancelParentPinModal()">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة استعادة كلمة مرور الأبوين عبر واتساب -->
+  <div id="forgotParentPassModal" class="modal-backdrop hidden" onclick="closeForgotPasswordModal()">
+    <div class="modal-card" onclick="event.stopPropagation()" style="text-align:right;">
+      <div style="text-align:center; font-size:44px; margin-bottom:6px;">🔑📲</div>
+      <h3 style="margin:0 0 6px; text-align:center; color:#0f172a;">استعادة كلمة مرور الأبوين</h3>
+      <p style="font-size:12px; color:#64748b; text-align:center; margin:0 0 12px;">
+        أدخل رقم هاتف واتساب المسجل في الحساب لإرسال رمز التحقق
+      </p>
+      <div id="forgotStep1">
+        <div class="form-group">
+          <label>رقم الهاتف المسجل</label>
+          <input type="tel" id="forgotPhoneInput" class="form-control" placeholder="مثال: 07701234567" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-parent" style="flex:2;" id="sendResetOtpBtn" onclick="handleSendResetOtp()">إرسال رمز الاستعادة 📲</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="closeForgotPasswordModal()">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="forgotStep2" class="otp-verify-box hidden">
+        <p style="font-size:12px; color:#0f766e; font-weight:700; margin:0 0 8px;">
+          تم إرسال الرمز إلى <span id="forgotTargetPhoneDisplay" dir="ltr"></span> (الحساب: <b id="forgotUsernameDisplay"></b>)
+        </p>
+        <div class="form-group">
+          <label>رمز التحقق (OTP)</label>
+          <input type="text" id="forgotOtpCodeInput" class="form-control" inputmode="numeric" maxlength="6" placeholder="أدخل الرمز المكون من 6 أرقام" style="text-align:center; font-weight:800; letter-spacing:3px;" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="forgotNewPassInput" class="form-control" placeholder="أدخل كلمة مرور جديدة" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-success" style="flex:2;" id="confirmResetPassBtn" onclick="handleConfirmResetPassword()">تغيير كلمة المرور ✅</button>
+          <button class="btn btn-ghost" style="flex:1;" onclick="closeForgotPasswordModal()">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد حذف طفل -->
+  <div id="deleteChildConfirmModal" class="modal-backdrop hidden" onclick="closeDeleteChildModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-size:48px; margin-bottom:8px;">⚠️🗑️</div>
+      <h3 style="margin:0 0 8px; color:#dc2626;">تأكيد حذف حساب الطفل</h3>
+      <p id="deleteChildConfirmText" style="font-size:14px; line-height:1.7; color:#475569; margin:0 0 18px;"></p>
+      <input type="hidden" id="deleteChildTargetId" />
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-danger" style="flex:1;" id="confirmDeleteChildBtn" onclick="confirmDeleteChild()">نعم، حذف نهائي</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeDeleteChildModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة تأكيد تسجيل الخروج -->
   <div id="logoutConfirmModal" class="modal-backdrop hidden" onclick="closeLogoutModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -999,6 +1252,12 @@
   </div>
 
   <div class="container">
+    <!-- تنبيه وضع عدم الاتصال بالإنترنت -->
+    <div id="offlineFallbackBanner" class="offline-banner hidden">
+      <span>📡 لا يوجد اتصال بالإنترنت — يتم عرض آخر بيانات محفوظة.</span>
+      <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="manualRefreshActiveDashboard()">إعادة المحاولة</button>
+    </div>
+
     <!-- 1. شاشة البداية: اختيار نوع الحساب -->
     <div id="gateScreen" class="gate-screen">
       <div class="hero-badge">⭐ نظام المهام والمكافآت الذكي</div>
@@ -1041,6 +1300,12 @@
         </div>
         <button class="btn btn-primary btn-block" id="loginSubmitBtn" onclick="handleLogin()">دخول</button>
 
+        <div id="forgotPasswordTriggerBox" class="hidden" style="text-align:center; margin-top:10px;">
+          <button type="button" style="background:none; border:none; color:#0284c7; font-weight:700; font-size:13px; cursor:pointer; text-decoration:underline;" onclick="openForgotPasswordModal()">
+            نسيت كلمة المرور؟ استعادتها عبر واتساب 🔑
+          </button>
+        </div>
+
         <div id="parentRegisterBox" class="hidden" style="margin-top:16px; border-top:1px solid #e2e8f0; padding-top:14px;">
           <p style="font-size:13px; color:#64748b; margin:0 0 10px;">ليس لديك حساب أبوين بعد؟ أنشئ حساباً جديداً (تجربة مجانية 7 أيام):</p>
           <div id="parentRegStep1">
@@ -1081,7 +1346,11 @@
           <span id="childRankBadge" class="points-badge">🌱 مبتدئ</span>
           <span id="childStreakPill" class="points-badge">🔥 0</span>
         </div>
-        <button class="btn btn-ghost" onclick="logout()">خروج</button>
+        <div class="top-actions-row">
+          <button type="button" class="icon-action-btn" id="childSoundToggleBtn" onclick="toggleSoundEffects()" title="كتم/تفعيل الصوت">🔊</button>
+          <button type="button" class="icon-action-btn" id="childRefreshBtn" onclick="manualRefreshActiveDashboard()" title="تحديث البيانات">🔄</button>
+          <button class="btn btn-ghost" onclick="logout()">خروج</button>
+        </div>
       </div>
 
       <!-- تبويب الرئيسية -->
@@ -1143,7 +1412,7 @@
             <div class="stat-value" id="childPointsVal">0</div>
           </div>
           <div class="stat-box stat-savings" onclick="switchChildTab('savings')" style="cursor:pointer;">
-            <div class="stat-label">🐷 حصالة الادخار</div>
+            <div class="stat-label">🏦 حصالة الادخار</div>
             <div class="stat-value" id="childSavingsVal">0</div>
           </div>
           <div class="stat-box stat-balance">
@@ -1215,7 +1484,7 @@
           </p>
           <div class="quick-grid">
             <div class="quick-btn" onclick="switchChildTab('tasks')">📋 المهام اليومية</div>
-            <div class="quick-btn" onclick="switchChildTab('savings')">🐷 بنك الادخار</div>
+            <div class="quick-btn" onclick="switchChildTab('savings')">🏦 بنك الادخار</div>
             <div class="quick-btn" onclick="switchChildTab('convert')">🔄 تحويل النقاط</div>
             <div class="quick-btn" onclick="switchChildTab('withdraw')">💰 سحب الأموال</div>
           </div>
@@ -1225,7 +1494,7 @@
       <!-- تبويب بنك الادخار وحصالة الأهداف (Feature 4) -->
       <div id="childTab-savings" class="hidden">
         <div class="card" style="background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); border: 2px solid #6ee7b7;">
-          <h3 style="margin-top:0; color:#065f46;">🐷 بنك الادخار وحصالة الأهداف</h3>
+          <h3 style="margin-top:0; color:#065f46;">🏦 بنك الادخار وحصالة الأهداف</h3>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
             <div style="background:#fff; padding:12px; border-radius:14px; text-align:center; border:1px solid #cbd5e1;">
               <div style="font-size:12px; color:#64748b;">نقاط الصرف الفوري</div>
@@ -1264,7 +1533,7 @@
             <input type="number" id="savTransferAmount" class="form-control" min="10" placeholder="أدخل عدد النقاط" />
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" style="flex:1;" onclick="handleSavingsTransfer('deposit')">إيداع في الحصالة 🐷</button>
+            <button class="btn btn-success" style="flex:1;" onclick="handleSavingsTransfer('deposit')">إيداع في الحصالة 🏦</button>
             <button class="btn btn-ghost" style="flex:1;" onclick="handleSavingsTransfer('withdrawToSpend')">سحب للصرف الفوري</button>
           </div>
         </div>
@@ -1287,16 +1556,22 @@
             <span class="points-badge">نقاط الصرف: <span id="storeChildPts">0</span></span>
           </div>
           <p style="font-size:13px; color:#64748b; margin-top:0;">اختر المكافأة أو الامتياز الذي تحبه واستبدله بنقاط الصرف الفوري!</p>
-          <div id="childStoreList">جاري تحميل المكافآت...</div>
+          <div id="childStoreList">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+          </div>
         </div>
       </div>
 
       <!-- تبويب المهام اليومية -->
       <div id="childTab-tasks" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0;">📋 المهام اليومية</h3>
+          <h3 style="margin-top:0;">📋 مهام اليوم</h3>
           <p style="font-size:13px; color:#64748b; margin-top:0;">كل مهمة تُرسل مرة واحدة فقط في اليوم الواحد. أنجز مهامك لتغذية مرافقك الذكي!</p>
-          <div id="childTasksList">جاري تحميل المهام...</div>
+          <div id="childTasksList">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+          </div>
         </div>
       </div>
 
@@ -1335,16 +1610,24 @@
 
       <!-- تبويب الحركات -->
       <div id="childTab-history" class="hidden">
-        <!-- قسم الطلبات المعلقة بانتظار موافقة الأهل -->
-        <div id="childPendingApprovalsCard" class="card pending-box-card hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0; font-size:16px; color:#92400e;">⏳ طلبات بانتظار موافقة الأهل</h3>
-            <span class="points-badge" id="childPendingCountBadge">0</span>
-          </div>
-          <div id="childPendingApprovalsList"></div>
+        <div class="history-subtabs">
+          <button type="button" class="history-subtab-btn active" id="histBtn-pending" onclick="switchChildHistorySubTab('pending')">
+            ⏳ طلبات بانتظار موافقة الأهل (<span id="childPendingCountBadge">0</span>)
+          </button>
+          <button type="button" class="history-subtab-btn" id="histBtn-logs" onclick="switchChildHistorySubTab('logs')">
+            📜 سجل الحركات والتنبيهات
+          </button>
         </div>
 
-        <div class="card">
+        <!-- قسم الطلبات المعلقة بانتظار موافقة الأهل -->
+        <div id="childPendingApprovalsCard" class="card pending-box-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:16px; color:#92400e;">⏳ طلبات بانتظار موافقة الأهل</h3>
+          </div>
+          <div id="childPendingApprovalsList"><p style="color:#92400e; font-size:13px; margin:0;">لا توجد طلبات معلقة حالياً.</p></div>
+        </div>
+
+        <div id="childTransactionsCard" class="card hidden">
           <h3 style="margin-top:0;">📜 سجل الحركات والتنبيهات</h3>
           <div id="childTransactionsList">لا توجد حركات بعد.</div>
         </div>
@@ -1354,7 +1637,7 @@
       <nav class="bottom-nav">
         <button class="nav-btn active child-nav" data-ctab="home" onclick="switchChildTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
         <button class="nav-btn child-nav" data-ctab="tasks" onclick="switchChildTab('tasks')"><span class="nav-icon">⭐</span>المهام</button>
-        <button class="nav-btn child-nav" data-ctab="savings" onclick="switchChildTab('savings')"><span class="nav-icon">🐷</span>الحصالة</button>
+        <button class="nav-btn child-nav" data-ctab="savings" onclick="switchChildTab('savings')"><span class="nav-icon">🏦</span>الحصالة</button>
         <button class="nav-btn child-nav" data-ctab="convert" onclick="switchChildTab('convert')"><span class="nav-icon">🔄</span>تحويل</button>
         <button class="nav-btn child-nav" data-ctab="withdraw" onclick="switchChildTab('withdraw')"><span class="nav-icon">💵</span>سحب</button>
         <button class="nav-btn child-nav" data-ctab="history" onclick="switchChildTab('history')"><span class="nav-icon">📜</span>الحركات</button>
@@ -1369,9 +1652,11 @@
           <span id="parentNameDisplay">الأبوين</span>
           <span id="parentFamilyCode" class="tag-once"></span>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button id="supportWhatsappBtn" class="btn btn-whatsapp hidden" onclick="openSupportWhatsapp()">💬 الدعم</button>
-          <button class="btn btn-ghost" onclick="logout()">خروج</button>
+        <div class="top-actions-row">
+          <button type="button" class="icon-action-btn" id="parentSoundToggleBtn" onclick="toggleSoundEffects()" title="كتم/تفعيل الصوت">🔊</button>
+          <button type="button" class="icon-action-btn" id="parentRefreshBtn" onclick="manualRefreshActiveDashboard()" title="تحديث البيانات">🔄</button>
+          <button id="supportWhatsappBtn" class="btn btn-whatsapp hidden" style="padding:8px 10px;" onclick="openSupportWhatsapp()">💬</button>
+          <button class="btn btn-ghost" style="padding:8px 12px;" onclick="logout()">خروج</button>
         </div>
       </div>
 
@@ -1385,7 +1670,9 @@
           <p style="font-size:14px; color:#475569; margin-top:0;">
             تابع نقاط أطفالك، شارك بطاقة إنجازهم الأسبوعي على واتساب، أو استخدم التنبيه التربوي الهادئ.
           </p>
-          <div id="parentChildrenSummary">جاري التحميل...</div>
+          <div id="parentChildrenSummary">
+            <div class="skeleton-box"></div>
+          </div>
         </div>
 
         <div class="card">
@@ -1415,13 +1702,13 @@
           <button class="btn btn-parent btn-block" onclick="handleAddChild()">إضافة الطفل وربطه بالحساب</button>
         </div>
 
-        <!-- الميزة 5: قوالب مهام جاهزة مصنفة بضغطة زر -->
+        <!-- الميزة 5: قوالب مهام جاهزة مصنفة + تخصيص المهمة لطفل محدد وأيام الأسبوع -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h4 style="margin:0;" id="taskFormHeading">📝 إضافة مهام العائلة</h4>
             <span class="points-badge" id="familyTasksCounter">0 / 2</span>
           </div>
-          <p style="font-size:12px; color:#64748b; margin-top:0;">اختر تصنيفاً لإضافة مهام جاهزة بضغطة زر، أو اكتب مهمتك الخاصة:</p>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">اختر تصنيفاً لإضافة مهام جاهزة بضغطة زر، أو خصص مهمتك لطفل وأيام محددة:</p>
 
           <div class="cat-tabs" id="taskTemplateCategories">
             <button type="button" class="cat-tab-btn active" onclick="selectTaskCategory('prayer', this)">🕌 الصلاة</button>
@@ -1434,12 +1721,31 @@
 
           <input type="hidden" id="editingTaskId" value="" />
           <div class="form-group">
-            <label>عنوان المهمة (تُرسل مرة واحدة يومياً)</label>
+            <label>عنوان المهمة</label>
             <input type="text" id="newTaskTitle" class="form-control" placeholder="اكتب عنوان المهمة هنا" />
           </div>
           <div class="form-group">
             <label>عدد النقاط</label>
             <input type="number" id="newTaskPoints" class="form-control" placeholder="مثال: 30" />
+          </div>
+          <div class="form-group">
+            <label>تخصيص المهمة لطفل محدد أو للجميع</label>
+            <select id="taskAssignedChildSelect" class="form-control">
+              <option value="ALL">👨‍👩‍👧‍👦 لجميع أطفال العائلة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>أيام ظهور المهمة</label>
+            <div class="days-selector" id="taskScheduleDaysBox">
+              <button type="button" class="day-chip active" data-day="ALL" onclick="toggleTaskDayChip('ALL')">كل الأيام</button>
+              <button type="button" class="day-chip" data-day="0" onclick="toggleTaskDayChip('0')">الأحد</button>
+              <button type="button" class="day-chip" data-day="1" onclick="toggleTaskDayChip('1')">الاثنين</button>
+              <button type="button" class="day-chip" data-day="2" onclick="toggleTaskDayChip('2')">الثلاثاء</button>
+              <button type="button" class="day-chip" data-day="3" onclick="toggleTaskDayChip('3')">الأربعاء</button>
+              <button type="button" class="day-chip" data-day="4" onclick="toggleTaskDayChip('4')">الخميس</button>
+              <button type="button" class="day-chip" data-day="5" onclick="toggleTaskDayChip('5')">الجمعة</button>
+              <button type="button" class="day-chip" data-day="6" onclick="toggleTaskDayChip('6')">السبت</button>
+            </div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary" style="flex:1;" id="saveTaskBtn" onclick="handleSaveTask()">إضافة المهمة</button>
@@ -1509,6 +1815,24 @@
         </div>
       </div>
 
+      <!-- سجل حركات العائلة للأبوين (Audit Log) -->
+      <div id="parentTab-audit" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">📜 سجل حركات العائلة (Audit Log)</h3>
+          </div>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">
+            مراجعة شاملة لجميع النقاط المكتسبة، عمليات التحويل، السحوبات، والخصومات التربوية لكل طفل:
+          </p>
+          <div class="form-group">
+            <select id="auditChildFilter" class="form-control" onchange="renderParentAuditLogs()">
+              <option value="ALL">👨‍👩‍👧‍👦 عرض حركات جميع الأطفال</option>
+            </select>
+          </div>
+          <div id="parentAuditLogsList">لا توجد حركات مسجلة بعد.</div>
+        </div>
+      </div>
+
       <!-- صفحة الاشتراك والباقات للأبوين (Features 8 & 9) -->
       <div id="parentTab-subscription" class="hidden">
         <div id="parentSubStatusCard" class="sub-status-card free-sub">
@@ -1562,6 +1886,22 @@
 
       <!-- إعدادات الأبوين والأطفال -->
       <div id="parentTab-settings" class="hidden">
+        <!-- قفل الحماية السريع PIN لحساب الأبوين -->
+        <div class="card">
+          <h3 style="margin-top:0;">🔐 رمز الحماية السريع (PIN) للأبوين</h3>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">
+            لحماية حساب الأبوين عند مشاركة الهاتف مع الأطفال، عيّن رمز PIN من 4 أرقام يُطلب عند فتح الحساب:
+          </p>
+          <div class="form-group">
+            <label>رمز PIN (4 أرقام - اتركه فارغاً للإلغاء)</label>
+            <input type="text" id="parentPinSettingInput" class="form-control" inputmode="numeric" maxlength="4" placeholder="مثال: 2580" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-parent" style="flex:2;" onclick="handleSaveParentPin(false)">حفظ رمز PIN 🔒</button>
+            <button class="btn btn-ghost" style="flex:1;" onclick="handleSaveParentPin(true)">إلغاء القفل</button>
+          </div>
+        </div>
+
         <div class="card" id="parentStreakSettingCard">
           <h3 style="margin-top:0;">🔥 مكافأة صندوق الكنز الأسبوعي (7 أيام متواصلة)</h3>
           <p style="font-size:13px; color:#64748b; margin-top:0;">
@@ -1596,7 +1936,7 @@
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;">🧒 تعديل بيانات وحسابات الأطفال</h3>
+          <h3 style="margin-top:0;">🧒 إدارة وتعديل حسابات الأطفال</h3>
           <div id="editChildEmptyMsg" style="color:#64748b; font-size:13px;">لا يوجد أطفال مسجلون حالياً.</div>
           <div id="editChildFormContainer" class="hidden">
             <div class="form-group">
@@ -1626,14 +1966,26 @@
               <input type="text" id="editChildPassword" class="form-control" placeholder="أدخل كلمة مرور جديدة أو اتركها فارغة" />
             </div>
             <button class="btn btn-secondary btn-block" onclick="handleUpdateChildProfile()">حفظ بيانات الطفل</button>
+
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-warning" style="flex:1;" id="toggleSuspendChildBtn" onclick="handleToggleChildSuspension()">⏸️ إيقاف الحساب مؤقتاً</button>
+              <button type="button" class="btn btn-danger" style="flex:1;" onclick="openDeleteChildModal()">🗑️ حذف الطفل</button>
+            </div>
           </div>
         </div>
       </div>
 
       <nav class="bottom-nav">
         <button class="nav-btn active parent-nav" data-ptab="home" onclick="switchParentTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
-        <button class="nav-btn parent-nav" data-ptab="tasks" onclick="switchParentTab('tasks')"><span class="nav-icon">📋</span>طلبات المهام</button>
-        <button class="nav-btn parent-nav" data-ptab="withdraws" onclick="switchParentTab('withdraws')"><span class="nav-icon">💰</span>طلبات السحب</button>
+        <button class="nav-btn parent-nav" data-ptab="tasks" onclick="switchParentTab('tasks')">
+          <span class="nav-icon">📋<span id="badgePendingTasks" class="nav-badge hidden">0</span></span>
+          طلبات المهام
+        </button>
+        <button class="nav-btn parent-nav" data-ptab="withdraws" onclick="switchParentTab('withdraws')">
+          <span class="nav-icon">💰<span id="badgePendingWithdraws" class="nav-badge hidden">0</span></span>
+          طلبات السحب
+        </button>
+        <button class="nav-btn parent-nav" data-ptab="audit" onclick="switchParentTab('audit')"><span class="nav-icon">📜</span>السجل</button>
         <button class="nav-btn parent-nav" data-ptab="subscription" onclick="switchParentTab('subscription')"><span class="nav-icon">👑</span>الاشتراك</button>
         <button class="nav-btn parent-nav" data-ptab="settings" onclick="switchParentTab('settings')"><span class="nav-icon">⚙️</span>الإعدادات</button>
       </nav>
@@ -1647,6 +1999,9 @@
     const SESSION_STORAGE_KEY = "tahadi_alabtal_session_v1";
     const VIEW_STORAGE_KEY = "tahadi_alabtal_view_v1";
     const PARENT_HIDDEN_AT_KEY = "tahadi_alabtal_parent_hidden_at_v1";
+    const SOUND_MUTE_KEY = "tahadi_alabtal_sound_muted_v1";
+    const CACHE_CHILD_DASH_PREFIX = "tahadi_alabtal_child_cache_";
+    const CACHE_PARENT_DASH_PREFIX = "tahadi_alabtal_parent_cache_";
     const PARENT_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 دقائق
 
     // تعريفات المرافق الذكي وملابسه (Feature 1)
@@ -1663,6 +2018,16 @@
       { id: "cape", icon: "🦸", name: "وشاح البطل الخارق", cost: 150 },
       { id: "rocket", icon: "🚀", name: "حقيبة الصاروخ النفاث", cost: 220 }
     ];
+
+    const DAY_NAMES_AR = {
+      "0": "الأحد",
+      "1": "الاثنين",
+      "2": "الثلاثاء",
+      "3": "الأربعاء",
+      "4": "الخميس",
+      "5": "الجمعة",
+      "6": "السبت"
+    };
 
     // قوالب المهام الجاهزة المصنفة للأب (Feature 5)
     const TASK_TEMPLATES_BY_CATEGORY = {
@@ -1698,13 +2063,150 @@
     let childDataCache = null;
     let parentTasksCache = [];
     let parentChildrenCache = [];
+    let parentAuditLogsCache = [];
     let pendingOtpRequestId = "";
+    let pendingResetOtpRequestId = "";
     let currentSupportWhatsapp = "";
     let currentSalesWhatsapp = "07803342472";
     let currentSubscriptionPrice = "3000";
     let currentViewState = { view: "gate", role: null, tab: "home" };
     let isHandlingPopState = false;
     let activeReportChild = null;
+    let selectedTaskDays = ["ALL"];
+    let isParentPinVerified = false;
+    let isSoundMuted = localStorage.getItem(SOUND_MUTE_KEY) === "true";
+
+    // دالة الحماية من XSS لتنظيف النصوص قبل إدراجها في innerHTML
+    function escapeHTML(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // تحويل الأرقام العربية إلى إنجليزية بدون MutationObserver يستهلك الأداء
+    function toEnglishNumbers(val) {
+      return String(val === null || val === undefined ? "" : val)
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    }
+
+    function formatNumber(num) {
+      return toEnglishNumbers(Number(num || 0).toLocaleString("en-US"));
+    }
+
+    document.addEventListener("input", (e) => {
+      const target = e.target;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
+        if (/[٠-٩]/.test(target.value)) {
+          const pos = target.selectionStart;
+          target.value = toEnglishNumbers(target.value);
+          try { target.setSelectionRange(pos, pos); } catch (err) {}
+        }
+      }
+    });
+
+    // نظام المؤثرات الصوتية الخفيفة (Web Audio API بدون ملفات خارجية)
+    function playSoundEffect(type) {
+      if (isSoundMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const playTone = (freq, startOffset, duration, wave = "sine", gainVal = 0.14) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(gainVal, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration);
+        };
+
+        if (type === "task") {
+          playTone(523.25, 0, 0.14, "triangle", 0.16);
+          playTone(659.25, 0.1, 0.16, "triangle", 0.16);
+          playTone(783.99, 0.2, 0.25, "triangle", 0.18);
+        } else if (type === "chest") {
+          playTone(523.25, 0, 0.12, "sine", 0.16);
+          playTone(659.25, 0.09, 0.12, "sine", 0.16);
+          playTone(783.99, 0.18, 0.14, "sine", 0.16);
+          playTone(1046.5, 0.28, 0.35, "triangle", 0.2);
+        } else if (type === "reward") {
+          playTone(659.25, 0, 0.15, "sine", 0.15);
+          playTone(880.0, 0.12, 0.28, "sine", 0.18);
+        } else if (type === "click") {
+          playTone(440, 0, 0.06, "sine", 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function updateSoundButtonsUI() {
+      const icon = isSoundMuted ? "🔇" : "🔊";
+      const cBtn = document.getElementById("childSoundToggleBtn");
+      const pBtn = document.getElementById("parentSoundToggleBtn");
+      if (cBtn) cBtn.textContent = icon;
+      if (pBtn) pBtn.textContent = icon;
+    }
+
+    function toggleSoundEffects() {
+      isSoundMuted = !isSoundMuted;
+      try { localStorage.setItem(SOUND_MUTE_KEY, String(isSoundMuted)); } catch (e) {}
+      updateSoundButtonsUI();
+      if (!isSoundMuted) {
+        playSoundEffect("click");
+        showToast("تم تفعيل المؤثرات الصوتية 🔊");
+      } else {
+        showToast("تم كتم الصوت 🔇");
+      }
+    }
+
+    // إدارة حالة الاتصال بالإنترنت (Offline Fallback)
+    function updateOfflineBannerState(forceOffline = false) {
+      const isOffline = forceOffline || !navigator.onLine;
+      const banner = document.getElementById("offlineFallbackBanner");
+      if (banner) {
+        banner.classList.toggle("hidden", !isOffline);
+      }
+    }
+
+    window.addEventListener("online", () => {
+      updateOfflineBannerState(false);
+      showToast("عادت الشبكة! جاري تحديث البيانات... 🌐");
+      manualRefreshActiveDashboard();
+    });
+
+    window.addEventListener("offline", () => {
+      updateOfflineBannerState(true);
+      showToast("انقطع الاتصال بالإنترنت — وضع العرض دون اتصال 📡");
+    });
+
+    function setLoadingState(isLoading) {
+      const pill = document.getElementById("globalLoadingPill");
+      const cRef = document.getElementById("childRefreshBtn");
+      const pRef = document.getElementById("parentRefreshBtn");
+      if (pill) pill.classList.toggle("hidden", !isLoading);
+      if (cRef) cRef.classList.toggle("spinning", isLoading);
+      if (pRef) pRef.classList.toggle("spinning", isLoading);
+    }
+
+    async function manualRefreshActiveDashboard() {
+      playSoundEffect("click");
+      if (!currentUser) return;
+      if (selectedRole === "child") {
+        await refreshChildDashboard();
+        showToast("تم تحديث بياناتك بنجاح ✨");
+      } else if (selectedRole === "parent") {
+        await refreshParentDashboard();
+        showToast("تم تحديث بيانات العائلة بنجاح ✨");
+      }
+    }
 
     // حساب رتبة الطفل بناءً على مجموع نقاطه (Feature 3)
     function computeChildRank(totalEarnedPts) {
@@ -1802,7 +2304,7 @@
 
     function formatDisplayDate(dateVal) {
       if (!dateVal) return "";
-      const str = String(dateVal).trim();
+      const str = toEnglishNumbers(String(dateVal).trim());
       if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
       if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(str)) return str.slice(0, 16);
       const parsed = new Date(str);
@@ -1829,7 +2331,39 @@
       }
     }
 
+    // التحقق من رمز PIN السريع عند فتح حساب الأبوين إذا كان مفعلاً
+    function checkAndPromptParentPin() {
+      if (!currentUser || selectedRole !== "parent") return true;
+      const savedPin = String(currentUser.parentPin || "").trim();
+      if (!savedPin || isParentPinVerified) return true;
+      document.getElementById("parentPinVerifyInput").value = "";
+      document.getElementById("parentPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("parentPinVerifyInput").focus(), 100);
+      return false;
+    }
+
+    function verifyParentPinEntry() {
+      const entered = toEnglishNumbers(document.getElementById("parentPinVerifyInput").value.trim());
+      const expected = String(currentUser && currentUser.parentPin ? currentUser.parentPin : "").trim();
+      if (entered === expected) {
+        isParentPinVerified = true;
+        document.getElementById("parentPinModal").classList.add("hidden");
+        playSoundEffect("click");
+        showToast("تم التحقق من رمز الحماية ✅");
+      } else {
+        showToast("رمز الحماية PIN غير صحيح ❌");
+        document.getElementById("parentPinVerifyInput").value = "";
+      }
+    }
+
+    function cancelParentPinModal() {
+      document.getElementById("parentPinModal").classList.add("hidden");
+      performLogout();
+    }
+
     window.addEventListener("load", async () => {
+      updateSoundButtonsUI();
+      updateOfflineBannerState(false);
       selectTaskCategory("prayer", document.querySelector("#taskTemplateCategories .cat-tab-btn"));
       try {
         const savedSessionRaw = localStorage.getItem(SESSION_STORAGE_KEY);
@@ -1876,6 +2410,7 @@
               updateSupportButtonUI(currentUser.isSubscribed, currentUser.supportWhatsapp);
               switchParentTab(targetTab, true);
               history.replaceState({ view: "parent", role: "parent", tab: targetTab }, "");
+              checkAndPromptParentPin();
               await refreshParentDashboard();
               return;
             }
@@ -1897,7 +2432,11 @@
     });
 
     window.addEventListener("popstate", (event) => {
-      const openModals = ["logoutConfirmModal", "storeLockedModal", "treasureChestModal", "weeklyReportModal", "deductPointsModal"];
+      const openModals = [
+        "logoutConfirmModal", "storeLockedModal", "treasureChestModal",
+        "weeklyReportModal", "deductPointsModal", "forgotParentPassModal",
+        "deleteChildConfirmModal"
+      ];
       for (const mId of openModals) {
         const mEl = document.getElementById(mId);
         if (mEl && !mEl.classList.contains("hidden")) {
@@ -1956,7 +2495,7 @@
 
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      el.textContent = toEnglishNumbers(msg);
       el.classList.remove("hidden");
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
@@ -1987,12 +2526,22 @@
         showToast("يرجى وضع رابط Web App URL أولاً في الكود");
         return { success: false, message: "API_URL غير مهيأ" };
       }
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
+      if (!navigator.onLine) {
+        updateOfflineBannerState(true);
+        throw new Error("OFFLINE");
+      }
+      setLoadingState(true);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        updateOfflineBannerState(false);
+        return await res.json();
+      } finally {
+        setLoadingState(false);
+      }
     }
 
     function openLogin(role, skipHistory = false) {
@@ -2010,6 +2559,7 @@
         document.getElementById("loginUsernameLabel").textContent = "اسم المستخدم";
         document.getElementById("loginUsername").placeholder = "أدخل اسم المستخدم";
         document.getElementById("parentRegisterBox").classList.add("hidden");
+        document.getElementById("forgotPasswordTriggerBox").classList.add("hidden");
       } else {
         document.body.classList.add("parent-mode");
         document.getElementById("loginRoleBadge").textContent = "حساب الأبوين 👨‍👩‍👧‍👦";
@@ -2017,6 +2567,7 @@
         document.getElementById("loginUsernameLabel").textContent = "اسم المستخدم أو رقم الهاتف";
         document.getElementById("loginUsername").placeholder = "أدخل اسم المستخدم أو رقم الهاتف";
         document.getElementById("parentRegisterBox").classList.remove("hidden");
+        document.getElementById("forgotPasswordTriggerBox").classList.remove("hidden");
       }
 
       if (!skipHistory) {
@@ -2058,18 +2609,21 @@
       childDataCache = null;
       parentTasksCache = [];
       parentChildrenCache = [];
+      parentAuditLogsCache = [];
       currentSupportWhatsapp = "";
+      isParentPinVerified = false;
       clearAppState();
       updateSupportButtonUI(false, "");
       cancelEditTask();
       document.getElementById("childApp").classList.add("hidden");
       document.getElementById("parentApp").classList.add("hidden");
+      document.getElementById("parentPinModal").classList.add("hidden");
       backToGate();
     }
 
     async function handleLogin() {
-      const username = document.getElementById("loginUsername").value.trim();
-      const password = document.getElementById("loginPassword").value.trim();
+      const username = toEnglishNumbers(document.getElementById("loginUsername").value.trim());
+      const password = toEnglishNumbers(document.getElementById("loginPassword").value.trim());
       if (!username || !password) return showToast("أدخل اسم المستخدم وكلمة المرور");
 
       const btn = document.getElementById("loginSubmitBtn");
@@ -2081,6 +2635,7 @@
         if (!res.success) return showToast(res.message || "بيانات الدخول غير صحيحة");
 
         currentUser = res.user;
+        isParentPinVerified = true; // تم التحقق للتو عبر اسم المستخدم وكلمة المرور
         try { localStorage.removeItem(PARENT_HIDDEN_AT_KEY); } catch (e) {}
         document.getElementById("loginScreen").classList.add("hidden");
 
@@ -2098,10 +2653,83 @@
           await refreshParentDashboard();
         }
       } catch (e) {
-        showToast("تعذر الاتصال بالخادم، تحقق من رابط API");
+        showToast("تعذر الاتصال بالخادم، تحقق من اتصال الإنترنت");
       } finally {
         btn.disabled = false;
         btn.textContent = "دخول";
+      }
+    }
+
+    // استعادة كلمة المرور للأبوين عبر واتساب
+    function openForgotPasswordModal() {
+      pendingResetOtpRequestId = "";
+      document.getElementById("forgotPhoneInput").value = "";
+      document.getElementById("forgotOtpCodeInput").value = "";
+      document.getElementById("forgotNewPassInput").value = "";
+      document.getElementById("forgotStep1").classList.remove("hidden");
+      document.getElementById("forgotStep2").classList.add("hidden");
+      document.getElementById("forgotParentPassModal").classList.remove("hidden");
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById("forgotParentPassModal").classList.add("hidden");
+    }
+
+    async function handleSendResetOtp() {
+      const phone = toEnglishNumbers(document.getElementById("forgotPhoneInput").value.trim());
+      if (!phone) return showToast("أدخل رقم الهاتف المسجل في الحساب");
+
+      const btn = document.getElementById("sendResetOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الإرسال...";
+      try {
+        const res = await callApi({ action: "sendResetParentOtp", phone });
+        showToast(res.message);
+        if (res.success && res.requestId) {
+          pendingResetOtpRequestId = res.requestId;
+          document.getElementById("forgotTargetPhoneDisplay").textContent = res.phone || phone;
+          document.getElementById("forgotUsernameDisplay").textContent = res.username || "";
+          document.getElementById("forgotStep1").classList.add("hidden");
+          document.getElementById("forgotStep2").classList.remove("hidden");
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال رمز الاستعادة 📲";
+      }
+    }
+
+    async function handleConfirmResetPassword() {
+      const code = toEnglishNumbers(document.getElementById("forgotOtpCodeInput").value.trim());
+      const newPassword = toEnglishNumbers(document.getElementById("forgotNewPassInput").value.trim());
+      if (!pendingResetOtpRequestId || !code || !newPassword) {
+        return showToast("أدخل رمز التحقق وكلمة المرور الجديدة");
+      }
+
+      const btn = document.getElementById("confirmResetPassBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري التحديث...";
+      try {
+        const res = await callApi({
+          action: "resetParentPassword",
+          requestId: pendingResetOtpRequestId,
+          code,
+          newPassword
+        });
+        showToast(res.message);
+        if (res.success) {
+          if (res.username) {
+            document.getElementById("loginUsername").value = res.username;
+          }
+          document.getElementById("loginPassword").value = newPassword;
+          closeForgotPasswordModal();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تغيير كلمة المرور ✅";
       }
     }
 
@@ -2113,9 +2741,9 @@
     }
 
     async function handleSendParentOtp() {
-      const username = document.getElementById("regParentUser").value.trim();
-      const phone = document.getElementById("regParentPhone").value.trim();
-      const password = document.getElementById("regParentPass").value.trim();
+      const username = toEnglishNumbers(document.getElementById("regParentUser").value.trim());
+      const phone = toEnglishNumbers(document.getElementById("regParentPhone").value.trim());
+      const password = toEnglishNumbers(document.getElementById("regParentPass").value.trim());
       if (!username || !phone || !password) return showToast("أدخل اسم المستخدم ورقم الهاتف وكلمة المرور");
 
       const btn = document.getElementById("sendOtpBtn");
@@ -2141,7 +2769,7 @@
     }
 
     async function handleRegisterParent() {
-      const code = document.getElementById("regParentOtpCode").value.trim();
+      const code = toEnglishNumbers(document.getElementById("regParentOtpCode").value.trim());
       if (!pendingOtpRequestId) return showToast("يرجى طلب رمز التحقق أولاً");
       if (!code) return showToast("أدخل رمز التحقق المرسل عبر واتساب");
 
@@ -2211,44 +2839,35 @@
       document.getElementById("storeLockedModal").classList.add("hidden");
     }
 
-    async function refreshChildDashboard() {
-      const res = await callApi({ action: "getChildDashboard", childId: currentUser.id });
-      if (!res.success) {
-        if (res.locked) {
-          showToast(res.message);
-          performLogout();
-        }
-        return;
-      }
-
+    function applyChildDashboardData(res) {
       childDataCache = res;
       const c = res.child;
       document.getElementById("childNameDisplay").textContent = c.name;
       document.getElementById("childAvatar").textContent = c.avatar || "🦁";
-      document.getElementById("childPointsVal").textContent = c.points;
-      document.getElementById("childSavingsVal").textContent = c.savingsPoints || 0;
-      document.getElementById("childBalanceVal").textContent = Number(c.balance).toLocaleString() + " د.ع";
-      document.getElementById("convertAvailablePts").textContent = c.points;
-      document.getElementById("withdrawAvailableBal").textContent = Number(c.balance).toLocaleString();
-      document.getElementById("storeChildPts").textContent = c.points;
-      document.getElementById("petStoreChildPts").textContent = c.points;
+      document.getElementById("childPointsVal").textContent = formatNumber(c.points);
+      document.getElementById("childSavingsVal").textContent = formatNumber(c.savingsPoints || 0);
+      document.getElementById("childBalanceVal").textContent = formatNumber(c.balance) + " د.ع";
+      document.getElementById("convertAvailablePts").textContent = formatNumber(c.points);
+      document.getElementById("withdrawAvailableBal").textContent = formatNumber(c.balance);
+      document.getElementById("storeChildPts").textContent = formatNumber(c.points);
+      document.getElementById("petStoreChildPts").textContent = formatNumber(c.points);
 
-      // 1. تحديث المرافق الذكي (Virtual Pet / Buddy)
+      // 1. تحديث المرافق الذكي
       renderPetBuddyUI(c, res.isSubscribed, res.todayStr);
 
       // 3. تحديث رتبة الطفل وشريط التقدم والأوسمة
       const rank = computeChildRank(c.totalEarnedPoints || c.points);
       document.getElementById("childRankBadge").textContent = rank.title;
       document.getElementById("rankCurrentTitle").textContent = rank.title;
-      document.getElementById("rankTotalPointsBadge").textContent = `${c.totalEarnedPoints || c.points} نقطة مكتسبة`;
+      document.getElementById("rankTotalPointsBadge").textContent = `${formatNumber(c.totalEarnedPoints || c.points)} نقطة مكتسبة`;
       document.getElementById("rankProgressBar").style.width = `${rank.percent}%`;
       document.getElementById("rankNextStepText").textContent = rank.next
-        ? `اجمع ${rank.next - (c.totalEarnedPoints || c.points)} نقطة للوصول إلى رتبة: ${rank.nextTitle}`
+        ? `اجمع ${formatNumber(rank.next - (c.totalEarnedPoints || c.points))} نقطة للوصول إلى رتبة: ${rank.nextTitle}`
         : "لقد وصلت إلى أعلى رتبة في عالم الأبطال! 🏆";
 
       const badgesRow = document.getElementById("childEarnedBadgesRow");
       const badges = c.badgesList ? c.badgesList.split(",").map(s => s.trim()).filter(Boolean) : [];
-      badgesRow.innerHTML = badges.map(b => `<span class="points-badge" style="font-size:11px;">${b}</span>`).join("");
+      badgesRow.innerHTML = badges.map(b => `<span class="points-badge" style="font-size:11px;">${escapeHTML(b)}</span>`).join("");
 
       // 4. تحديث بنك الادخار وحصالة الأهداف
       renderSavingsPiggyUI(c);
@@ -2257,7 +2876,7 @@
       const sCount = Number(c.streakCount || 0);
       document.getElementById("childStreakPill").textContent = `🔥 ${sCount}`;
       document.getElementById("childStreakCountBadge").textContent = `${sCount} / 7 أيام`;
-      document.getElementById("chest7RewardLabel").textContent = `+${res.streakBonusPoints || 100} نقطة + وسام ذهبي`;
+      document.getElementById("chest7RewardLabel").textContent = `+${formatNumber(res.streakBonusPoints || 100)} نقطة + وسام ذهبي`;
 
       const chest3Box = document.getElementById("chest3Box");
       const chest3Btn = document.getElementById("chest3Btn");
@@ -2306,10 +2925,10 @@
           <div class="task-item" style="padding:10px; margin-bottom:8px; ${s.id === c.id ? 'border-color:#f59e0b; background:#fffbeb;' : ''}">
             <div class="task-header">
               <div>
-                <b>#${idx + 1} ${s.avatar} ${s.name}</b>
-                <div style="font-size:11px; color:#64748b;">🔥 التزام: ${s.streakCount} أيام</div>
+                <b>#${idx + 1} ${escapeHTML(s.avatar)} ${escapeHTML(s.name)}</b>
+                <div style="font-size:11px; color:#64748b;">🔥 التزام: ${Number(s.streakCount || 0)} أيام</div>
               </div>
-              <span class="points-badge">${s.totalEarnedPoints} نقطة</span>
+              <span class="points-badge">${formatNumber(s.totalEarnedPoints)} نقطة</span>
             </div>
           </div>
         `).join("");
@@ -2324,18 +2943,40 @@
       renderChildTransactions(res.transactions);
     }
 
+    async function refreshChildDashboard() {
+      const cacheKey = CACHE_CHILD_DASH_PREFIX + currentUser.id;
+      try {
+        const res = await callApi({ action: "getChildDashboard", childId: currentUser.id });
+        if (!res.success) {
+          if (res.locked) {
+            showToast(res.message);
+            performLogout();
+          }
+          return;
+        }
+        try { localStorage.setItem(cacheKey, JSON.stringify(res)); } catch (e) {}
+        applyChildDashboardData(res);
+      } catch (err) {
+        updateOfflineBannerState(true);
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            applyChildDashboardData(JSON.parse(cachedRaw));
+          }
+        } catch (e) {}
+      }
+    }
+
     // عرض المرافق الذكي وحالته (Feature 1, 8, 9)
     function renderPetBuddyUI(c, isSubscribed, todayStr) {
       const petKey = PET_CATALOG[c.petType] ? c.petType : "lion";
       const petMeta = PET_CATALOG[petKey];
       const totalPts = Number(c.totalEarnedPoints || c.points || 0);
 
-      // في النسخة المجانية يظهر المستوى الأول فقط، وفي المدفوعة ترتفع المستويات العليا
       const rawLevel = Math.floor(totalPts / 200) + 1;
       const petLevel = isSubscribed ? rawLevel : 1;
       const progressPct = isSubscribed ? Math.min(100, Math.round(((totalPts % 200) / 200) * 100)) : 100;
 
-      // فحص حالة المرافق: إذا توقف الاشتراك أو أهمل الطفل مهامه يظهر نعساناً أو حزيناً
       const isNeglected = !c.lastStreakDate || (todayStr && c.lastStreakDate < todayStr && Number(c.streakCount || 0) === 0);
       const isSadOrSleepy = !isSubscribed || isNeglected;
 
@@ -2365,7 +3006,6 @@
         nextHintEl.textContent = `متبقي ${200 - (totalPts % 200)} نقطة للمستوى ${petLevel + 1}`;
       }
 
-      // إظهار الإكسسوار المرتدى
       const accBadge = document.getElementById("petEquippedAcc");
       const accObj = PET_ACCESSORIES.find(a => a.id === c.petAccessories);
       if (isSubscribed && accObj) {
@@ -2381,13 +3021,18 @@
     }
 
     async function selectPetBuddy(petType) {
-      const res = await callApi({
-        action: "updatePetConfig",
-        childId: currentUser.id,
-        petType: petType
-      });
-      showToast(res.message);
-      if (res.success) await refreshChildDashboard();
+      playSoundEffect("click");
+      try {
+        const res = await callApi({
+          action: "updatePetConfig",
+          childId: currentUser.id,
+          petType: petType
+        });
+        showToast(res.message);
+        if (res.success) await refreshChildDashboard();
+      } catch (e) {
+        showToast("تعذر تحديث المرافق، تحقق من الإنترنت");
+      }
     }
 
     function renderPetAccessoriesStore(c, isSubscribed) {
@@ -2399,12 +3044,12 @@
         return `
           <div class="task-item" style="padding:10px;">
             <div class="task-header">
-              <div class="task-title">${acc.icon} ${acc.name}</div>
-              <span class="points-badge">${isOwned ? "مملوك ✅" : acc.cost + " نقطة"}</span>
+              <div class="task-title">${escapeHTML(acc.icon)} ${escapeHTML(acc.name)}</div>
+              <span class="points-badge">${isOwned ? "مملوك ✅" : formatNumber(acc.cost) + " نقطة"}</span>
             </div>
             <div class="task-footer">
               <span class="tag-once">${isEquipped ? "مرتدى حالياً ✨" : "إكسسوار للمرافق"}</span>
-              <button class="btn ${isOwned ? 'btn-secondary' : 'btn-primary'}" ${!isSubscribed || isEquipped ? 'disabled' : ''} onclick="buyOrEquipPetAcc('${acc.id}', '${acc.name}', ${acc.cost})">
+              <button class="btn ${isOwned ? 'btn-secondary' : 'btn-primary'}" ${!isSubscribed || isEquipped ? 'disabled' : ''} onclick="buyOrEquipPetAcc('${escapeHTML(acc.id)}', '${escapeHTML(acc.name)}', ${Number(acc.cost)})">
                 ${isEquipped ? "مرتدى" : (isOwned ? "ارتداء 👕" : "شراء للمرافق")}
               </button>
             </div>
@@ -2414,15 +3059,22 @@
     }
 
     async function buyOrEquipPetAcc(accId, accName, cost) {
-      const res = await callApi({
-        action: "buyPetAccessory",
-        childId: currentUser.id,
-        accId,
-        accName,
-        cost
-      });
-      showToast(res.message);
-      if (res.success) await refreshChildDashboard();
+      try {
+        const res = await callApi({
+          action: "buyPetAccessory",
+          childId: currentUser.id,
+          accId,
+          accName,
+          cost
+        });
+        showToast(res.message);
+        if (res.success) {
+          playSoundEffect("reward");
+          await refreshChildDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، تحقق من الإنترنت");
+      }
     }
 
     async function claimTreasureChest(days) {
@@ -2430,18 +3082,23 @@
         document.getElementById("storeLockedModal").classList.remove("hidden");
         return;
       }
-      const res = await callApi({
-        action: "openTreasureChest",
-        childId: currentUser.id,
-        chestDays: days
-      });
-      if (!res.success) {
-        showToast(res.message);
-        return;
+      try {
+        const res = await callApi({
+          action: "openTreasureChest",
+          childId: currentUser.id,
+          chestDays: days
+        });
+        if (!res.success) {
+          showToast(res.message);
+          return;
+        }
+        playSoundEffect("chest");
+        document.getElementById("treasureRewardDesc").textContent = toEnglishNumbers(res.message);
+        document.getElementById("treasureChestModal").classList.remove("hidden");
+        await refreshChildDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، تحقق من الإنترنت");
       }
-      document.getElementById("treasureRewardDesc").textContent = res.message;
-      document.getElementById("treasureChestModal").classList.remove("hidden");
-      await refreshChildDashboard();
     }
 
     function closeTreasureModal() {
@@ -2457,18 +3114,18 @@
       const remaining = target > 0 ? Math.max(0, target - saved) : 0;
 
       document.getElementById("homeSavingsGoalTitle").textContent = goalTitle;
-      document.getElementById("homeSavingsGoalRatio").textContent = target > 0 ? `${saved} / ${target}` : `${saved} نقطة`;
+      document.getElementById("homeSavingsGoalRatio").textContent = target > 0 ? `${formatNumber(saved)} / ${formatNumber(target)}` : `${formatNumber(saved)} نقطة`;
       document.getElementById("homeSavingsProgressBar").style.width = `${pct}%`;
       document.getElementById("homeSavingsRemainingText").textContent = target > 0
-        ? (remaining === 0 ? "🎉 مبروك! حققت هدفك بالكامل!" : `متبقي ${remaining} نقطة لتحقيق حلمك (${pct}%)`)
+        ? (remaining === 0 ? "🎉 مبروك! حققت هدفك بالكامل!" : `متبقي ${formatNumber(remaining)} نقطة لتحقيق حلمك (${pct}%)`)
         : "اضغط هنا لتحديد هدفك الكبير (مثل دراجة أو لعبة) والادخار له!";
 
-      document.getElementById("savTabSpendPts").textContent = c.points;
-      document.getElementById("savTabSavedPts").textContent = saved;
+      document.getElementById("savTabSpendPts").textContent = formatNumber(c.points);
+      document.getElementById("savTabSavedPts").textContent = formatNumber(saved);
       document.getElementById("savGoalDisplayTitle").textContent = `الهدف الحالي: ${goalTitle}`;
       document.getElementById("savGoalProgressBar").style.width = `${pct}%`;
       document.getElementById("savGoalRemainingDetails").textContent = target > 0
-        ? `المدّخر: ${saved} من ${target} نقطة — متبقي ${remaining} نقطة لتحقيق الهدف!`
+        ? `المدّخر: ${formatNumber(saved)} من ${formatNumber(target)} نقطة — متبقي ${formatNumber(remaining)} نقطة لتحقيق الهدف!`
         : "حدد هدفك بالأسفل لتبدأ رحلة الادخار!";
 
       if (c.savingsGoalTitle) document.getElementById("savGoalTitleInput").value = c.savingsGoalTitle;
@@ -2477,34 +3134,46 @@
 
     async function handleSaveGoal() {
       const goalTitle = document.getElementById("savGoalTitleInput").value.trim();
-      const goalTarget = Number(document.getElementById("savGoalTargetInput").value);
+      const goalTarget = Number(toEnglishNumbers(document.getElementById("savGoalTargetInput").value));
       if (!goalTitle || !goalTarget || goalTarget < 50) {
         return showToast("أدخل اسم الهدف وعدد نقاط لا يقل عن 50");
       }
-      const res = await callApi({
-        action: "manageSavingsPiggy",
-        subAction: "setGoal",
-        childId: currentUser.id,
-        goalTitle,
-        goalTarget
-      });
-      showToast(res.message);
-      if (res.success) await refreshChildDashboard();
+      try {
+        const res = await callApi({
+          action: "manageSavingsPiggy",
+          subAction: "setGoal",
+          childId: currentUser.id,
+          goalTitle,
+          goalTarget
+        });
+        showToast(res.message);
+        if (res.success) {
+          playSoundEffect("click");
+          await refreshChildDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، تحقق من الإنترنت");
+      }
     }
 
     async function handleSavingsTransfer(subAction) {
-      const amount = Number(document.getElementById("savTransferAmount").value);
+      const amount = Number(toEnglishNumbers(document.getElementById("savTransferAmount").value));
       if (!amount || amount <= 0) return showToast("أدخل عدد نقاط صحيح");
-      const res = await callApi({
-        action: "manageSavingsPiggy",
-        subAction,
-        childId: currentUser.id,
-        amount
-      });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("savTransferAmount").value = "";
-        await refreshChildDashboard();
+      try {
+        const res = await callApi({
+          action: "manageSavingsPiggy",
+          subAction,
+          childId: currentUser.id,
+          amount
+        });
+        showToast(res.message);
+        if (res.success) {
+          playSoundEffect("reward");
+          document.getElementById("savTransferAmount").value = "";
+          await refreshChildDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم، تحقق من الإنترنت");
       }
     }
 
@@ -2520,14 +3189,14 @@
         return `
           <div class="task-item">
             <div class="task-header">
-              <div class="task-title" style="font-size:16px;">${r.icon || "🎁"} ${r.title}</div>
-              <span class="points-badge">${r.points} نقطة</span>
+              <div class="task-title" style="font-size:16px;">${escapeHTML(r.icon || "🎁")} ${escapeHTML(r.title)}</div>
+              <span class="points-badge">${formatNumber(r.points)} نقطة</span>
             </div>
             <div class="task-footer">
               <span class="${canAfford ? "tag-repeat" : "tag-once"}">
                 ${canAfford ? "نقاط الصرف تكفي للشراء ✨" : "اجمع المزيد من نقاط الصرف"}
               </span>
-              <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${r.id}', this)">
+              <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${escapeHTML(r.id)}', this)">
                 استبدال 🎁
               </button>
             </div>
@@ -2549,6 +3218,7 @@
         });
         showToast(res.message);
         if (res.success) {
+          playSoundEffect("reward");
           await refreshChildDashboard();
         } else if (btnEl) {
           btnEl.disabled = false;
@@ -2563,11 +3233,17 @@
       }
     }
 
-    // الميزة 10: جميع طلبات إنجاز المهام مرة واحدة فقط في اليوم
+    function formatScheduleBadgeText(scheduleDays) {
+      const raw = String(scheduleDays || "ALL").trim();
+      if (!raw || raw.toUpperCase() === "ALL") return "مرة واحدة يومياً";
+      const labels = raw.split(",").map(d => DAY_NAMES_AR[d.trim()]).filter(Boolean);
+      return labels.length ? `مجدولة: ${labels.join("، ")}` : "مرة واحدة يومياً";
+    }
+
     function renderChildTasks(tasks, todayStatus) {
       const container = document.getElementById("childTasksList");
       if (!tasks || !tasks.length) {
-        container.innerHTML = "<p style='color:#64748b;'>لم يقم الأبوان بإضافة مهام بعد.</p>";
+        container.innerHTML = "<p style='color:#64748b;'>لا توجد مهام مجدولة لليوم.</p>";
         return;
       }
 
@@ -2582,12 +3258,12 @@
         return `
           <div class="task-item">
             <div class="task-header">
-              <div class="task-title">${t.title}</div>
-              <span class="points-badge">+${t.points} نقطة</span>
+              <div class="task-title">${escapeHTML(t.title)}</div>
+              <span class="points-badge">+${formatNumber(t.points)} نقطة</span>
             </div>
             <div class="task-footer">
-              <span class="tag-once">مرة واحدة يومياً</span>
-              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}', this)">
+              <span class="tag-once">${escapeHTML(formatScheduleBadgeText(t.scheduleDays))}</span>
+              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${escapeHTML(t.id)}', this)">
                 ${btnLabel}
               </button>
             </div>
@@ -2611,6 +3287,7 @@
         });
         showToast(res.message);
         if (res.success) {
+          playSoundEffect("task");
           await refreshChildDashboard();
         } else if (btnEl) {
           btnEl.disabled = false;
@@ -2632,13 +3309,13 @@
     }
 
     function updateConvertPreview() {
-      const pts = Number(document.getElementById("convertPointsInput").value || 0);
+      const pts = Number(toEnglishNumbers(document.getElementById("convertPointsInput").value || 0));
       const iqd = pts >= 200 ? Math.floor((pts / 100) * 250) : 0;
-      document.getElementById("convertPreview").textContent = `المبلغ الناتج: ${iqd.toLocaleString()} دينار عراقي`;
+      document.getElementById("convertPreview").textContent = `المبلغ الناتج: ${formatNumber(iqd)} دينار عراقي`;
     }
 
     async function handleConvertPoints() {
-      const pts = Number(document.getElementById("convertPointsInput").value);
+      const pts = Number(toEnglishNumbers(document.getElementById("convertPointsInput").value));
       if (!pts || pts < 200) return showToast("أقل عدد للتحويل هو 200 نقطة");
 
       const btn = document.getElementById("convertSubmitBtn");
@@ -2650,6 +3327,7 @@
         const res = await callApi({ action: "convertPoints", childId: currentUser.id, points: pts });
         showToast(res.message);
         if (res.success) {
+          playSoundEffect("reward");
           document.getElementById("convertPointsInput").value = "";
           updateConvertPreview();
           await refreshChildDashboard();
@@ -2670,7 +3348,7 @@
     }
 
     async function handleWithdrawRequest() {
-      const amount = Number(document.getElementById("withdrawAmountInput").value);
+      const amount = Number(toEnglishNumbers(document.getElementById("withdrawAmountInput").value));
       if (!amount || amount < 1000) return showToast("أقل مبلغ للسحب هو 1000 دينار عراقي");
 
       const btn = document.getElementById("withdrawSubmitBtn");
@@ -2682,6 +3360,7 @@
         const res = await callApi({ action: "requestWithdraw", childId: currentUser.id, amount });
         showToast(res.message);
         if (res.success) {
+          playSoundEffect("task");
           document.getElementById("withdrawAmountInput").value = "";
           await refreshChildDashboard();
         }
@@ -2692,6 +3371,25 @@
           btn.disabled = false;
           btn.textContent = "إرسال طلب السحب للأبوين";
         }
+      }
+    }
+
+    function switchChildHistorySubTab(subTab) {
+      const pendingCard = document.getElementById("childPendingApprovalsCard");
+      const logsCard = document.getElementById("childTransactionsCard");
+      const btnPending = document.getElementById("histBtn-pending");
+      const btnLogs = document.getElementById("histBtn-logs");
+
+      if (subTab === "pending") {
+        pendingCard.classList.remove("hidden");
+        logsCard.classList.add("hidden");
+        btnPending.classList.add("active");
+        btnLogs.classList.remove("active");
+      } else {
+        pendingCard.classList.add("hidden");
+        logsCard.classList.remove("hidden");
+        btnPending.classList.remove("active");
+        btnLogs.classList.add("active");
       }
     }
 
@@ -2708,7 +3406,7 @@
           items.push({
             kindLabel: "⭐ طلب إنجاز مهمة",
             title: t.taskTitle,
-            amountText: `+${t.points} نقطة`,
+            amountText: `+${formatNumber(t.points)} نقطة`,
             date: t.date
           });
         });
@@ -2721,31 +3419,29 @@
             items.push({
               kindLabel: `💰 ${tr.type}`,
               title: tr.details,
-              amountText: absIQD > 0 ? `${absIQD.toLocaleString()} د.ع (محجوز)` : "",
+              amountText: absIQD > 0 ? `${formatNumber(absIQD)} د.ع (محجوز)` : "",
               date: tr.date
             });
           }
         });
       }
 
+      if (countBadge) countBadge.textContent = `${items.length}`;
+
       if (!items.length) {
-        card.classList.add("hidden");
-        listEl.innerHTML = "";
+        listEl.innerHTML = "<p style='color:#92400e; font-size:13px; margin:0;'>لا توجد طلبات معلقة بانتظار موافقة الأهل حالياً.</p>";
         return;
       }
-
-      card.classList.remove("hidden");
-      if (countBadge) countBadge.textContent = `${items.length}`;
 
       listEl.innerHTML = items.map(it => `
         <div class="pending-item-row">
           <div>
-            <div style="font-size:13px; font-weight:800; color:#92400e;">${it.kindLabel}</div>
-            <div style="font-size:14px; font-weight:700; color:#1e293b; margin-top:2px;">${it.title}</div>
-            ${it.amountText ? `<div style="font-size:12px; font-weight:700; color:#0369a1; margin-top:2px;">${it.amountText}</div>` : ""}
-            <div style="font-size:11px; color:#64748b; margin-top:3px;">🕒 ${formatDisplayDate(it.date)}</div>
+            <div style="font-size:13px; font-weight:800; color:#92400e;">${escapeHTML(it.kindLabel)}</div>
+            <div style="font-size:14px; font-weight:700; color:#1e293b; margin-top:2px;">${escapeHTML(it.title)}</div>
+            ${it.amountText ? `<div style="font-size:12px; font-weight:700; color:#0369a1; margin-top:2px;">${escapeHTML(it.amountText)}</div>` : ""}
+            <div style="font-size:11px; color:#64748b; margin-top:3px;">🕒 ${escapeHTML(formatDisplayDate(it.date))}</div>
           </div>
-          <span class="status-pill status-Pending">${translateStatusArabic("Pending")}</span>
+          <span class="status-pill status-Pending">${escapeHTML(translateStatusArabic("Pending"))}</span>
         </div>
       `).join("");
     }
@@ -2761,15 +3457,15 @@
         <div class="task-item">
           <div class="task-header">
             <div>
-              <b>${tr.type}</b>
-              <div style="font-size:13px; color:#475569;">${tr.details}</div>
-              <div style="font-size:11px; color:#94a3b8;">${formatDisplayDate(tr.date)}</div>
+              <b>${escapeHTML(tr.type)}</b>
+              <div style="font-size:13px; color:#475569;">${escapeHTML(tr.details)}</div>
+              <div style="font-size:11px; color:#94a3b8;">${escapeHTML(formatDisplayDate(tr.date))}</div>
             </div>
-            <span class="status-pill status-${tr.status}">${translateStatusArabic(tr.status)}</span>
+            <span class="status-pill status-${escapeHTML(tr.status)}">${escapeHTML(translateStatusArabic(tr.status))}</span>
           </div>
           <div style="font-size:13px; font-weight:700;">
-            ${tr.pointsChange !== 0 ? `النقاط: ${tr.pointsChange > 0 ? "+" : ""}${tr.pointsChange}` : ""}
-            ${tr.iqdChange !== 0 ? ` | المبلغ: ${tr.iqdChange > 0 ? "+" : ""}${tr.iqdChange.toLocaleString()} د.ع` : ""}
+            ${tr.pointsChange !== 0 ? `النقاط: ${tr.pointsChange > 0 ? "+" : ""}${formatNumber(tr.pointsChange)}` : ""}
+            ${tr.iqdChange !== 0 ? ` | المبلغ: ${tr.iqdChange > 0 ? "+" : ""}${formatNumber(tr.iqdChange)} د.ع` : ""}
           </div>
         </div>
       `).join("");
@@ -2777,8 +3473,9 @@
 
     // --- وظائف حساب الأبوين ---
     function switchParentTab(tab, skipHistory = false) {
-      ["home", "tasks", "withdraws", "subscription", "settings"].forEach(t => {
-        document.getElementById("parentTab-" + t).classList.toggle("hidden", t !== tab);
+      ["home", "tasks", "withdraws", "audit", "subscription", "settings"].forEach(t => {
+        const el = document.getElementById("parentTab-" + t);
+        if (el) el.classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".parent-nav").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.ptab === tab);
@@ -2794,12 +3491,40 @@
       }
     }
 
-    async function refreshParentDashboard() {
-      const res = await callApi({ action: "getParentDashboard", parentId: currentUser.id });
-      if (!res.success) return;
+    function updateParentNavBadges(pendingTasksCount, pendingWithdrawsCount) {
+      const tBadge = document.getElementById("badgePendingTasks");
+      const wBadge = document.getElementById("badgePendingWithdraws");
+      if (tBadge) {
+        if (pendingTasksCount > 0) {
+          tBadge.textContent = formatNumber(pendingTasksCount);
+          tBadge.classList.remove("hidden");
+        } else {
+          tBadge.classList.add("hidden");
+        }
+      }
+      if (wBadge) {
+        if (pendingWithdrawsCount > 0) {
+          wBadge.textContent = formatNumber(pendingWithdrawsCount);
+          wBadge.classList.remove("hidden");
+        } else {
+          wBadge.classList.add("hidden");
+        }
+      }
+    }
 
+    function applyParentDashboardData(res) {
       parentTasksCache = res.allTasks || [];
       parentChildrenCache = res.children || [];
+      parentAuditLogsCache = res.familyAuditLogs || [];
+
+      if (res.parentPin !== undefined && currentUser) {
+        currentUser.parentPin = res.parentPin;
+        saveAppState();
+        const pinInput = document.getElementById("parentPinSettingInput");
+        if (pinInput) pinInput.value = res.parentPin || "";
+      }
+
+      updateParentNavBadges((res.pendingTasks || []).length, (res.pendingWithdraws || []).length);
       updateSupportButtonUI(res.isSubscribed, res.supportWhatsapp);
       if (res.salesWhatsapp) currentSalesWhatsapp = String(res.salesWhatsapp).trim();
       if (res.subscriptionPrice) currentSubscriptionPrice = String(res.subscriptionPrice).trim();
@@ -2808,6 +3533,9 @@
       document.getElementById("familyChildrenCounter").textContent = `${(res.children || []).length} / ${res.maxChildren || 1}`;
       document.getElementById("familyTasksCounter").textContent = `${res.familyTasksCount || 0} / ${res.maxFamilyTasks || 2}`;
       document.getElementById("familyRewardsCounter").textContent = `${(res.rewardsList || []).length} / 10`;
+
+      // تحديث قائمة اختيار الطفل في نموذج المهام وفي فلتر السجل
+      populateChildrenSelectors(res.children || []);
 
       // تحديث واجهة متجر المكافآت للأبوين حسب حالة الاشتراك
       document.getElementById("rewardsStoreLockedNotice").classList.toggle("hidden", !!res.isSubscribed);
@@ -2824,13 +3552,84 @@
       renderParentChildEditor(res.children);
       renderPendingTasks(res.pendingTasks);
       renderPendingWithdraws(res.pendingWithdraws);
+      renderParentAuditLogs();
       renderParentTasksManage(res.allTasks);
       renderParentRewardsManage(res.rewardsList);
     }
 
+    function populateChildrenSelectors(children) {
+      const taskChildSel = document.getElementById("taskAssignedChildSelect");
+      const auditChildSel = document.getElementById("auditChildFilter");
+      const optionsHtml = `<option value="ALL">👨‍👩‍👧‍👦 لجميع أطفال العائلة</option>` +
+        children.map(ch => `<option value="${escapeHTML(ch.id)}">${escapeHTML(ch.avatar || "🦁")} ${escapeHTML(ch.name)}</option>`).join("");
+
+      if (taskChildSel) {
+        const prev = taskChildSel.value;
+        taskChildSel.innerHTML = optionsHtml;
+        if (prev && (prev === "ALL" || children.some(c => c.id === prev))) taskChildSel.value = prev;
+      }
+      if (auditChildSel) {
+        const prevAudit = auditChildSel.value;
+        auditChildSel.innerHTML = `<option value="ALL">👨‍👩‍👧‍👦 عرض حركات جميع الأطفال</option>` +
+          children.map(ch => `<option value="${escapeHTML(ch.id)}">${escapeHTML(ch.avatar || "🦁")} ${escapeHTML(ch.name)}</option>`).join("");
+        if (prevAudit && (prevAudit === "ALL" || children.some(c => c.id === prevAudit))) auditChildSel.value = prevAudit;
+      }
+    }
+
+    async function refreshParentDashboard() {
+      const cacheKey = CACHE_PARENT_DASH_PREFIX + currentUser.id;
+      try {
+        const res = await callApi({ action: "getParentDashboard", parentId: currentUser.id });
+        if (!res.success) return;
+        try { localStorage.setItem(cacheKey, JSON.stringify(res)); } catch (e) {}
+        applyParentDashboardData(res);
+      } catch (err) {
+        updateOfflineBannerState(true);
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            applyParentDashboardData(JSON.parse(cachedRaw));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function renderParentAuditLogs() {
+      const box = document.getElementById("parentAuditLogsList");
+      const filterEl = document.getElementById("auditChildFilter");
+      if (!box) return;
+      const filterChildId = filterEl ? filterEl.value : "ALL";
+      const logs = filterChildId === "ALL"
+        ? parentAuditLogsCache
+        : parentAuditLogsCache.filter(l => String(l.childId) === String(filterChildId));
+
+      if (!logs || !logs.length) {
+        box.innerHTML = "<p style='color:#64748b; font-size:13px;'>لا توجد حركات مسجلة لهذا الاختيار.</p>";
+        return;
+      }
+
+      box.innerHTML = logs.map(tr => `
+        <div class="task-item" style="padding:12px;">
+          <div class="task-header">
+            <div>
+              <span class="tag-repeat" style="font-size:11px;">🧒 ${escapeHTML(tr.childName)}</span>
+              <b style="margin-right:6px; font-size:14px;">${escapeHTML(tr.type)}</b>
+              <div style="font-size:13px; color:#475569; margin-top:4px;">${escapeHTML(tr.details)}</div>
+              <div style="font-size:11px; color:#94a3b8; margin-top:2px;">🕒 ${escapeHTML(formatDisplayDate(tr.date))}</div>
+            </div>
+            <span class="status-pill status-${escapeHTML(tr.status)}">${escapeHTML(translateStatusArabic(tr.status))}</span>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:${tr.pointsChange < 0 ? '#dc2626' : '#16a34a'};">
+            ${tr.pointsChange !== 0 ? `النقاط: ${tr.pointsChange > 0 ? "+" : ""}${formatNumber(tr.pointsChange)}` : ""}
+            ${tr.iqdChange !== 0 ? ` | المبلغ: ${tr.iqdChange > 0 ? "+" : ""}${formatNumber(tr.iqdChange)} د.ع` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderParentSubscriptionUI(res) {
       const priceNum = Number(res.subscriptionPrice || currentSubscriptionPrice || 3000);
-      const priceFormatted = !isNaN(priceNum) ? priceNum.toLocaleString() : (res.subscriptionPrice || "3,000");
+      const priceFormatted = !isNaN(priceNum) ? formatNumber(priceNum) : (res.subscriptionPrice || "3,000");
       const priceEl = document.getElementById("vipPlanPriceDisplay");
       if (priceEl) priceEl.textContent = priceFormatted;
 
@@ -2873,7 +3672,7 @@
       }
       const famCode = currentUser && currentUser.familyCode ? currentUser.familyCode : "";
       const uName = currentUser && currentUser.username ? currentUser.username : "";
-      const priceText = Number(currentSubscriptionPrice || 3000).toLocaleString();
+      const priceText = formatNumber(currentSubscriptionPrice || 3000);
       const msg = encodeURIComponent(
         `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.\n` +
         `اسم الحساب: ${uName}\n` +
@@ -2891,21 +3690,22 @@
       box.innerHTML = children.map(ch => {
         const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
         return `
-          <div class="task-item ${ch.isLocked ? "locked-item" : ""}">
+          <div class="task-item ${ch.isLocked || ch.isSuspended ? "locked-item" : ""}">
             <div class="task-header">
               <div>
-                <b>${ch.avatar || "🦁"} ${ch.name}</b> <span style="font-size:12px; color:#64748b;">(@${ch.username})</span>
-                <div style="font-size:11px; color:#4338ca; font-weight:700;">${rank.title} | 🔥 التزام: ${ch.streakCount || 0} أيام</div>
-                ${ch.isLocked ? `<span class="tag-locked">مقفل مؤقتاً 🔒</span>` : ""}
+                <b>${escapeHTML(ch.avatar || "🦁")} ${escapeHTML(ch.name)}</b> <span style="font-size:12px; color:#64748b;">(@${escapeHTML(ch.username)})</span>
+                <div style="font-size:11px; color:#4338ca; font-weight:700;">${escapeHTML(rank.title)} | 🔥 التزام: ${Number(ch.streakCount || 0)} أيام</div>
+                ${ch.isLocked ? `<span class="tag-locked">مقفل لاشتراك العائلة 🔒</span>` : ""}
+                ${ch.isSuspended ? `<span class="tag-locked">متوقف مؤقتاً من قبل الأبوين ⏸️</span>` : ""}
               </div>
-              <span class="points-badge">${ch.points} صرف | ${ch.savingsPoints || 0} حصالة</span>
+              <span class="points-badge">${formatNumber(ch.points)} صرف | ${formatNumber(ch.savingsPoints || 0)} حصالة</span>
             </div>
             <div style="font-size:13px; font-weight:700; color:#0369a1;">
-              الرصيد المالي: ${Number(ch.balance).toLocaleString()} دينار عراقي
+              الرصيد المالي: ${formatNumber(ch.balance)} دينار عراقي
             </div>
             <div style="display:flex; gap:8px; margin-top:4px;">
-              <button class="btn btn-whatsapp" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openWeeklyReportModal('${ch.id}')">🏆 بطاقة الإنجاز الأسبوعي</button>
-              <button class="btn btn-danger" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openDeductModal('${ch.id}')">⚖️ خصم نقاط تربوي</button>
+              <button class="btn btn-whatsapp" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openWeeklyReportModal('${escapeHTML(ch.id)}')">🏆 بطاقة الإنجاز الأسبوعي</button>
+              <button class="btn btn-danger" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openDeductModal('${escapeHTML(ch.id)}')">⚖️ خصم نقاط تربوي</button>
             </div>
           </div>
         `;
@@ -2922,7 +3722,7 @@
       document.getElementById("repChildAvatar").textContent = ch.avatar || "🦁";
       document.getElementById("repChildName").textContent = ch.name;
       document.getElementById("repChildRank").textContent = rank.title;
-      document.getElementById("repChildPoints").textContent = ch.totalEarnedPoints || ch.points;
+      document.getElementById("repChildPoints").textContent = formatNumber(ch.totalEarnedPoints || ch.points);
       document.getElementById("repChildStreak").textContent = ch.streakCount || 0;
       document.getElementById("repTopHabit").textContent = ch.topWeeklyHabit || "الالتزام بالمهام اليومية";
 
@@ -2941,7 +3741,7 @@
         `🏆 *بطاقة فخر وإنجاز أسبوعي* 🏆\n\n` +
         `${ch.avatar || "🦁"} البطل: *${ch.name}*\n` +
         `🎖️ الرتبة: *${rank.title}*\n` +
-        `🌟 مجموع النقاط: *${ch.totalEarnedPoints || ch.points} نقطة*\n` +
+        `🌟 مجموع النقاط: *${formatNumber(ch.totalEarnedPoints || ch.points)} نقطة*\n` +
         `🔥 أيام الالتزام المتواصلة: *${ch.streakCount || 0} أيام*\n` +
         `⭐ أكثر عادة التزم بها هذا الأسبوع: *${ch.topWeeklyHabit || "الالتزام بالمهام اليومية"}*\n\n` +
         `فخورون بك جداً يا بطل! استمر في التميز 👏✨`
@@ -2988,7 +3788,7 @@
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 22px Cairo, sans-serif";
-      ctx.fillText(`🌟 مجموع النقاط: ${ch.totalEarnedPoints || ch.points} نقطة`, 360, 326);
+      ctx.fillText(`🌟 مجموع النقاط: ${formatNumber(ch.totalEarnedPoints || ch.points)} نقطة`, 360, 326);
       ctx.fillText(`🔥 أيام الالتزام المتواصلة: ${ch.streakCount || 0} أيام`, 360, 374);
       ctx.fillText(`⭐ أكثر عادة التزم بها: ${ch.topWeeklyHabit || "الالتزام بالمهام"}`, 360, 424);
 
@@ -3027,7 +3827,7 @@
       const ch = parentChildrenCache.find(c => String(c.id) === String(childId));
       if (!ch) return;
       document.getElementById("deductChildId").value = ch.id;
-      document.getElementById("deductChildLabel").textContent = `${ch.avatar || "🦁"} ${ch.name} (رصيده الحالي: ${ch.points} نقطة)`;
+      document.getElementById("deductChildLabel").textContent = `${ch.avatar || "🦁"} ${ch.name} (رصيده الحالي: ${formatNumber(ch.points)} نقطة)`;
       document.getElementById("deductPointsAmount").value = "";
       document.getElementById("deductPointsReason").value = "";
       document.getElementById("deductPointsModal").classList.remove("hidden");
@@ -3044,7 +3844,7 @@
 
     async function handleDeductPoints() {
       const childId = document.getElementById("deductChildId").value;
-      const points = Number(document.getElementById("deductPointsAmount").value);
+      const points = Number(toEnglishNumbers(document.getElementById("deductPointsAmount").value));
       const reason = document.getElementById("deductPointsReason").value.trim();
 
       if (!childId || !points || points <= 0 || !reason) {
@@ -3067,9 +3867,35 @@
           closeDeductModal();
           await refreshParentDashboard();
         }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       } finally {
         btn.disabled = false;
         btn.textContent = "تأكيد الخصم";
+      }
+    }
+
+    // إدارة PIN للأبوين
+    async function handleSaveParentPin(clearPin) {
+      const pinVal = clearPin ? "" : toEnglishNumbers(document.getElementById("parentPinSettingInput").value.trim());
+      if (!clearPin && !/^\d{4}$/.test(pinVal)) {
+        return showToast("يجب إدخال رمز PIN مكون من 4 أرقام بالضبط");
+      }
+      try {
+        const res = await callApi({
+          action: "updateParentPin",
+          parentId: currentUser.id,
+          pin: pinVal
+        });
+        showToast(res.message);
+        if (res.success && currentUser) {
+          currentUser.parentPin = pinVal;
+          isParentPinVerified = true;
+          saveAppState();
+          if (clearPin) document.getElementById("parentPinSettingInput").value = "";
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
     }
 
@@ -3089,7 +3915,7 @@
 
       const prevSelected = select.value;
       select.innerHTML = children.map(ch =>
-        `<option value="${ch.id}">${ch.avatar || "🦁"} ${ch.name} (@${ch.username})</option>`
+        `<option value="${escapeHTML(ch.id)}">${escapeHTML(ch.avatar || "🦁")} ${escapeHTML(ch.name)} (@${escapeHTML(ch.username)})${ch.isSuspended ? " [متوقف]" : ""}</option>`
       ).join("");
 
       if (prevSelected && children.some(ch => ch.id === prevSelected)) {
@@ -3110,53 +3936,125 @@
       const avatarSelect = document.getElementById("editChildAvatar");
       const knownAvatars = Array.from(avatarSelect.options).map(o => o.value);
       avatarSelect.value = knownAvatars.includes(child.avatar) ? child.avatar : "🦁";
+
+      const suspBtn = document.getElementById("toggleSuspendChildBtn");
+      if (suspBtn) {
+        if (child.isSuspended) {
+          suspBtn.textContent = "▶️ إعادة تفعيل الحساب";
+          suspBtn.className = "btn btn-success";
+        } else {
+          suspBtn.textContent = "⏸️ إيقاف الحساب مؤقتاً";
+          suspBtn.className = "btn btn-warning";
+        }
+      }
+    }
+
+    async function handleToggleChildSuspension() {
+      const childId = document.getElementById("editChildSelect").value;
+      if (!childId) return;
+      try {
+        const res = await callApi({
+          action: "toggleChildSuspension",
+          parentId: currentUser.id,
+          childId
+        });
+        showToast(res.message);
+        if (res.success) await refreshParentDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      }
+    }
+
+    function openDeleteChildModal() {
+      const childId = document.getElementById("editChildSelect").value;
+      const child = parentChildrenCache.find(ch => ch.id === childId);
+      if (!child) return;
+      document.getElementById("deleteChildTargetId").value = child.id;
+      document.getElementById("deleteChildConfirmText").textContent =
+        `هل أنت متأكد من حذف حساب الطفل "${child.name}" نهائياً؟ سيتم حذف ملفه من قائمة الأطفال.`;
+      document.getElementById("deleteChildConfirmModal").classList.remove("hidden");
+    }
+
+    function closeDeleteChildModal() {
+      document.getElementById("deleteChildConfirmModal").classList.add("hidden");
+    }
+
+    async function confirmDeleteChild() {
+      const childId = document.getElementById("deleteChildTargetId").value;
+      if (!childId) return;
+      const btn = document.getElementById("confirmDeleteChildBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الحذف...";
+      try {
+        const res = await callApi({
+          action: "deleteChild",
+          parentId: currentUser.id,
+          childId
+        });
+        showToast(res.message);
+        closeDeleteChildModal();
+        if (res.success) await refreshParentDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "نعم، حذف نهائي";
+      }
     }
 
     async function handleUpdateChildProfile() {
       const childId = document.getElementById("editChildSelect").value;
       const newName = document.getElementById("editChildName").value.trim();
       const newAvatar = document.getElementById("editChildAvatar").value;
-      const newUsername = document.getElementById("editChildUsername").value.trim();
-      const newPassword = document.getElementById("editChildPassword").value.trim();
+      const newUsername = toEnglishNumbers(document.getElementById("editChildUsername").value.trim());
+      const newPassword = toEnglishNumbers(document.getElementById("editChildPassword").value.trim());
 
       if (!childId || !newName || !newUsername) {
         return showToast("يرجى إدخال اسم الطفل واسم المستخدم");
       }
 
-      const res = await callApi({
-        action: "updateChildProfile",
-        parentId: currentUser.id,
-        childId,
-        newName,
-        newAvatar,
-        newUsername,
-        newPassword
-      });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("editChildPassword").value = "";
-        await refreshParentDashboard();
+      try {
+        const res = await callApi({
+          action: "updateChildProfile",
+          parentId: currentUser.id,
+          childId,
+          newName,
+          newAvatar,
+          newUsername,
+          newPassword
+        });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("editChildPassword").value = "";
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
     }
 
     async function handleAddChild() {
       const name = document.getElementById("newChildName").value.trim();
-      const username = document.getElementById("newChildUser").value.trim();
-      const password = document.getElementById("newChildPass").value.trim();
+      const username = toEnglishNumbers(document.getElementById("newChildUser").value.trim());
+      const password = toEnglishNumbers(document.getElementById("newChildPass").value.trim());
       const avatar = document.getElementById("newChildAvatar").value;
       if (!name || !username || !password) return showToast("يرجى تعبئة جميع حقول الطفل");
 
-      const res = await callApi({
-        action: "addChild",
-        parentId: currentUser.id,
-        name, username, password, avatar
-      });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("newChildName").value = "";
-        document.getElementById("newChildUser").value = "";
-        document.getElementById("newChildPass").value = "";
-        await refreshParentDashboard();
+      try {
+        const res = await callApi({
+          action: "addChild",
+          parentId: currentUser.id,
+          name, username, password, avatar
+        });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("newChildName").value = "";
+          document.getElementById("newChildUser").value = "";
+          document.getElementById("newChildPass").value = "";
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
     }
 
@@ -3170,15 +4068,15 @@
         <div class="task-item">
           <div class="task-header">
             <div>
-              <b>الطفل: ${r.childName}</b>
-              <div style="font-size:14px;">${r.taskTitle}</div>
-              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${formatDisplayDate(r.date)}</div>
+              <b>الطفل: ${escapeHTML(r.childName)}</b>
+              <div style="font-size:14px;">${escapeHTML(r.taskTitle)}</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${escapeHTML(formatDisplayDate(r.date))}</div>
             </div>
-            <span class="points-badge">+${r.points} نقطة</span>
+            <span class="points-badge">+${formatNumber(r.points)} نقطة</span>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Approved', this)">موافقة</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="reviewTaskReq('${r.reqId}', 'Rejected', this)">رفض</button>
+            <button class="btn btn-success" style="flex:1;" onclick="reviewTaskReq('${escapeHTML(r.reqId)}', 'Approved', this)">موافقة</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewTaskReq('${escapeHTML(r.reqId)}', 'Rejected', this)">رفض</button>
           </div>
         </div>
       `).join("");
@@ -3195,6 +4093,7 @@
         const res = await callApi({ action: "reviewTask", reqId, decision });
         showToast(res.message);
         if (res.success) {
+          if (decision === "Approved") playSoundEffect("task");
           await refreshParentDashboard();
         } else if (rowButtons.length) {
           rowButtons.forEach(b => { b.disabled = false; });
@@ -3219,14 +4118,14 @@
         <div class="task-item">
           <div class="task-header">
             <div>
-              <b>الطفل: ${w.childName}</b>
-              <div style="font-size:15px; font-weight:800; color:#0369a1;">المبلغ المطلوب: ${Number(w.amount).toLocaleString()} دينار</div>
-              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${formatDisplayDate(w.date)}</div>
+              <b>الطفل: ${escapeHTML(w.childName)}</b>
+              <div style="font-size:15px; font-weight:800; color:#0369a1;">المبلغ المطلوب: ${formatNumber(w.amount)} دينار</div>
+              <div style="font-size:12px; color:#64748b;">التاريخ والوقت: ${escapeHTML(formatDisplayDate(w.date))}</div>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Approved', this)">موافقة</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="reviewWithdrawReq('${w.transId}', 'Rejected', this)">رفض</button>
+            <button class="btn btn-success" style="flex:1;" onclick="reviewWithdrawReq('${escapeHTML(w.transId)}', 'Approved', this)">موافقة</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="reviewWithdrawReq('${escapeHTML(w.transId)}', 'Rejected', this)">رفض</button>
           </div>
         </div>
       `).join("");
@@ -3243,6 +4142,7 @@
         const res = await callApi({ action: "reviewWithdraw", transId, decision });
         showToast(res.message);
         if (res.success) {
+          if (decision === "Approved") playSoundEffect("reward");
           await refreshParentDashboard();
         } else if (rowButtons.length) {
           rowButtons.forEach(b => { b.disabled = false; });
@@ -3257,6 +4157,31 @@
       }
     }
 
+    // التحكم في أيام جدول المهمة
+    function toggleTaskDayChip(dayKey) {
+      if (dayKey === "ALL") {
+        selectedTaskDays = ["ALL"];
+      } else {
+        selectedTaskDays = selectedTaskDays.filter(d => d !== "ALL");
+        if (selectedTaskDays.includes(dayKey)) {
+          selectedTaskDays = selectedTaskDays.filter(d => d !== dayKey);
+        } else {
+          selectedTaskDays.push(dayKey);
+        }
+        if (selectedTaskDays.length === 0 || selectedTaskDays.length === 7) {
+          selectedTaskDays = ["ALL"];
+        }
+      }
+      syncTaskDaysChipsUI();
+    }
+
+    function syncTaskDaysChipsUI() {
+      document.querySelectorAll("#taskScheduleDaysBox .day-chip").forEach(btn => {
+        const d = btn.dataset.day;
+        btn.classList.toggle("active", selectedTaskDays.includes(d));
+      });
+    }
+
     // الميزة 5: اختيار تصنيف قوالب المهام وإضافتها بضغطة زر
     function selectTaskCategory(catKey, btnEl) {
       document.querySelectorAll("#taskTemplateCategories .cat-tab-btn").forEach(b => b.classList.remove("active"));
@@ -3264,25 +4189,33 @@
       const list = TASK_TEMPLATES_BY_CATEGORY[catKey] || [];
       const chipsBox = document.getElementById("taskCategoryChips");
       chipsBox.innerHTML = list.map(item => `
-        <button type="button" class="preset-chip" onclick="quickAddTemplateTask('${item.title.replace(/'/g, "\\'")}', ${item.points})">
-          ⚡ + ${item.title} (${item.points})
+        <button type="button" class="preset-chip" onclick="quickAddTemplateTask('${escapeHTML(item.title)}', ${Number(item.points)})">
+          ⚡ + ${escapeHTML(item.title)} (${formatNumber(item.points)})
         </button>
       `).join("");
     }
 
     async function quickAddTemplateTask(title, points) {
       if (!currentUser) return;
-      const res = await callApi({
-        action: "manageTaskMaster",
-        subAction: "add",
-        parentId: currentUser.id,
-        title,
-        points,
-        repeatable: false
-      });
-      showToast(res.message);
-      if (res.success) {
-        await refreshParentDashboard();
+      const assignedChildId = document.getElementById("taskAssignedChildSelect").value || "ALL";
+      const scheduleDays = selectedTaskDays.includes("ALL") ? "ALL" : selectedTaskDays.join(",");
+      try {
+        const res = await callApi({
+          action: "manageTaskMaster",
+          subAction: "add",
+          parentId: currentUser.id,
+          title,
+          points,
+          repeatable: false,
+          assignedChildId,
+          scheduleDays
+        });
+        showToast(res.message);
+        if (res.success) {
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
     }
 
@@ -3294,6 +4227,17 @@
       document.getElementById("newTaskTitle").value = task.title;
       document.getElementById("newTaskPoints").value = task.points;
 
+      const childSel = document.getElementById("taskAssignedChildSelect");
+      if (childSel) {
+        childSel.value = task.assignedChildId || "ALL";
+      }
+
+      const rawSched = String(task.scheduleDays || "ALL").trim();
+      selectedTaskDays = (!rawSched || rawSched.toUpperCase() === "ALL")
+        ? ["ALL"]
+        : rawSched.split(",").map(s => s.trim()).filter(Boolean);
+      syncTaskDaysChipsUI();
+
       document.getElementById("taskFormHeading").textContent = "✏️ تعديل المهمة";
       document.getElementById("saveTaskBtn").textContent = "حفظ التعديلات";
       document.getElementById("cancelEditTaskBtn").classList.remove("hidden");
@@ -3304,6 +4248,10 @@
       document.getElementById("editingTaskId").value = "";
       document.getElementById("newTaskTitle").value = "";
       document.getElementById("newTaskPoints").value = "";
+      const childSel = document.getElementById("taskAssignedChildSelect");
+      if (childSel) childSel.value = "ALL";
+      selectedTaskDays = ["ALL"];
+      syncTaskDaysChipsUI();
 
       document.getElementById("taskFormHeading").textContent = "📝 إضافة مهام العائلة";
       document.getElementById("saveTaskBtn").textContent = "إضافة المهمة";
@@ -3313,19 +4261,32 @@
     async function handleSaveTask() {
       const editingId = document.getElementById("editingTaskId").value.trim();
       const title = document.getElementById("newTaskTitle").value.trim();
-      const points = Number(document.getElementById("newTaskPoints").value);
+      const points = Number(toEnglishNumbers(document.getElementById("newTaskPoints").value));
+      const assignedChildId = document.getElementById("taskAssignedChildSelect").value || "ALL";
+      const scheduleDays = selectedTaskDays.includes("ALL") ? "ALL" : selectedTaskDays.join(",");
+
       if (!title || !points) return showToast("أدخل عنوان المهمة وعدد النقاط");
 
       const payload = editingId
-        ? { action: "manageTaskMaster", subAction: "edit", parentId: currentUser.id, taskId: editingId, title, points, repeatable: false }
-        : { action: "manageTaskMaster", subAction: "add", parentId: currentUser.id, title, points, repeatable: false };
+        ? { action: "manageTaskMaster", subAction: "edit", parentId: currentUser.id, taskId: editingId, title, points, repeatable: false, assignedChildId, scheduleDays }
+        : { action: "manageTaskMaster", subAction: "add", parentId: currentUser.id, title, points, repeatable: false, assignedChildId, scheduleDays };
 
-      const res = await callApi(payload);
-      showToast(res.message);
-      if (res.success) {
-        cancelEditTask();
-        await refreshParentDashboard();
+      try {
+        const res = await callApi(payload);
+        showToast(res.message);
+        if (res.success) {
+          cancelEditTask();
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
+    }
+
+    function getAssignedChildLabel(assignedChildId) {
+      if (!assignedChildId || assignedChildId === "ALL") return "للجميع 👨‍👩‍👧‍👦";
+      const ch = parentChildrenCache.find(c => String(c.id) === String(assignedChildId));
+      return ch ? `لـ ${ch.avatar || "🦁"} ${ch.name}` : "لطفل محدد";
     }
 
     function renderParentTasksManage(tasks) {
@@ -3338,15 +4299,18 @@
         <div class="task-item ${t.isLocked ? "locked-item" : ""}" style="padding:10px;">
           <div class="task-header">
             <div>
-              <div style="font-size:13px; font-weight:700;">${t.title} (${t.points} نقطة)</div>
-              <span class="tag-once" style="font-size:11px;">مرة واحدة باليوم</span>
-              ${t.isLocked ? `<span class="tag-locked" style="font-size:11px;">مقفلة لانتهاء الاشتراك 🔒</span>` : ""}
+              <div style="font-size:13px; font-weight:700;">${escapeHTML(t.title)} (${formatNumber(t.points)} نقطة)</div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;">
+                <span class="tag-once" style="font-size:11px;">${escapeHTML(formatScheduleBadgeText(t.scheduleDays))}</span>
+                ${!t.isFixed ? `<span class="tag-repeat" style="font-size:11px;">${escapeHTML(getAssignedChildLabel(t.assignedChildId))}</span>` : ""}
+                ${t.isLocked ? `<span class="tag-locked" style="font-size:11px;">مقفلة لانتهاء الاشتراك 🔒</span>` : ""}
+              </div>
             </div>
             ${t.isFixed
               ? `<span class="tag-once">مهمة عامة من الإدارة</span>`
               : `<div style="display:flex; gap:6px;">
-                  ${t.isLocked ? "" : `<button class="btn btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="startEditTask('${t.id}')">تعديل</button>`}
-                  <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteTaskItem('${t.id}')">حذف</button>
+                  ${t.isLocked ? "" : `<button class="btn btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="startEditTask('${escapeHTML(t.id)}')">تعديل</button>`}
+                  <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteTaskItem('${escapeHTML(t.id)}')">حذف</button>
                  </div>`
             }
           </div>
@@ -3358,9 +4322,13 @@
       if (document.getElementById("editingTaskId").value === taskId) {
         cancelEditTask();
       }
-      const res = await callApi({ action: "manageTaskMaster", subAction: "delete", parentId: currentUser.id, taskId });
-      showToast(res.message);
-      if (res.success) await refreshParentDashboard();
+      try {
+        const res = await callApi({ action: "manageTaskMaster", subAction: "delete", parentId: currentUser.id, taskId });
+        showToast(res.message);
+        if (res.success) await refreshParentDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      }
     }
 
     // إدارة مكافآت المتجر في حساب الأبوين
@@ -3372,23 +4340,27 @@
 
     async function handleAddReward() {
       const title = document.getElementById("newRewardTitle").value.trim();
-      const points = Number(document.getElementById("newRewardPoints").value);
+      const points = Number(toEnglishNumbers(document.getElementById("newRewardPoints").value));
       const icon = document.getElementById("newRewardIcon").value;
       if (!title || !points) return showToast("أدخل اسم المكافأة وسعرها بالنقاط");
 
-      const res = await callApi({
-        action: "manageRewardsStore",
-        subAction: "add",
-        parentId: currentUser.id,
-        title,
-        points,
-        icon
-      });
-      showToast(res.message);
-      if (res.success) {
-        document.getElementById("newRewardTitle").value = "";
-        document.getElementById("newRewardPoints").value = "";
-        await refreshParentDashboard();
+      try {
+        const res = await callApi({
+          action: "manageRewardsStore",
+          subAction: "add",
+          parentId: currentUser.id,
+          title,
+          points,
+          icon
+        });
+        showToast(res.message);
+        if (res.success) {
+          document.getElementById("newRewardTitle").value = "";
+          document.getElementById("newRewardPoints").value = "";
+          await refreshParentDashboard();
+        }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
     }
 
@@ -3401,73 +4373,68 @@
       box.innerHTML = rewards.map(r => `
         <div class="task-item" style="padding:10px;">
           <div class="task-header">
-            <div style="font-size:13px; font-weight:700;">${r.icon || "🎁"} ${r.title} (${r.points} نقطة)</div>
-            <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteRewardItem('${r.id}')">حذف</button>
+            <div style="font-size:13px; font-weight:700;">${escapeHTML(r.icon || "🎁")} ${escapeHTML(r.title)} (${formatNumber(r.points)} نقطة)</div>
+            <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteRewardItem('${escapeHTML(r.id)}')">حذف</button>
           </div>
         </div>
       `).join("");
     }
 
     async function deleteRewardItem(rewardId) {
-      const res = await callApi({
-        action: "manageRewardsStore",
-        subAction: "delete",
-        parentId: currentUser.id,
-        rewardId
-      });
-      showToast(res.message);
-      if (res.success) await refreshParentDashboard();
+      try {
+        const res = await callApi({
+          action: "manageRewardsStore",
+          subAction: "delete",
+          parentId: currentUser.id,
+          rewardId
+        });
+        showToast(res.message);
+        if (res.success) await refreshParentDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      }
     }
 
     async function handleUpdateStreakBonus() {
-      const bonus = Number(document.getElementById("parentStreakBonusInput").value);
+      const bonus = Number(toEnglishNumbers(document.getElementById("parentStreakBonusInput").value));
       if (!bonus || bonus < 1) return showToast("أدخل عدد نقاط صحيح للمكافأة الأسبوعية");
 
-      const res = await callApi({
-        action: "updateStreakBonus",
-        parentId: currentUser.id,
-        bonus
-      });
-      showToast(res.message);
-      if (res.success) await refreshParentDashboard();
+      try {
+        const res = await callApi({
+          action: "updateStreakBonus",
+          parentId: currentUser.id,
+          bonus
+        });
+        showToast(res.message);
+        if (res.success) await refreshParentDashboard();
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
+      }
     }
 
     async function handleUpdateCredentials(role) {
-      const newUsername = document.getElementById(role + "NewUser").value.trim();
-      const newPassword = document.getElementById(role + "NewPass").value.trim();
+      const newUsername = toEnglishNumbers(document.getElementById(role + "NewUser").value.trim());
+      const newPassword = toEnglishNumbers(document.getElementById(role + "NewPass").value.trim());
       if (!newUsername || !newPassword) return showToast("أدخل اسم المستخدم وكلمة المرور الجديدة");
 
-      const res = await callApi({
-        action: "updateCredentials",
-        role,
-        userId: currentUser.id,
-        newUsername,
-        newPassword
-      });
-      showToast(res.message);
-      if (res.success) {
-        currentUser.username = newUsername;
-        saveAppState();
-        document.getElementById(role + "NewPass").value = "";
-      }
-    }
-
-    // تحويل أي رقم عربي إلى إنجليزي تلقائياً في كامل التطبيق
-    function toEnglishNumbers(val) {
-      return String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-    }
-
-    // مراقب تلقائي يحوّل الأرقام فور ظهورها أو تحديثها في الواجهة
-    const numObserver = new MutationObserver(() => {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (/[٠-٩]/.test(node.nodeValue)) {
-          node.nodeValue = toEnglishNumbers(node.nodeValue);
+      try {
+        const res = await callApi({
+          action: "updateCredentials",
+          role,
+          userId: currentUser.id,
+          newUsername,
+          newPassword
+        });
+        showToast(res.message);
+        if (res.success) {
+          currentUser.username = newUsername;
+          saveAppState();
+          document.getElementById(role + "NewPass").value = "";
         }
+      } catch (e) {
+        showToast("تعذر الاتصال بالخادم");
       }
-    });
-    numObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
   </script>
 </body>
 </html>
