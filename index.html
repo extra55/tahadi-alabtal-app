@@ -175,12 +175,13 @@
     .user-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: #fff;
       padding: 8px 14px;
       border-radius: 999px;
       box-shadow: var(--shadow);
       font-weight: 700;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -274,17 +275,148 @@
       background: #fff;
     }
 
-    /* عدادات النقاط والرصيد في الصفحة الرئيسية للطفل */
-    .stats-grid {
+    /* بطاقة الرتبة والأوسمة (Feature 3) */
+    .rank-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 2px solid #818cf8;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .progress-track.light-track {
+      background: #e2e8f0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+      transition: width 0.4s ease;
+    }
+
+    .progress-fill.green-fill {
+      background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+    }
+
+    /* بطاقة المرافق الذكي (Feature 1) */
+    .pet-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 2.5px solid #38bdf8;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .pet-card.pet-sad {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-color: #94a3b8;
+    }
+
+    .pet-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pet-avatar-box {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.16);
+      flex-shrink: 0;
+      animation: petBounce 2.6s ease-in-out infinite;
+    }
+
+    .pet-card.pet-sad .pet-avatar-box {
+      animation: none;
+      filter: grayscale(0.45);
+    }
+
+    .pet-acc-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      font-size: 22px;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pet-mood-bubble {
+      position: absolute;
+      bottom: -6px;
+      left: -6px;
+      font-size: 18px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 2px 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .pet-selector-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pet-choice-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pet-choice-btn.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* عدادات النقاط والرصيد في الصفحة الرئيسية للطفل (Feature 4) */
+    .stats-grid-3 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .stat-box {
       border-radius: 22px;
-      padding: 16px;
+      padding: 14px 12px;
       color: #fff;
       text-align: center;
       box-shadow: var(--shadow);
@@ -294,20 +426,25 @@
       background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
     }
 
+    .stat-savings {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
     .stat-balance {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      grid-column: span 2;
     }
 
     .stat-label {
-      font-size: 13px;
+      font-size: 12px;
       opacity: 0.95;
       font-weight: 700;
     }
 
     .stat-value {
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     /* بطاقة متجر المكافآت المميزة في رئيسية الطفل */
@@ -354,16 +491,40 @@
       margin-bottom: 4px;
     }
 
+    /* صناديق الكنز والسلسلة المتواصلة (Feature 2) */
     .streak-banner {
       background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       border: 2px solid #fdba74;
-      border-radius: 18px;
-      padding: 12px 15px;
+      border-radius: 20px;
+      padding: 14px 15px;
       margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    }
+
+    .chests-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chest-box {
+      background: #fff;
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .chest-box.ready {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%);
+      animation: chestShake 1.2s ease-in-out infinite;
+    }
+
+    @keyframes chestShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
     }
 
     /* بطاقة المهمة */
@@ -439,6 +600,31 @@
       padding: 3px 9px;
       border-radius: 8px;
       font-weight: 700;
+    }
+
+    /* تصنيفات قوالب المهام الجاهزة للأب (Feature 5) */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cat-tab-btn {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-tab-btn.active {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #fff;
     }
 
     .preset-chips {
@@ -533,7 +719,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -545,11 +731,13 @@
       background: #fff;
       border-radius: 26px;
       padding: 24px 20px;
-      max-width: 400px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
       border: 3px solid #fde68a;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .status-pill {
@@ -702,6 +890,17 @@
       padding: 13px 16px;
       box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.45);
     }
+
+    /* بطاقة الإنجاز الأسبوعي (Feature 6) */
+    .achievement-preview-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #0d9488 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 16px;
+      border: 3px solid #fbbf24;
+      margin-bottom: 14px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -712,12 +911,75 @@
   <div id="storeLockedModal" class="modal-backdrop hidden" onclick="closeStoreLockedModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div style="font-size:52px; margin-bottom:8px;">🎁✨</div>
-      <h3 style="margin:0 0 8px; color:#7c3aed;">متجر المكافآت الرائع</h3>
+      <h3 style="margin:0 0 8px; color:#7c3aed;">متجر المكافآت والامتيازات الكامل</h3>
       <p style="font-size:14px; line-height:1.7; color:#475569; margin:0 0 16px;">
-        يا بطل! متجر المكافآت والهدايا المميزة متاح حصرياً للعائلات المشتركة 🌟<br>
-        اطلب من بابا أو ماما تفعيل الاشتراك لتتمكن من استبدال نقاطك بهدايا ومكافآت رائعة!
+        يا بطل! متجر المكافآت وتطوير المرافق الذكي متاح حصرياً للعائلات المشتركة 🌟<br>
+        اطلب من بابا أو ماما تفعيل الاشتراك لتتمكن من استبدال نقاطك بهدايا رائعة وتطوير شخصيتك!
       </p>
       <button class="btn btn-primary btn-block" onclick="closeStoreLockedModal()">حسناً، فهمت! 👍</button>
+    </div>
+  </div>
+
+  <!-- نافذة فتح صندوق الكنز برسوم متحركة (Feature 2) -->
+  <div id="treasureChestModal" class="modal-backdrop hidden" onclick="closeTreasureModal()">
+    <div class="modal-card" onclick="event.stopPropagation()" style="background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);">
+      <div style="font-size:68px; margin-bottom:8px; animation: petBounce 1s infinite;">🎉🧰✨</div>
+      <h3 style="margin:0 0 8px; color:#d97706; font-size:22px;">مفاجأة صندوق الكنز!</h3>
+      <p id="treasureRewardDesc" style="font-size:15px; font-weight:700; line-height:1.7; color:#1e293b; margin:0 0 16px;"></p>
+      <button class="btn btn-vip btn-block" onclick="closeTreasureModal()">رائع! استلام الجائزة 🌟</button>
+    </div>
+  </div>
+
+  <!-- نافذة بطاقة الإنجاز الأسبوعي للمشاركة على واتساب (Feature 6) -->
+  <div id="weeklyReportModal" class="modal-backdrop hidden" onclick="closeWeeklyReportModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div id="weeklyReportCardVisual" class="achievement-preview-card">
+        <div style="font-size:12px; color:#fde047; font-weight:800; margin-bottom:4px;">🏆 شهادة فخر وإنجاز أسبوعي 🏆</div>
+        <div id="repChildAvatar" style="font-size:52px; margin:6px 0;">🦁</div>
+        <div id="repChildName" style="font-size:22px; font-weight:800;">اسم البطل</div>
+        <div id="repChildRank" style="display:inline-block; background:rgba(255,255,255,0.18); padding:3px 12px; border-radius:999px; font-size:12px; margin:6px 0 12px;">بطل المنزل</div>
+        <div style="background:rgba(255,255,255,0.12); border-radius:14px; padding:10px; font-size:13px; text-align:right; line-height:1.8;">
+          <div>🌟 <b>مجموع النقاط:</b> <span id="repChildPoints">0</span> نقطة</div>
+          <div>🔥 <b>أيام الالتزام المتواصلة:</b> <span id="repChildStreak">0</span> أيام</div>
+          <div>⭐ <b>أكثر عادة التزم بها هذا الأسبوع:</b> <span id="repTopHabit">-</span></div>
+        </div>
+      </div>
+      <canvas id="weeklyReportCanvas" width="720" height="520" class="hidden"></canvas>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-whatsapp btn-block" onclick="shareWeeklyReportWhatsapp()">📲 مشاركة نص البطاقة عبر واتساب</button>
+        <button class="btn btn-secondary btn-block" onclick="downloadWeeklyReportImage()">🖼️ تحميل البطاقة كصورة أنيقة</button>
+        <button class="btn btn-ghost btn-block" onclick="closeWeeklyReportModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة خصم النقاط التربوي للأبوين (Feature 7) -->
+  <div id="deductPointsModal" class="modal-backdrop hidden" onclick="closeDeductModal()">
+    <div class="modal-card" onclick="event.stopPropagation()" style="text-align:right;">
+      <div style="text-align:center; font-size:44px; margin-bottom:6px;">⚖️🛡️</div>
+      <h3 style="margin:0 0 6px; text-align:center; color:#0f172a;">خصم النقاط التربوي (العواقب الهادئة)</h3>
+      <p style="font-size:12px; color:#64748b; text-align:center; margin:0 0 12px;">
+        بدلاً من العصبية والصراخ، سجل تنبيهاً هادئاً ليحرص الطفل على نقاطه وسلوكه.
+      </p>
+      <input type="hidden" id="deductChildId" />
+      <div style="font-weight:800; color:#0369a1; margin-bottom:10px; text-align:center;" id="deductChildLabel"></div>
+      <div class="preset-chips" style="justify-content:center;">
+        <button type="button" class="preset-chip" onclick="fillDeductPreset(15, 'الصراخ أو رفع الصوت')">الصراخ (-15)</button>
+        <button type="button" class="preset-chip" onclick="fillDeductPreset(20, 'إهمال الواجب أو الدراسة')">إهمال الواجب (-20)</button>
+        <button type="button" class="preset-chip" onclick="fillDeductPreset(15, 'تجاوز وقت الشاشات المسموح')">تجاوز الشاشات (-15)</button>
+      </div>
+      <div class="form-group">
+        <label>عدد النقاط المراد خصمها</label>
+        <input type="number" id="deductPointsAmount" class="form-control" min="1" placeholder="مثال: 15" />
+      </div>
+      <div class="form-group">
+        <label>السبب التربوي (يظهر للطفل في سجله)</label>
+        <input type="text" id="deductPointsReason" class="form-control" placeholder="اكتب السبب بهدوء ووضوح" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-danger" style="flex:1;" id="confirmDeductBtn" onclick="handleDeductPoints()">تأكيد الخصم</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeDeductModal()">إلغاء</button>
+      </div>
     </div>
   </div>
 
@@ -749,7 +1011,7 @@
         <button class="role-card child-card" onclick="openLogin('child')">
           <span class="role-icon">🦁🚀</span>
           <span class="role-name">حساب الطفل</span>
-          <span class="role-desc">أنجز مهامك، اجمع النقاط، وحوّلها إلى دينار عراقي</span>
+          <span class="role-desc">أنجز مهامك، طوّر مرافقك الذكي، واجمع النقاط والمكافآت</span>
         </button>
 
         <button class="role-card parent-card" onclick="openLogin('parent')">
@@ -816,39 +1078,130 @@
         <div class="user-pill">
           <span id="childAvatar" style="font-size:22px;">🦁</span>
           <span id="childNameDisplay">البطل</span>
-          <span id="childStreakPill" class="points-badge hidden">🔥 0</span>
+          <span id="childRankBadge" class="points-badge">🌱 مبتدئ</span>
+          <span id="childStreakPill" class="points-badge">🔥 0</span>
         </div>
         <button class="btn btn-ghost" onclick="logout()">خروج</button>
       </div>
 
       <!-- تبويب الرئيسية -->
       <div id="childTab-home">
-        <div class="stats-grid">
+        <!-- الميزة 1: المرافق الذكي / الحيوان الأليف الافتراضي -->
+        <div id="petBuddyCard" class="pet-card">
+          <div class="pet-stage">
+            <div class="pet-avatar-box">
+              <span id="petMainEmoji">🦁</span>
+              <span id="petEquippedAcc" class="pet-acc-badge hidden">👑</span>
+              <span id="petMoodEmoji" class="pet-mood-bubble">😄</span>
+            </div>
+            <div style="flex:1; text-align:right;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span style="font-weight:800; font-size:16px; color:#0f172a;" id="petTitleText">المرافق الذكي: الأسد الشجاع</span>
+                <span class="points-badge" id="petLevelBadge">المستوى 1</span>
+              </div>
+              <div id="petStatusMessage" style="font-size:12px; color:#0369a1; font-weight:700; margin-top:4px;">
+                مرافقك نشيط وسعيد! أنجز مهامك اليومية لإطعامه ورفع مستواه.
+              </div>
+              <div class="progress-track light-track">
+                <div id="petLevelProgress" class="progress-fill green-fill" style="width: 20%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                <span style="font-size:11px; color:#64748b;" id="petNextLevelHint">المستوى التالي عند 200 نقطة</span>
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px;" onclick="openPetWardrobe()">👕 ملابس وإكسسوارات</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pet-selector-row">
+            <button type="button" class="pet-choice-btn" data-pet="lion" onclick="selectPetBuddy('lion')">🦁 أسد</button>
+            <button type="button" class="pet-choice-btn" data-pet="dino" onclick="selectPetBuddy('dino')">🦖 ديناصور</button>
+            <button type="button" class="pet-choice-btn" data-pet="astronaut" onclick="selectPetBuddy('astronaut')">👨‍🚀 رائد فضاء</button>
+            <button type="button" class="pet-choice-btn" data-pet="cat" onclick="selectPetBuddy('cat')">🐱 قطة</button>
+          </div>
+        </div>
+
+        <!-- الميزة 3: ترقية لقب الطفل وشريط التقدم للرتبة التالية -->
+        <div class="rank-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:11px; opacity:0.85;">رتبتك الحالية في عالم الأبطال</div>
+              <div style="font-size:18px; font-weight:800;" id="rankCurrentTitle">🌱 مبتدئ</div>
+            </div>
+            <span class="points-badge" id="rankTotalPointsBadge">0 نقطة مكتسبة</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressBar" class="progress-fill" style="width: 10%;"></div>
+          </div>
+          <div style="font-size:12px; opacity:0.95;" id="rankNextStepText">اجمع 200 نقطة للوصول إلى رتبة: 🏠 بطل المنزل</div>
+          <div id="childEarnedBadgesRow" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;"></div>
+        </div>
+
+        <!-- الميزة 4: تقسيم رصيد الطفل (نقاط للصرف الفوري + حصالة الادخار + الرصيد المالي) -->
+        <div class="stats-grid-3">
           <div class="stat-box stat-points">
-            <div class="stat-label">🌟 مجموع النقاط</div>
+            <div class="stat-label">⚡ نقاط للصرف الفوري</div>
             <div class="stat-value" id="childPointsVal">0</div>
           </div>
+          <div class="stat-box stat-savings" onclick="switchChildTab('savings')" style="cursor:pointer;">
+            <div class="stat-label">🐷 حصالة الادخار</div>
+            <div class="stat-value" id="childSavingsVal">0</div>
+          </div>
           <div class="stat-box stat-balance">
-            <div class="stat-label">💵 الرصيد المالي</div>
+            <div class="stat-label">💵 الرصيد المالي الجاهز للسحب</div>
             <div class="stat-value" id="childBalanceVal">0 د.ع</div>
           </div>
         </div>
 
-        <!-- شريط الالتزام الأسبوعي (يظهر للمشتركين) -->
-        <div id="childStreakBanner" class="streak-banner hidden">
-          <div>
-            <div style="font-weight:800; font-size:14px; color:#9a3412;">🔥 تحدي الالتزام الأسبوعي (7 أيام متواصلة)</div>
-            <div style="font-size:12px; color:#c2410c;" id="childStreakText">أكمل 7 أيام متتالية لتحصل على مكافأة إضافية!</div>
+        <!-- شريط هدف الادخار المصغر في الرئيسية -->
+        <div class="card" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; cursor:pointer;" onclick="switchChildTab('savings')">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; font-size:14px; color:#166534;">🎯 هدف الحصالة: <span id="homeSavingsGoalTitle">لم يحدد بعد</span></span>
+            <span class="points-badge" id="homeSavingsGoalRatio">0 / 0</span>
           </div>
-          <span class="points-badge" id="childStreakCountBadge">0 / 7</span>
+          <div class="progress-track light-track">
+            <div id="homeSavingsProgressBar" class="progress-fill green-fill" style="width:0%;"></div>
+          </div>
+          <div style="font-size:12px; color:#15803d; font-weight:700;" id="homeSavingsRemainingText">اضغط هنا لتحديد هدفك الكبير (مثل دراجة أو لعبة) والادخار له!</div>
+        </div>
+
+        <!-- الميزة 2: نظام السلسلة المتواصلة وصندوق المفاجآت (3 و 7 أيام) -->
+        <div id="childStreakBanner" class="streak-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:800; font-size:14px; color:#9a3412;">🔥 سلسلة الالتزام المتواصلة وصناديق الكنز</div>
+              <div style="font-size:12px; color:#c2410c;" id="childStreakText">التزم بإنجاز مهامك 3 و 7 أيام متتالية لفتح صناديق الكنز!</div>
+            </div>
+            <span class="points-badge" id="childStreakCountBadge">0 / 7 أيام</span>
+          </div>
+
+          <div class="chests-grid">
+            <div id="chest3Box" class="chest-box">
+              <div style="font-size:30px;">🧰</div>
+              <div style="font-size:12px; font-weight:800; color:#92400e;">صندوق 3 أيام</div>
+              <div style="font-size:11px; color:#64748b; margin-bottom:6px;">+50 نقطة + وسام نادر</div>
+              <button id="chest3Btn" class="btn btn-primary" style="padding:5px 10px; font-size:11px; width:100%;" onclick="claimTreasureChest(3)">مقفل (3 أيام)</button>
+            </div>
+            <div id="chest7Box" class="chest-box">
+              <div style="font-size:30px;">👑</div>
+              <div style="font-size:12px; font-weight:800; color:#92400e;">صندوق 7 أيام</div>
+              <div style="font-size:11px; color:#64748b; margin-bottom:6px;" id="chest7RewardLabel">+100 نقطة + وسام ذهبي</div>
+              <button id="chest7Btn" class="btn btn-vip" style="padding:5px 10px; font-size:11px; width:100%;" onclick="claimTreasureChest(7)">مقفل (7 أيام)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- الميزة 9: لوحة المنافسة بين الإخوة في العائلة (للمشتركين) -->
+        <div id="siblingsLeaderboardCard" class="card hidden" style="border: 2px solid #fde047;">
+          <h3 style="margin-top:0; font-size:16px;">🏆 لوحة تنافس أبطال العائلة</h3>
+          <div id="siblingsLeaderboardList"></div>
         </div>
 
         <!-- بطاقة متجر المكافآت المميزة في الصفحة الرئيسية -->
         <div class="store-hero-banner" onclick="openChildRewardsStore()">
           <div style="text-align:right;">
-            <span class="store-hero-badge">✨ استبدل نقاطك بهدايا</span>
-            <div style="font-size:20px; font-weight:800; margin-bottom:3px;">متجر المكافآت</div>
-            <div style="font-size:12px; opacity:0.95;">اكتشف الهدايا والمكافآت التي جهّزها لك الأهل!</div>
+            <span class="store-hero-badge">✨ استبدل نقاط الصرف الفوري</span>
+            <div style="font-size:20px; font-weight:800; margin-bottom:3px;">متجر المكافآت والامتيازات</div>
+            <div style="font-size:12px; opacity:0.95;">ساعة لعب، اختيار العشاء، إعفاء من مهمة، وهدايا العائلة!</div>
           </div>
           <div class="store-hero-icon">🎁</div>
         </div>
@@ -858,25 +1211,82 @@
           <p style="font-size:14px; line-height:1.7; color:#475569; margin:0 0 12px;">
             • نفّذ مهامك اليومية واضغط <b>إنجاز</b> ليوافق عليها الأهل وتضاف نقاطك.<br>
             • كل <b>100 نقطة = 250 دينار عراقي</b> (أقل تحويل <b>200 نقطة</b>).<br>
-            • أقل مبلغ لطلب سحب الأموال هو <b>1,000 دينار عراقي</b>.
+            • ادّخر جزءاً من نقاطك في <b>حصالة الادخار</b> لتحقيق حلمك الكبير!
           </p>
           <div class="quick-grid">
             <div class="quick-btn" onclick="switchChildTab('tasks')">📋 المهام اليومية</div>
+            <div class="quick-btn" onclick="switchChildTab('savings')">🐷 بنك الادخار</div>
             <div class="quick-btn" onclick="switchChildTab('convert')">🔄 تحويل النقاط</div>
             <div class="quick-btn" onclick="switchChildTab('withdraw')">💰 سحب الأموال</div>
-            <div class="quick-btn" onclick="switchChildTab('history')">📜 سجل الحركات</div>
           </div>
         </div>
       </div>
 
-      <!-- تبويب متجر المكافآت للطفل -->
+      <!-- تبويب بنك الادخار وحصالة الأهداف (Feature 4) -->
+      <div id="childTab-savings" class="hidden">
+        <div class="card" style="background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); border: 2px solid #6ee7b7;">
+          <h3 style="margin-top:0; color:#065f46;">🐷 بنك الادخار وحصالة الأهداف</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div style="background:#fff; padding:12px; border-radius:14px; text-align:center; border:1px solid #cbd5e1;">
+              <div style="font-size:12px; color:#64748b;">نقاط الصرف الفوري</div>
+              <div style="font-size:20px; font-weight:800; color:#ea580c;" id="savTabSpendPts">0</div>
+            </div>
+            <div style="background:#fff; padding:12px; border-radius:14px; text-align:center; border:1px solid #34d399;">
+              <div style="font-size:12px; color:#059669;">رصيد حصالة الادخار</div>
+              <div style="font-size:20px; font-weight:800; color:#059669;" id="savTabSavedPts">0</div>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:14px; border-radius:16px; border:1.5px solid #a7f3d0; margin-bottom:12px;">
+            <div style="font-weight:800; font-size:15px; color:#065f46;" id="savGoalDisplayTitle">الهدف الحالي: لم يحدد بعد</div>
+            <div class="progress-track light-track" style="height:14px;">
+              <div id="savGoalProgressBar" class="progress-fill green-fill" style="width:0%;"></div>
+            </div>
+            <div style="font-size:13px; font-weight:700; color:#047857; margin-top:4px;" id="savGoalRemainingDetails">حدد هدفك بالأسفل لتبدأ رحلة الادخار!</div>
+          </div>
+
+          <h4 style="margin:10px 0 6px;">1️⃣ تحديد أو تعديل هدف الحصالة</h4>
+          <div class="form-group">
+            <label>اسم الهدف الكبير (مثال: دراجة هوائية، لعبة ليغو)</label>
+            <input type="text" id="savGoalTitleInput" class="form-control" placeholder="اكتب اسم حلمك هنا" />
+          </div>
+          <div class="form-group">
+            <label>عدد النقاط المطلوبة لتحقيق الهدف</label>
+            <input type="number" id="savGoalTargetInput" class="form-control" min="50" placeholder="مثال: 1000" />
+          </div>
+          <button class="btn btn-parent btn-block" onclick="handleSaveGoal()">حفظ هدف الادخار 🎯</button>
+
+          <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;">
+
+          <h4 style="margin:0 0 6px;">2️⃣ إيداع أو سحب نقاط من الحصالة</h4>
+          <div class="form-group">
+            <label>عدد النقاط</label>
+            <input type="number" id="savTransferAmount" class="form-control" min="10" placeholder="أدخل عدد النقاط" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-success" style="flex:1;" onclick="handleSavingsTransfer('deposit')">إيداع في الحصالة 🐷</button>
+            <button class="btn btn-ghost" style="flex:1;" onclick="handleSavingsTransfer('withdrawToSpend')">سحب للصرف الفوري</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويب متجر المكافآت وملابس المرافق الذكي للطفل -->
       <div id="childTab-store" class="hidden">
+        <div class="card" style="border: 2px solid #38bdf8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0; color:#0369a1;">👕 ملابس وإكسسوارات المرافق الذكي</h3>
+            <span class="points-badge">نقاط الصرف: <span id="petStoreChildPts">0</span></span>
+          </div>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">اشترِ إكسسوارات رائعة لمرافقك الذكي ليرتديها في صفحتك الرئيسية!</p>
+          <div id="petAccessoriesStoreList"></div>
+        </div>
+
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0;">🎁 متجر المكافآت</h3>
-            <span class="points-badge">نقاطك: <span id="storeChildPts">0</span></span>
+            <h3 style="margin:0;">🎁 متجر مكافآت وامتيازات العائلة</h3>
+            <span class="points-badge">نقاط الصرف: <span id="storeChildPts">0</span></span>
           </div>
-          <p style="font-size:13px; color:#64748b; margin-top:0;">اختر المكافأة التي تحبها واستبدلها بنقاطك مباشرة!</p>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">اختر المكافأة أو الامتياز الذي تحبه واستبدله بنقاط الصرف الفوري!</p>
           <div id="childStoreList">جاري تحميل المكافآت...</div>
         </div>
       </div>
@@ -885,7 +1295,7 @@
       <div id="childTab-tasks" class="hidden">
         <div class="card">
           <h3 style="margin-top:0;">📋 المهام اليومية</h3>
-          <p style="font-size:13px; color:#64748b; margin-top:0;">المهام المميزة بـ (قابلة للتكرار) يمكن إرسالها أكثر من مرة في اليوم، والبقية مرة واحدة يومياً.</p>
+          <p style="font-size:13px; color:#64748b; margin-top:0;">كل مهمة تُرسل مرة واحدة فقط في اليوم الواحد. أنجز مهامك لتغذية مرافقك الذكي!</p>
           <div id="childTasksList">جاري تحميل المهام...</div>
         </div>
       </div>
@@ -893,14 +1303,14 @@
       <!-- تبويب تحويل النقاط -->
       <div id="childTab-convert" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0;">🔄 تحويل النقاط إلى رصيد مالي</h3>
-          <p style="font-size:13px; color:#64748b;">نقاطك الحالية: <b id="convertAvailablePts">0</b> نقطة | الحد الأدنى: <b>200 نقطة</b> (كل 100 نقطة = 250 دينار)</p>
+          <h3 style="margin-top:0;">🔄 تحويل نقاط الصرف الفوري إلى رصيد مالي</h3>
+          <p style="font-size:13px; color:#64748b;">نقاط الصرف الفوري المتاحة: <b id="convertAvailablePts">0</b> نقطة | الحد الأدنى: <b>200 نقطة</b> (كل 100 نقطة = 250 دينار)</p>
           <div class="form-group">
             <label>عدد النقاط المراد تحويلها</label>
             <input type="number" id="convertPointsInput" class="form-control" min="200" step="10" placeholder="مثال: 200 أو جميع نقاطك" oninput="updateConvertPreview()" />
           </div>
           <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <button class="btn btn-ghost" style="flex:1;" onclick="fillAllPoints()">تحويل جميع النقاط</button>
+            <button class="btn btn-ghost" style="flex:1;" onclick="fillAllPoints()">تحويل جميع نقاط الصرف</button>
           </div>
           <div class="preview-box" id="convertPreview">المبلغ الناتج: 0 دينار عراقي</div>
           <button class="btn btn-success btn-block" id="convertSubmitBtn" onclick="handleConvertPoints()">تأكيد التحويل الآن</button>
@@ -935,7 +1345,7 @@
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;">📜 سجل الحركات</h3>
+          <h3 style="margin-top:0;">📜 سجل الحركات والتنبيهات</h3>
           <div id="childTransactionsList">لا توجد حركات بعد.</div>
         </div>
       </div>
@@ -944,6 +1354,7 @@
       <nav class="bottom-nav">
         <button class="nav-btn active child-nav" data-ctab="home" onclick="switchChildTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
         <button class="nav-btn child-nav" data-ctab="tasks" onclick="switchChildTab('tasks')"><span class="nav-icon">⭐</span>المهام</button>
+        <button class="nav-btn child-nav" data-ctab="savings" onclick="switchChildTab('savings')"><span class="nav-icon">🐷</span>الحصالة</button>
         <button class="nav-btn child-nav" data-ctab="convert" onclick="switchChildTab('convert')"><span class="nav-icon">🔄</span>تحويل</button>
         <button class="nav-btn child-nav" data-ctab="withdraw" onclick="switchChildTab('withdraw')"><span class="nav-icon">💵</span>سحب</button>
         <button class="nav-btn child-nav" data-ctab="history" onclick="switchChildTab('history')"><span class="nav-icon">📜</span>الحركات</button>
@@ -972,7 +1383,7 @@
             <span class="points-badge" id="familyChildrenCounter">0 / 1</span>
           </div>
           <p style="font-size:14px; color:#475569; margin-top:0;">
-            من هنا يمكنك متابعة نقاط وأرصدة الأطفال، إضافة طفل جديد، وإدارة مهام العائلة.
+            تابع نقاط أطفالك، شارك بطاقة إنجازهم الأسبوعي على واتساب، أو استخدم التنبيه التربوي الهادئ.
           </p>
           <div id="parentChildrenSummary">جاري التحميل...</div>
         </div>
@@ -1004,30 +1415,31 @@
           <button class="btn btn-parent btn-block" onclick="handleAddChild()">إضافة الطفل وربطه بالحساب</button>
         </div>
 
+        <!-- الميزة 5: قوالب مهام جاهزة مصنفة بضغطة زر -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h4 style="margin:0;" id="taskFormHeading">📝 إضافة مهام العائلة</h4>
-            <span class="points-badge" id="familyTasksCounter">0 / 1</span>
+            <span class="points-badge" id="familyTasksCounter">0 / 2</span>
           </div>
-          <p style="font-size:12px; color:#64748b; margin-top:0;">اقتراحات سريعة للتعبئة (يمكنك تعديلها قبل الحفظ):</p>
-          <div class="preset-chips">
-            <button type="button" class="preset-chip" onclick="fillPresetTask('إنجاز الواجب المنزلي بالكامل قبل العاشرة مساءً', 150, false)">+ الواجب المنزلي (150)</button>
-            <button type="button" class="preset-chip" onclick="fillPresetTask('سماع كلام الأهل والالتزام بالتوجيهات', 30, false)">+ سماع كلام الأهل (30)</button>
-            <button type="button" class="preset-chip" onclick="fillPresetTask('إنجاز عمل بسيط يكلف به', 20, true)">+ عمل بسيط (20 🔁)</button>
-            <button type="button" class="preset-chip" onclick="fillPresetTask('الحصول على علامة كاملة في الامتحان اليومي', 50, true)">+ امتحان يومي (50 🔁)</button>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">اختر تصنيفاً لإضافة مهام جاهزة بضغطة زر، أو اكتب مهمتك الخاصة:</p>
+
+          <div class="cat-tabs" id="taskTemplateCategories">
+            <button type="button" class="cat-tab-btn active" onclick="selectTaskCategory('prayer', this)">🕌 الصلاة</button>
+            <button type="button" class="cat-tab-btn" onclick="selectTaskCategory('room', this)">🛏️ ترتيب الغرفة</button>
+            <button type="button" class="cat-tab-btn" onclick="selectTaskCategory('study', this)">📚 المذاكرة</button>
+            <button type="button" class="cat-tab-btn" onclick="selectTaskCategory('screens', this)">📵 تقليل الشاشات</button>
+            <button type="button" class="cat-tab-btn" onclick="selectTaskCategory('respect', this)">❤️ البر والاحترام</button>
           </div>
+          <div class="preset-chips" id="taskCategoryChips"></div>
 
           <input type="hidden" id="editingTaskId" value="" />
           <div class="form-group">
-            <label>عنوان المهمة</label>
+            <label>عنوان المهمة (تُرسل مرة واحدة يومياً)</label>
             <input type="text" id="newTaskTitle" class="form-control" placeholder="اكتب عنوان المهمة هنا" />
           </div>
           <div class="form-group">
             <label>عدد النقاط</label>
             <input type="number" id="newTaskPoints" class="form-control" placeholder="مثال: 30" />
-          </div>
-          <div class="form-group">
-            <label><input type="checkbox" id="newTaskRepeatable" /> يمكن إرسالها أكثر من مرة في اليوم الواحد</label>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary" style="flex:1;" id="saveTaskBtn" onclick="handleSaveTask()">إضافة المهمة</button>
@@ -1036,27 +1448,28 @@
           <div id="parentTasksManageList" style="margin-top:14px;"></div>
         </div>
 
-        <!-- إدارة متجر المكافآت للأبوين (للمشتركين) -->
+        <!-- إدارة متجر المكافآت والامتيازات للأبوين (للمشتركين) -->
         <div class="card" id="parentRewardsStoreCard">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h4 style="margin:0;">🎁 متجر مكافآت العائلة</h4>
+            <h4 style="margin:0;">🎁 متجر مكافآت وامتيازات العائلة</h4>
             <span class="points-badge" id="familyRewardsCounter">0 / 10</span>
           </div>
           <div id="rewardsStoreLockedNotice" class="hidden" style="background:#fef3c7; color:#92400e; padding:12px; border-radius:14px; font-size:13px; font-weight:700;">
-            🔒 متجر المكافآت ميزة حصرية للمشتركين. فعّل اشتراكك لإضافة حتى 10 مكافآت رائعة لأطفالك!
+            🔒 متجر المكافآت والامتيازات ميزة حصرية للمشتركين. فعّل اشتراكك لإضافة حتى 10 مكافآت وامتيازات لأطفالك!
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="switchParentTab('subscription')">👑 عرض باقات الاشتراك</button>
             </div>
           </div>
           <div id="rewardsStoreEditorBox">
-            <p style="font-size:12px; color:#64748b; margin-top:0;">أضف مكافآت غير مالية ليشتريها أطفالك بنقاطهم:</p>
+            <p style="font-size:12px; color:#64748b; margin-top:0;">أضف امتيازات منزلية ومكافآت ليشتريها أطفالك بنقاطهم:</p>
             <div class="preset-chips">
-              <button type="button" class="preset-chip" onclick="fillPresetReward('ساعة ألعاب إلكترونية إضافية', 150, '🎮')">+ ساعة ألعاب (150)</button>
-              <button type="button" class="preset-chip" onclick="fillPresetReward('نزهة أو رحلة ممتعة في نهاية الأسبوع', 300, '🎡')">+ نزهة ممتعة (300)</button>
-              <button type="button" class="preset-chip" onclick="fillPresetReward('وجبة مفضلة أو آيس كريم', 100, '🍦')">+ وجبة مفضلة (100)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('ساعة لعب إضافية', 150, '🎮')">+ ساعة لعب إضافية (150)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('اختيار عشاء اليوم', 120, '🍕')">+ اختيار عشاء اليوم (120)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('إعفاء من مهمة واحدة', 200, '🎫')">+ إعفاء من مهمة (200)</button>
+              <button type="button" class="preset-chip" onclick="fillPresetReward('سهرة فيلم مع العائلة', 180, '🎬')">+ سهرة فيلم (180)</button>
             </div>
             <div class="form-group">
-              <label>اسم المكافأة</label>
+              <label>اسم المكافأة أو الامتياز</label>
               <input type="text" id="newRewardTitle" class="form-control" placeholder="مثال: ساعة لعب إضافية" />
             </div>
             <div class="form-group">
@@ -1067,11 +1480,11 @@
               <label>أيقونة المكافأة</label>
               <select id="newRewardIcon" class="form-control">
                 <option value="🎁">🎁 هدية مفاجئة</option>
-                <option value="🎮">🎮 ألعاب إلكترونية</option>
-                <option value="🍦">🍦 حلوى أو وجبة</option>
-                <option value="🎡">🎡 نزهة أو رحلة</option>
-                <option value="⚽">⚽ لعبة أو كرة</option>
-                <option value="📱">📱 وقت إضافي للشاشة</option>
+                <option value="🎮">🎮 ساعة لعب إضافية</option>
+                <option value="🍕">🍕 اختيار عشاء اليوم</option>
+                <option value="🎫">🎫 إعفاء من مهمة</option>
+                <option value="🎬">🎬 سهرة فيلم عائلي</option>
+                <option value="🍦">🍦 حلوى أو آيس كريم</option>
               </select>
             </div>
             <button class="btn btn-primary btn-block" onclick="handleAddReward()">إضافة المكافأة للمتجر</button>
@@ -1096,7 +1509,7 @@
         </div>
       </div>
 
-      <!-- صفحة الاشتراك والباقات للأبوين -->
+      <!-- صفحة الاشتراك والباقات للأبوين (Features 8 & 9) -->
       <div id="parentTab-subscription" class="hidden">
         <div id="parentSubStatusCard" class="sub-status-card free-sub">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1117,11 +1530,11 @@
           <h3 style="margin:0; font-size:20px; color:#0f172a;">باقة الأبطال بلس (VIP)</h3>
           <div class="plan-price"><span id="vipPlanPriceDisplay" style="font-size:24px; font-weight:800; color:#ea580c;">3,000</span> <span>دينار عراقي / شهرياً</span></div>
           <ul class="plan-features">
-            <li>✅ إضافة حتى <b>12 حساب طفل</b> في نفس العائلة</li>
+            <li>✅ <b>إضافة باقي الإخوة</b> (حتى 12 طفلاً) لخلق روح التنافس بينهم</li>
+            <li>✅ <b>تطوير المرافق الذكي والمستويات العليا</b> وملابس الإكسسوارات</li>
+            <li>✅ فتح <b>صناديق الكنز الأسبوعية</b> والأوسمة النادرة</li>
+            <li>✅ تفعيل <b>متجر المكافآت والامتيازات الكامل</b> (حتى 10 مكافآت)</li>
             <li>✅ إضافة حتى <b>10 مهام مخصصة</b> خاصة بعائلتك</li>
-            <li>✅ تفعيل <b>متجر المكافآت والهدايا</b> (حتى 10 مكافآت)</li>
-            <li>✅ تفعيل <b>مكافأة الالتزام الأسبوعي</b> (7 أيام متواصلة)</li>
-            <li>✅ عرض آخر <b>10 حركات</b> في سجل كل طفل</li>
             <li>✅ <b>دعم فني مباشر عبر واتساب</b> على مدار الساعة</li>
           </ul>
           <button type="button" class="btn btn-vip btn-block" id="subscribeNowBtn" onclick="subscribeViaWhatsapp()">
@@ -1134,12 +1547,12 @@
           <h3 style="margin:0; font-size:18px; color:#334155;">الباقة الأساسية</h3>
           <div class="plan-price" style="font-size:20px; color:#16a34a;">مجاناً <span>للأبد</span></div>
           <ul class="plan-features">
-            <li>✔️ حساب <b>طفل واحد (1)</b> فقط</li>
-            <li>✔️ جميع المهام اليومية العامة متاحة</li>
-            <li>✔️ إضافة <b>مهمة واحدة (1)</b> مخصصة للعائلة</li>
-            <li>✔️ تحويل النقاط إلى دينار وطلب سحب الأموال</li>
-            <li>🔒 متجر المكافآت والهدايا (مقفل)</li>
-            <li>🔒 مكافأة الالتزام الأسبوعي (مقفلة)</li>
+            <li>✔️ إضافة <b>طفل واحد (1)</b> فقط</li>
+            <li>✔️ إضافة <b>مهمتين يوميتين (2)</b> فقط</li>
+            <li>✔️ ظهور <b>الشخصية الأساسية (المستوى الأول)</b> للمرافق الذكي</li>
+            <li>✔️ بنك الادخار والحصالة وتحويل النقاط</li>
+            <li>🔒 تطوير الشخصية والمستويات العليا (مقفل)</li>
+            <li>🔒 صناديق الكنز ومتجر الامتيازات الكامل (مقفل)</li>
           </ul>
           <button type="button" class="btn btn-ghost btn-block" disabled id="freePlanStatusBtn">
             الباقة الأساسية
@@ -1150,19 +1563,19 @@
       <!-- إعدادات الأبوين والأطفال -->
       <div id="parentTab-settings" class="hidden">
         <div class="card" id="parentStreakSettingCard">
-          <h3 style="margin-top:0;">🔥 مكافأة الالتزام الأسبوعي (7 أيام متواصلة)</h3>
+          <h3 style="margin-top:0;">🔥 مكافأة صندوق الكنز الأسبوعي (7 أيام متواصلة)</h3>
           <p style="font-size:13px; color:#64748b; margin-top:0;">
-            عندما ينجز الطفل مهامه 7 أيام متتالية دون انقطاع، يحصل تلقائياً على هذه النقاط الإضافية:
+            عندما يفتح الطفل صندوق الكنز الأسبوعي بعد 7 أيام متتالية، يحصل على هذه النقاط الإضافية:
           </p>
           <div id="streakLockedNotice" class="hidden" style="background:#fef3c7; color:#92400e; padding:12px; border-radius:14px; font-size:13px; font-weight:700;">
-            🔒 ميزة مكافأة الالتزام الأسبوعي متاحة لحسابات المشتركين فقط.
+            🔒 ميزة صناديق الكنز الأسبوعية متاحة لحسابات المشتركين فقط.
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="switchParentTab('subscription')">👑 عرض باقات الاشتراك</button>
             </div>
           </div>
           <div id="streakEditorBox">
             <div class="form-group">
-              <label>عدد نقاط المكافأة الأسبوعية</label>
+              <label>عدد نقاط مكافأة صندوق الـ 7 أيام</label>
               <input type="number" id="parentStreakBonusInput" class="form-control" min="1" placeholder="مثال: 100" />
             </div>
             <button class="btn btn-primary btn-block" onclick="handleUpdateStreakBonus()">حفظ نقاط المكافأة الأسبوعية</button>
@@ -1236,6 +1649,50 @@
     const PARENT_HIDDEN_AT_KEY = "tahadi_alabtal_parent_hidden_at_v1";
     const PARENT_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 دقائق
 
+    // تعريفات المرافق الذكي وملابسه (Feature 1)
+    const PET_CATALOG = {
+      lion: { emoji: "🦁", name: "الأسد الشجاع" },
+      dino: { emoji: "🦖", name: "الديناصور البطل" },
+      astronaut: { emoji: "👨‍🚀", name: "رائد الفضاء" },
+      cat: { emoji: "🐱", name: "القطة الذكية" }
+    };
+
+    const PET_ACCESSORIES = [
+      { id: "crown", icon: "👑", name: "تاج الأبطال الذهبي", cost: 100 },
+      { id: "glasses", icon: "🕶️", name: "نظارات النجوم", cost: 80 },
+      { id: "cape", icon: "🦸", name: "وشاح البطل الخارق", cost: 150 },
+      { id: "rocket", icon: "🚀", name: "حقيبة الصاروخ النفاث", cost: 220 }
+    ];
+
+    // قوالب المهام الجاهزة المصنفة للأب (Feature 5)
+    const TASK_TEMPLATES_BY_CATEGORY = {
+      prayer: [
+        { title: "أداء الصلوات الخمس في وقتها", points: 50 },
+        { title: "صلاة الفجر في وقتها", points: 40 },
+        { title: "قراءة صفحة من القرآن الكريم", points: 30 }
+      ],
+      room: [
+        { title: "ترتيب السرير والغرفة فور الاستيقاظ", points: 30 },
+        { title: "إعادة الألعاب والكتب إلى مكانها", points: 25 },
+        { title: "المساعدة في ترتيب سفرة الطعام", points: 25 }
+      ],
+      study: [
+        { title: "إنجاز الواجب المنزلي بالكامل قبل العاشرة مساءً", points: 100 },
+        { title: "المذاكرة والتركيز لمدة 45 دقيقة", points: 50 },
+        { title: "الحصول على علامة كاملة في الامتحان اليومي", points: 60 }
+      ],
+      screens: [
+        { title: "الالتزام بوقت الشاشات المحدد دون جدال", points: 40 },
+        { title: "إغلاق الهاتف أو الآيباد قبل النوم بساعة", points: 35 },
+        { title: "قضاء ساعة في القراءة أو الرسم بدل الشاشات", points: 45 }
+      ],
+      respect: [
+        { title: "سماع كلام الأهل والالتزام بالتوجيهات", points: 30 },
+        { title: "التحدث بأدب وهدوء دون صراخ طوال اليوم", points: 40 },
+        { title: "مساعدة الإخوة والتعاون معهم بلطف", points: 30 }
+      ]
+    };
+
     let selectedRole = null;
     let currentUser = null;
     let childDataCache = null;
@@ -1247,6 +1704,32 @@
     let currentSubscriptionPrice = "3000";
     let currentViewState = { view: "gate", role: null, tab: "home" };
     let isHandlingPopState = false;
+    let activeReportChild = null;
+
+    // حساب رتبة الطفل بناءً على مجموع نقاطه (Feature 3)
+    function computeChildRank(totalEarnedPts) {
+      const pts = Number(totalEarnedPts || 0);
+      const ranks = [
+        { title: "🌱 مبتدئ", min: 0, next: 200, nextTitle: "🏠 بطل المنزل" },
+        { title: "🏠 بطل المنزل", min: 200, next: 600, nextTitle: "🚀 قائد النجوم" },
+        { title: "🚀 قائد النجوم", min: 600, next: 1500, nextTitle: "👑 الأسطورة" },
+        { title: "👑 الأسطورة", min: 1500, next: null, nextTitle: "أعلى رتبة!" }
+      ];
+      let current = ranks[0];
+      for (let i = 0; i < ranks.length; i++) {
+        if (pts >= ranks[i].min) current = ranks[i];
+      }
+      let percent = 100;
+      if (current.next) {
+        percent = Math.min(100, Math.max(5, Math.round(((pts - current.min) / (current.next - current.min)) * 100)));
+      }
+      return {
+        title: current.title,
+        next: current.next,
+        nextTitle: current.nextTitle,
+        percent: percent
+      };
+    }
 
     function translateStatusArabic(status) {
       const s = String(status || "").trim();
@@ -1347,6 +1830,7 @@
     }
 
     window.addEventListener("load", async () => {
+      selectTaskCategory("prayer", document.querySelector("#taskTemplateCategories .cat-tab-btn"));
       try {
         const savedSessionRaw = localStorage.getItem(SESSION_STORAGE_KEY);
         const savedViewRaw = localStorage.getItem(VIEW_STORAGE_KEY);
@@ -1413,18 +1897,14 @@
     });
 
     window.addEventListener("popstate", (event) => {
-      const logoutModal = document.getElementById("logoutConfirmModal");
-      if (logoutModal && !logoutModal.classList.contains("hidden")) {
-        closeLogoutModal();
-        pushNavState(currentViewState.view, currentViewState.role, currentViewState.tab);
-        return;
-      }
-
-      const storeModal = document.getElementById("storeLockedModal");
-      if (storeModal && !storeModal.classList.contains("hidden")) {
-        closeStoreLockedModal();
-        pushNavState(currentViewState.view, currentViewState.role, currentViewState.tab);
-        return;
+      const openModals = ["logoutConfirmModal", "storeLockedModal", "treasureChestModal", "weeklyReportModal", "deductPointsModal"];
+      for (const mId of openModals) {
+        const mEl = document.getElementById(mId);
+        if (mEl && !mEl.classList.contains("hidden")) {
+          mEl.classList.add("hidden");
+          pushNavState(currentViewState.view, currentViewState.role, currentViewState.tab);
+          return;
+        }
       }
 
       isHandlingPopState = true;
@@ -1694,7 +2174,7 @@
 
     // --- وظائف حساب الطفل ---
     function switchChildTab(tab, skipHistory = false) {
-      ["home", "tasks", "convert", "withdraw", "history", "store"].forEach(t => {
+      ["home", "tasks", "savings", "convert", "withdraw", "history", "store"].forEach(t => {
         document.getElementById("childTab-" + t).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".child-nav").forEach(btn => {
@@ -1706,12 +2186,20 @@
         currentViewState = { view: "child", role: "child", tab };
         saveAppState();
       }
-      if (currentUser && ["home", "tasks", "history", "store"].includes(tab)) {
+      if (currentUser && ["home", "tasks", "savings", "history", "store"].includes(tab)) {
         refreshChildDashboard();
       }
     }
 
     function openChildRewardsStore() {
+      if (!childDataCache || !childDataCache.isSubscribed) {
+        document.getElementById("storeLockedModal").classList.remove("hidden");
+        return;
+      }
+      switchChildTab("store");
+    }
+
+    function openPetWardrobe() {
       if (!childDataCache || !childDataCache.isSubscribed) {
         document.getElementById("storeLockedModal").classList.remove("hidden");
         return;
@@ -1738,30 +2226,286 @@
       document.getElementById("childNameDisplay").textContent = c.name;
       document.getElementById("childAvatar").textContent = c.avatar || "🦁";
       document.getElementById("childPointsVal").textContent = c.points;
+      document.getElementById("childSavingsVal").textContent = c.savingsPoints || 0;
       document.getElementById("childBalanceVal").textContent = Number(c.balance).toLocaleString() + " د.ع";
       document.getElementById("convertAvailablePts").textContent = c.points;
       document.getElementById("withdrawAvailableBal").textContent = Number(c.balance).toLocaleString();
       document.getElementById("storeChildPts").textContent = c.points;
+      document.getElementById("petStoreChildPts").textContent = c.points;
 
-      // عرض شارة وشريط الالتزام الأسبوعي للمشتركين فقط
-      const streakPill = document.getElementById("childStreakPill");
-      const streakBanner = document.getElementById("childStreakBanner");
-      if (res.isSubscribed) {
-        const sCount = Number(c.streakCount || 0);
-        streakPill.textContent = `🔥 ${sCount}`;
-        streakPill.classList.remove("hidden");
-        streakBanner.classList.remove("hidden");
-        document.getElementById("childStreakCountBadge").textContent = `${sCount} / 7 أيام`;
-        document.getElementById("childStreakText").textContent = `أكمل 7 أيام متتالية لتحصل على +${res.streakBonusPoints || 100} نقطة إضافية!`;
+      // 1. تحديث المرافق الذكي (Virtual Pet / Buddy)
+      renderPetBuddyUI(c, res.isSubscribed, res.todayStr);
+
+      // 3. تحديث رتبة الطفل وشريط التقدم والأوسمة
+      const rank = computeChildRank(c.totalEarnedPoints || c.points);
+      document.getElementById("childRankBadge").textContent = rank.title;
+      document.getElementById("rankCurrentTitle").textContent = rank.title;
+      document.getElementById("rankTotalPointsBadge").textContent = `${c.totalEarnedPoints || c.points} نقطة مكتسبة`;
+      document.getElementById("rankProgressBar").style.width = `${rank.percent}%`;
+      document.getElementById("rankNextStepText").textContent = rank.next
+        ? `اجمع ${rank.next - (c.totalEarnedPoints || c.points)} نقطة للوصول إلى رتبة: ${rank.nextTitle}`
+        : "لقد وصلت إلى أعلى رتبة في عالم الأبطال! 🏆";
+
+      const badgesRow = document.getElementById("childEarnedBadgesRow");
+      const badges = c.badgesList ? c.badgesList.split(",").map(s => s.trim()).filter(Boolean) : [];
+      badgesRow.innerHTML = badges.map(b => `<span class="points-badge" style="font-size:11px;">${b}</span>`).join("");
+
+      // 4. تحديث بنك الادخار وحصالة الأهداف
+      renderSavingsPiggyUI(c);
+
+      // 2. تحديث السلسلة المتواصلة وصناديق الكنز (3 و 7 أيام)
+      const sCount = Number(c.streakCount || 0);
+      document.getElementById("childStreakPill").textContent = `🔥 ${sCount}`;
+      document.getElementById("childStreakCountBadge").textContent = `${sCount} / 7 أيام`;
+      document.getElementById("chest7RewardLabel").textContent = `+${res.streakBonusPoints || 100} نقطة + وسام ذهبي`;
+
+      const chest3Box = document.getElementById("chest3Box");
+      const chest3Btn = document.getElementById("chest3Btn");
+      if (!res.isSubscribed) {
+        chest3Box.classList.remove("ready");
+        chest3Btn.textContent = "للمشتركين 🔒";
+      } else if (c.chest3Claimed) {
+        chest3Box.classList.remove("ready");
+        chest3Btn.disabled = true;
+        chest3Btn.textContent = "تم الفتح ✅";
+      } else if (sCount >= 3) {
+        chest3Box.classList.add("ready");
+        chest3Btn.disabled = false;
+        chest3Btn.textContent = "افتح الكنز! 🎉";
       } else {
-        streakPill.classList.add("hidden");
-        streakBanner.classList.add("hidden");
+        chest3Box.classList.remove("ready");
+        chest3Btn.disabled = false;
+        chest3Btn.textContent = `باقي ${3 - sCount} أيام`;
+      }
+
+      const chest7Box = document.getElementById("chest7Box");
+      const chest7Btn = document.getElementById("chest7Btn");
+      if (!res.isSubscribed) {
+        chest7Box.classList.remove("ready");
+        chest7Btn.textContent = "للمشتركين 🔒";
+      } else if (c.chest7Claimed) {
+        chest7Box.classList.remove("ready");
+        chest7Btn.disabled = true;
+        chest7Btn.textContent = "تم الفتح ✅";
+      } else if (sCount >= 7) {
+        chest7Box.classList.add("ready");
+        chest7Btn.disabled = false;
+        chest7Btn.textContent = "افتح الكنز! 👑";
+      } else {
+        chest7Box.classList.remove("ready");
+        chest7Btn.disabled = false;
+        chest7Btn.textContent = `باقي ${7 - sCount} أيام`;
+      }
+
+      // 9. لوحة المنافسة بين الإخوة (للمشتركين)
+      const sibCard = document.getElementById("siblingsLeaderboardCard");
+      const sibList = document.getElementById("siblingsLeaderboardList");
+      if (res.isSubscribed && Array.isArray(res.siblings) && res.siblings.length > 1) {
+        sibCard.classList.remove("hidden");
+        sibList.innerHTML = res.siblings.map((s, idx) => `
+          <div class="task-item" style="padding:10px; margin-bottom:8px; ${s.id === c.id ? 'border-color:#f59e0b; background:#fffbeb;' : ''}">
+            <div class="task-header">
+              <div>
+                <b>#${idx + 1} ${s.avatar} ${s.name}</b>
+                <div style="font-size:11px; color:#64748b;">🔥 التزام: ${s.streakCount} أيام</div>
+              </div>
+              <span class="points-badge">${s.totalEarnedPoints} نقطة</span>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        sibCard.classList.add("hidden");
       }
 
       renderChildTasks(res.tasks, res.todayStatus);
+      renderPetAccessoriesStore(c, res.isSubscribed);
       renderChildStore(res.storeRewards, c.points);
       renderChildPendingApprovals(res.pendingTaskRequests, res.transactions);
       renderChildTransactions(res.transactions);
+    }
+
+    // عرض المرافق الذكي وحالته (Feature 1, 8, 9)
+    function renderPetBuddyUI(c, isSubscribed, todayStr) {
+      const petKey = PET_CATALOG[c.petType] ? c.petType : "lion";
+      const petMeta = PET_CATALOG[petKey];
+      const totalPts = Number(c.totalEarnedPoints || c.points || 0);
+
+      // في النسخة المجانية يظهر المستوى الأول فقط، وفي المدفوعة ترتفع المستويات العليا
+      const rawLevel = Math.floor(totalPts / 200) + 1;
+      const petLevel = isSubscribed ? rawLevel : 1;
+      const progressPct = isSubscribed ? Math.min(100, Math.round(((totalPts % 200) / 200) * 100)) : 100;
+
+      // فحص حالة المرافق: إذا توقف الاشتراك أو أهمل الطفل مهامه يظهر نعساناً أو حزيناً
+      const isNeglected = !c.lastStreakDate || (todayStr && c.lastStreakDate < todayStr && Number(c.streakCount || 0) === 0);
+      const isSadOrSleepy = !isSubscribed || isNeglected;
+
+      const cardEl = document.getElementById("petBuddyCard");
+      cardEl.classList.toggle("pet-sad", isSadOrSleepy);
+
+      document.getElementById("petMainEmoji").textContent = petMeta.emoji;
+      document.getElementById("petTitleText").textContent = `المرافق الذكي: ${petMeta.name}`;
+      document.getElementById("petLevelBadge").textContent = isSubscribed ? `المستوى ${petLevel}` : "المستوى 1 (أساسي)";
+      document.getElementById("petLevelProgress").style.width = `${progressPct}%`;
+
+      const moodEl = document.getElementById("petMoodEmoji");
+      const statusMsgEl = document.getElementById("petStatusMessage");
+      const nextHintEl = document.getElementById("petNextLevelHint");
+
+      if (!isSubscribed) {
+        moodEl.textContent = "😴";
+        statusMsgEl.textContent = "مرافقك نعسان في المستوى الأول! اطلب تفعيل الاشتراك لإيقاظه وتطويره للمستويات العليا.";
+        nextHintEl.textContent = "التطوير والملابس متاحة للمشتركين 👑";
+      } else if (isNeglected) {
+        moodEl.textContent = "😢";
+        statusMsgEl.textContent = "مرافقك حزين وجائع! أنجز مهمة اليوم لإطعامه واستعادة نشاطه.";
+        nextHintEl.textContent = `متبقي ${200 - (totalPts % 200)} نقطة للمستوى ${petLevel + 1}`;
+      } else {
+        moodEl.textContent = "😄";
+        statusMsgEl.textContent = "مرافقك سعيد ونشيط جداً! كل مهمة تنجزها تطعمه وترفع مستواه.";
+        nextHintEl.textContent = `متبقي ${200 - (totalPts % 200)} نقطة للمستوى ${petLevel + 1}`;
+      }
+
+      // إظهار الإكسسوار المرتدى
+      const accBadge = document.getElementById("petEquippedAcc");
+      const accObj = PET_ACCESSORIES.find(a => a.id === c.petAccessories);
+      if (isSubscribed && accObj) {
+        accBadge.textContent = accObj.icon;
+        accBadge.classList.remove("hidden");
+      } else {
+        accBadge.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".pet-choice-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pet === petKey);
+      });
+    }
+
+    async function selectPetBuddy(petType) {
+      const res = await callApi({
+        action: "updatePetConfig",
+        childId: currentUser.id,
+        petType: petType
+      });
+      showToast(res.message);
+      if (res.success) await refreshChildDashboard();
+    }
+
+    function renderPetAccessoriesStore(c, isSubscribed) {
+      const box = document.getElementById("petAccessoriesStoreList");
+      const ownedList = c.ownedAccessories ? c.ownedAccessories.split(",").map(s => s.trim()).filter(Boolean) : [];
+      box.innerHTML = PET_ACCESSORIES.map(acc => {
+        const isOwned = ownedList.includes(acc.id);
+        const isEquipped = c.petAccessories === acc.id;
+        return `
+          <div class="task-item" style="padding:10px;">
+            <div class="task-header">
+              <div class="task-title">${acc.icon} ${acc.name}</div>
+              <span class="points-badge">${isOwned ? "مملوك ✅" : acc.cost + " نقطة"}</span>
+            </div>
+            <div class="task-footer">
+              <span class="tag-once">${isEquipped ? "مرتدى حالياً ✨" : "إكسسوار للمرافق"}</span>
+              <button class="btn ${isOwned ? 'btn-secondary' : 'btn-primary'}" ${!isSubscribed || isEquipped ? 'disabled' : ''} onclick="buyOrEquipPetAcc('${acc.id}', '${acc.name}', ${acc.cost})">
+                ${isEquipped ? "مرتدى" : (isOwned ? "ارتداء 👕" : "شراء للمرافق")}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function buyOrEquipPetAcc(accId, accName, cost) {
+      const res = await callApi({
+        action: "buyPetAccessory",
+        childId: currentUser.id,
+        accId,
+        accName,
+        cost
+      });
+      showToast(res.message);
+      if (res.success) await refreshChildDashboard();
+    }
+
+    async function claimTreasureChest(days) {
+      if (!childDataCache || !childDataCache.isSubscribed) {
+        document.getElementById("storeLockedModal").classList.remove("hidden");
+        return;
+      }
+      const res = await callApi({
+        action: "openTreasureChest",
+        childId: currentUser.id,
+        chestDays: days
+      });
+      if (!res.success) {
+        showToast(res.message);
+        return;
+      }
+      document.getElementById("treasureRewardDesc").textContent = res.message;
+      document.getElementById("treasureChestModal").classList.remove("hidden");
+      await refreshChildDashboard();
+    }
+
+    function closeTreasureModal() {
+      document.getElementById("treasureChestModal").classList.add("hidden");
+    }
+
+    // تحديث واجهة بنك الادخار والحصالة (Feature 4)
+    function renderSavingsPiggyUI(c) {
+      const saved = Number(c.savingsPoints || 0);
+      const target = Number(c.savingsGoalTarget || 0);
+      const goalTitle = c.savingsGoalTitle || "لم يحدد بعد";
+      const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+      const remaining = target > 0 ? Math.max(0, target - saved) : 0;
+
+      document.getElementById("homeSavingsGoalTitle").textContent = goalTitle;
+      document.getElementById("homeSavingsGoalRatio").textContent = target > 0 ? `${saved} / ${target}` : `${saved} نقطة`;
+      document.getElementById("homeSavingsProgressBar").style.width = `${pct}%`;
+      document.getElementById("homeSavingsRemainingText").textContent = target > 0
+        ? (remaining === 0 ? "🎉 مبروك! حققت هدفك بالكامل!" : `متبقي ${remaining} نقطة لتحقيق حلمك (${pct}%)`)
+        : "اضغط هنا لتحديد هدفك الكبير (مثل دراجة أو لعبة) والادخار له!";
+
+      document.getElementById("savTabSpendPts").textContent = c.points;
+      document.getElementById("savTabSavedPts").textContent = saved;
+      document.getElementById("savGoalDisplayTitle").textContent = `الهدف الحالي: ${goalTitle}`;
+      document.getElementById("savGoalProgressBar").style.width = `${pct}%`;
+      document.getElementById("savGoalRemainingDetails").textContent = target > 0
+        ? `المدّخر: ${saved} من ${target} نقطة — متبقي ${remaining} نقطة لتحقيق الهدف!`
+        : "حدد هدفك بالأسفل لتبدأ رحلة الادخار!";
+
+      if (c.savingsGoalTitle) document.getElementById("savGoalTitleInput").value = c.savingsGoalTitle;
+      if (target > 0) document.getElementById("savGoalTargetInput").value = target;
+    }
+
+    async function handleSaveGoal() {
+      const goalTitle = document.getElementById("savGoalTitleInput").value.trim();
+      const goalTarget = Number(document.getElementById("savGoalTargetInput").value);
+      if (!goalTitle || !goalTarget || goalTarget < 50) {
+        return showToast("أدخل اسم الهدف وعدد نقاط لا يقل عن 50");
+      }
+      const res = await callApi({
+        action: "manageSavingsPiggy",
+        subAction: "setGoal",
+        childId: currentUser.id,
+        goalTitle,
+        goalTarget
+      });
+      showToast(res.message);
+      if (res.success) await refreshChildDashboard();
+    }
+
+    async function handleSavingsTransfer(subAction) {
+      const amount = Number(document.getElementById("savTransferAmount").value);
+      if (!amount || amount <= 0) return showToast("أدخل عدد نقاط صحيح");
+      const res = await callApi({
+        action: "manageSavingsPiggy",
+        subAction,
+        childId: currentUser.id,
+        amount
+      });
+      showToast(res.message);
+      if (res.success) {
+        document.getElementById("savTransferAmount").value = "";
+        await refreshChildDashboard();
+      }
     }
 
     function renderChildStore(rewards, currentPts) {
@@ -1781,7 +2525,7 @@
             </div>
             <div class="task-footer">
               <span class="${canAfford ? "tag-repeat" : "tag-once"}">
-                ${canAfford ? "نقاطك تكفي للشراء ✨" : "اجمع المزيد من النقاط"}
+                ${canAfford ? "نقاط الصرف تكفي للشراء ✨" : "اجمع المزيد من نقاط الصرف"}
               </span>
               <button class="btn btn-primary" ${canAfford ? "" : "disabled"} onclick="redeemStoreReward('${r.id}', this)">
                 استبدال 🎁
@@ -1819,6 +2563,7 @@
       }
     }
 
+    // الميزة 10: جميع طلبات إنجاز المهام مرة واحدة فقط في اليوم
     function renderChildTasks(tasks, todayStatus) {
       const container = document.getElementById("childTasksList");
       if (!tasks || !tasks.length) {
@@ -1828,10 +2573,10 @@
 
       container.innerHTML = tasks.map(t => {
         const doneToday = todayStatus && todayStatus[t.id];
-        const isLocked = !t.repeatable && !!doneToday;
+        const isLocked = !!doneToday;
         let btnLabel = "إنجاز";
         if (isLocked) {
-          btnLabel = doneToday === "Approved" ? "تم الإنجاز ✅" : "قيد المراجعة ⏳";
+          btnLabel = doneToday === "Approved" ? "تم الإنجاز اليوم ✅" : "قيد المراجعة ⏳";
         }
 
         return `
@@ -1841,10 +2586,8 @@
               <span class="points-badge">+${t.points} نقطة</span>
             </div>
             <div class="task-footer">
-              <span class="${t.repeatable ? "tag-repeat" : "tag-once"}">
-                ${t.repeatable ? "قابلة للتكرار في اليوم" : "مرة واحدة يومياً"}
-              </span>
-              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}', ${t.repeatable}, this)">
+              <span class="tag-once">مرة واحدة يومياً</span>
+              <button class="btn btn-primary" ${isLocked ? "disabled" : ""} onclick="submitTaskRequest('${t.id}', this)">
                 ${btnLabel}
               </button>
             </div>
@@ -1853,7 +2596,7 @@
       }).join("");
     }
 
-    async function submitTaskRequest(taskId, isRepeatable, btnEl) {
+    async function submitTaskRequest(taskId, btnEl) {
       if (btnEl) {
         if (btnEl.disabled) return;
         btnEl.disabled = true;
@@ -2063,7 +2806,7 @@
       renderParentSubscriptionUI(res);
 
       document.getElementById("familyChildrenCounter").textContent = `${(res.children || []).length} / ${res.maxChildren || 1}`;
-      document.getElementById("familyTasksCounter").textContent = `${res.familyTasksCount || 0} / ${res.maxFamilyTasks || 1}`;
+      document.getElementById("familyTasksCounter").textContent = `${res.familyTasksCount || 0} / ${res.maxFamilyTasks || 2}`;
       document.getElementById("familyRewardsCounter").textContent = `${(res.rewardsList || []).length} / 10`;
 
       // تحديث واجهة متجر المكافآت للأبوين حسب حالة الاشتراك
@@ -2117,7 +2860,7 @@
         badgeEl.textContent = res.subscriptionStatus === "Expired" ? "منتهي ⏳" : "مجاني";
         expiryEl.textContent = endDate
           ? `انتهت صلاحية الاشتراك بتاريخ: ${endDate}. اشترك الآن لاستعادة جميع الميزات.`
-          : "أنت حالياً على الباقة المجانية. اشترك في باقة الأبطال بلس لفتح جميع الميزات.";
+          : "أنت حالياً على الباقة المجانية (طفل واحد ومهمتين يوميتين). اشترك في باقة الأبطال بلس لفتح جميع الميزات.";
         subBtn.textContent = "👑 اشترك الآن عبر واتساب";
         freeBtn.textContent = "باقتك الحالية";
       }
@@ -2145,20 +2888,166 @@
         box.innerHTML = "<p style='color:#64748b;'>لم تقم بإضافة أي طفل بعد. أضف طفلك من النموذج بالأسفل.</p>";
         return;
       }
-      box.innerHTML = children.map(ch => `
-        <div class="task-item ${ch.isLocked ? "locked-item" : ""}">
-          <div class="task-header">
-            <div>
-              <b>${ch.avatar || "🦁"} ${ch.name}</b> <span style="font-size:12px; color:#64748b;">(@${ch.username})</span>
-              ${ch.isLocked ? `<span class="tag-locked">مقفل مؤقتاً 🔒</span>` : ""}
+      box.innerHTML = children.map(ch => {
+        const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
+        return `
+          <div class="task-item ${ch.isLocked ? "locked-item" : ""}">
+            <div class="task-header">
+              <div>
+                <b>${ch.avatar || "🦁"} ${ch.name}</b> <span style="font-size:12px; color:#64748b;">(@${ch.username})</span>
+                <div style="font-size:11px; color:#4338ca; font-weight:700;">${rank.title} | 🔥 التزام: ${ch.streakCount || 0} أيام</div>
+                ${ch.isLocked ? `<span class="tag-locked">مقفل مؤقتاً 🔒</span>` : ""}
+              </div>
+              <span class="points-badge">${ch.points} صرف | ${ch.savingsPoints || 0} حصالة</span>
             </div>
-            <span class="points-badge">${ch.points} نقطة</span>
+            <div style="font-size:13px; font-weight:700; color:#0369a1;">
+              الرصيد المالي: ${Number(ch.balance).toLocaleString()} دينار عراقي
+            </div>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <button class="btn btn-whatsapp" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openWeeklyReportModal('${ch.id}')">🏆 بطاقة الإنجاز الأسبوعي</button>
+              <button class="btn btn-danger" style="flex:1; padding:7px 10px; font-size:12px;" onclick="openDeductModal('${ch.id}')">⚖️ خصم نقاط تربوي</button>
+            </div>
           </div>
-          <div style="font-size:14px; font-weight:700; color:#0369a1;">
-            الرصيد المالي: ${Number(ch.balance).toLocaleString()} دينار عراقي
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    // الميزة 6: بطاقة الإنجاز الأسبوعي ومشاركتها عبر واتساب أو كصورة
+    function openWeeklyReportModal(childId) {
+      const ch = parentChildrenCache.find(c => String(c.id) === String(childId));
+      if (!ch) return;
+      activeReportChild = ch;
+      const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
+
+      document.getElementById("repChildAvatar").textContent = ch.avatar || "🦁";
+      document.getElementById("repChildName").textContent = ch.name;
+      document.getElementById("repChildRank").textContent = rank.title;
+      document.getElementById("repChildPoints").textContent = ch.totalEarnedPoints || ch.points;
+      document.getElementById("repChildStreak").textContent = ch.streakCount || 0;
+      document.getElementById("repTopHabit").textContent = ch.topWeeklyHabit || "الالتزام بالمهام اليومية";
+
+      document.getElementById("weeklyReportModal").classList.remove("hidden");
+    }
+
+    function closeWeeklyReportModal() {
+      document.getElementById("weeklyReportModal").classList.add("hidden");
+    }
+
+    function shareWeeklyReportWhatsapp() {
+      if (!activeReportChild) return;
+      const ch = activeReportChild;
+      const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
+      const msg = encodeURIComponent(
+        `🏆 *بطاقة فخر وإنجاز أسبوعي* 🏆\n\n` +
+        `${ch.avatar || "🦁"} البطل: *${ch.name}*\n` +
+        `🎖️ الرتبة: *${rank.title}*\n` +
+        `🌟 مجموع النقاط: *${ch.totalEarnedPoints || ch.points} نقطة*\n` +
+        `🔥 أيام الالتزام المتواصلة: *${ch.streakCount || 0} أيام*\n` +
+        `⭐ أكثر عادة التزم بها هذا الأسبوع: *${ch.topWeeklyHabit || "الالتزام بالمهام اليومية"}*\n\n` +
+        `فخورون بك جداً يا بطل! استمر في التميز 👏✨`
+      );
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function downloadWeeklyReportImage() {
+      if (!activeReportChild) return;
+      const ch = activeReportChild;
+      const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
+      const canvas = document.getElementById("weeklyReportCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 720, 520);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.55, "#1e3a8a");
+      grad.addColorStop(1, "#0d9488");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 520);
+
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, 684, 484);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 26px Cairo, sans-serif";
+      ctx.fillText("🏆 شهادة فخر وإنجاز أسبوعي 🏆", 360, 72);
+
+      ctx.font = "72px serif";
+      ctx.fillText(ch.avatar || "🦁", 360, 155);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px Cairo, sans-serif";
+      ctx.fillText(ch.name, 360, 212);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 22px Cairo, sans-serif";
+      ctx.fillText(rank.title, 360, 252);
+
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.fillRect(60, 280, 600, 185);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px Cairo, sans-serif";
+      ctx.fillText(`🌟 مجموع النقاط: ${ch.totalEarnedPoints || ch.points} نقطة`, 360, 326);
+      ctx.fillText(`🔥 أيام الالتزام المتواصلة: ${ch.streakCount || 0} أيام`, 360, 374);
+      ctx.fillText(`⭐ أكثر عادة التزم بها: ${ch.topWeeklyHabit || "الالتزام بالمهام"}`, 360, 424);
+
+      const link = document.createElement("a");
+      link.download = `بطاقة_انجاز_${ch.name}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("تم تحميل بطاقة الإنجاز كصورة أنيقة! يمكنك إرسالها الآن على واتساب 🖼️");
+    }
+
+    // الميزة 7: زر خصم النقاط التربوي (العواقب الهادئة)
+    function openDeductModal(childId) {
+      const ch = parentChildrenCache.find(c => String(c.id) === String(childId));
+      if (!ch) return;
+      document.getElementById("deductChildId").value = ch.id;
+      document.getElementById("deductChildLabel").textContent = `${ch.avatar || "🦁"} ${ch.name} (رصيده الحالي: ${ch.points} نقطة)`;
+      document.getElementById("deductPointsAmount").value = "";
+      document.getElementById("deductPointsReason").value = "";
+      document.getElementById("deductPointsModal").classList.remove("hidden");
+    }
+
+    function closeDeductModal() {
+      document.getElementById("deductPointsModal").classList.add("hidden");
+    }
+
+    function fillDeductPreset(pts, reason) {
+      document.getElementById("deductPointsAmount").value = pts;
+      document.getElementById("deductPointsReason").value = reason;
+    }
+
+    async function handleDeductPoints() {
+      const childId = document.getElementById("deductChildId").value;
+      const points = Number(document.getElementById("deductPointsAmount").value);
+      const reason = document.getElementById("deductPointsReason").value.trim();
+
+      if (!childId || !points || points <= 0 || !reason) {
+        return showToast("يرجى إدخال عدد النقاط وسبب التنبيه التربوي");
+      }
+
+      const btn = document.getElementById("confirmDeductBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري التنفيذ... ⏳";
+      try {
+        const res = await callApi({
+          action: "deductChildPoints",
+          parentId: currentUser.id,
+          childId,
+          points,
+          reason
+        });
+        showToast(res.message);
+        if (res.success) {
+          closeDeductModal();
+          await refreshParentDashboard();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تأكيد الخصم";
+      }
     }
 
     function renderParentChildEditor(children) {
@@ -2172,7 +3061,6 @@
         return;
       }
 
-      emptyMsg.classList.remove("hidden");
       emptyMsg.classList.add("hidden");
       container.classList.remove("hidden");
 
@@ -2346,11 +3234,33 @@
       }
     }
 
-    function fillPresetTask(title, points, repeatable) {
-      cancelEditTask();
-      document.getElementById("newTaskTitle").value = title;
-      document.getElementById("newTaskPoints").value = points;
-      document.getElementById("newTaskRepeatable").checked = repeatable;
+    // الميزة 5: اختيار تصنيف قوالب المهام وإضافتها بضغطة زر
+    function selectTaskCategory(catKey, btnEl) {
+      document.querySelectorAll("#taskTemplateCategories .cat-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const list = TASK_TEMPLATES_BY_CATEGORY[catKey] || [];
+      const chipsBox = document.getElementById("taskCategoryChips");
+      chipsBox.innerHTML = list.map(item => `
+        <button type="button" class="preset-chip" onclick="quickAddTemplateTask('${item.title.replace(/'/g, "\\'")}', ${item.points})">
+          ⚡ + ${item.title} (${item.points})
+        </button>
+      `).join("");
+    }
+
+    async function quickAddTemplateTask(title, points) {
+      if (!currentUser) return;
+      const res = await callApi({
+        action: "manageTaskMaster",
+        subAction: "add",
+        parentId: currentUser.id,
+        title,
+        points,
+        repeatable: false
+      });
+      showToast(res.message);
+      if (res.success) {
+        await refreshParentDashboard();
+      }
     }
 
     function startEditTask(taskId) {
@@ -2360,7 +3270,6 @@
       document.getElementById("editingTaskId").value = task.id;
       document.getElementById("newTaskTitle").value = task.title;
       document.getElementById("newTaskPoints").value = task.points;
-      document.getElementById("newTaskRepeatable").checked = !!task.repeatable;
 
       document.getElementById("taskFormHeading").textContent = "✏️ تعديل المهمة";
       document.getElementById("saveTaskBtn").textContent = "حفظ التعديلات";
@@ -2372,7 +3281,6 @@
       document.getElementById("editingTaskId").value = "";
       document.getElementById("newTaskTitle").value = "";
       document.getElementById("newTaskPoints").value = "";
-      document.getElementById("newTaskRepeatable").checked = false;
 
       document.getElementById("taskFormHeading").textContent = "📝 إضافة مهام العائلة";
       document.getElementById("saveTaskBtn").textContent = "إضافة المهمة";
@@ -2383,12 +3291,11 @@
       const editingId = document.getElementById("editingTaskId").value.trim();
       const title = document.getElementById("newTaskTitle").value.trim();
       const points = Number(document.getElementById("newTaskPoints").value);
-      const repeatable = document.getElementById("newTaskRepeatable").checked;
       if (!title || !points) return showToast("أدخل عنوان المهمة وعدد النقاط");
 
       const payload = editingId
-        ? { action: "manageTaskMaster", subAction: "edit", parentId: currentUser.id, taskId: editingId, title, points, repeatable }
-        : { action: "manageTaskMaster", subAction: "add", parentId: currentUser.id, title, points, repeatable };
+        ? { action: "manageTaskMaster", subAction: "edit", parentId: currentUser.id, taskId: editingId, title, points, repeatable: false }
+        : { action: "manageTaskMaster", subAction: "add", parentId: currentUser.id, title, points, repeatable: false };
 
       const res = await callApi(payload);
       showToast(res.message);
@@ -2409,9 +3316,7 @@
           <div class="task-header">
             <div>
               <div style="font-size:13px; font-weight:700;">${t.title} (${t.points} نقطة)</div>
-              <span class="${t.repeatable ? "tag-repeat" : "tag-once"}" style="font-size:11px;">
-                ${t.repeatable ? "أكثر من مرة باليوم" : "مرة واحدة باليوم"}
-              </span>
+              <span class="tag-once" style="font-size:11px;">مرة واحدة باليوم</span>
               ${t.isLocked ? `<span class="tag-locked" style="font-size:11px;">مقفلة لانتهاء الاشتراك 🔒</span>` : ""}
             </div>
             ${t.isFixed
@@ -2525,21 +3430,21 @@
     }
 
     // تحويل أي رقم عربي إلى إنجليزي تلقائياً في كامل التطبيق
-function toEnglishNumbers(val) {
-  return String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-}
-
-// مراقب تلقائي يحوّل الأرقام فور ظهورها أو تحديثها في الواجهة
-const numObserver = new MutationObserver(() => {
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-  let node;
-  while ((node = walker.nextNode())) {
-    if (/[٠-٩]/.test(node.nodeValue)) {
-      node.nodeValue = toEnglishNumbers(node.nodeValue);
+    function toEnglishNumbers(val) {
+      return String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
     }
-  }
-});
-numObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // مراقب تلقائي يحوّل الأرقام فور ظهورها أو تحديثها في الواجهة
+    const numObserver = new MutationObserver(() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (/[٠-٩]/.test(node.nodeValue)) {
+          node.nodeValue = toEnglishNumbers(node.nodeValue);
+        }
+      }
+    });
+    numObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   </script>
 </body>
 </html>
