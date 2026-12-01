@@ -41,9 +41,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
       background: var(--bg-child);
       color: var(--text-main);
       min-height: 100vh;
@@ -54,9 +62,11 @@
     }
 
     .container {
+      width: 100%;
       max-width: 640px;
       margin: 0 auto;
       padding: 16px 16px 96px;
+      overflow-x: hidden;
     }
 
     /* شاشة البداية - اختيار الحساب */
@@ -162,6 +172,9 @@
       padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .top-bar {
@@ -170,6 +183,8 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
+      max-width: 100%;
     }
 
     .user-pill {
@@ -182,6 +197,8 @@
       box-shadow: var(--shadow);
       font-weight: 700;
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .top-actions-row {
@@ -454,6 +471,10 @@
       gap: 14px;
     }
 
+    .pet-stage > div:last-child {
+      min-width: 0;
+    }
+
     .pet-avatar-box {
       position: relative;
       width: 82px;
@@ -507,7 +528,7 @@
 
     .pet-selector-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -585,6 +606,11 @@
       cursor: pointer;
       border: 3px solid #fde68a;
       transition: transform 0.18s ease;
+      max-width: 100%;
+    }
+
+    .store-hero-banner > div:first-child {
+      min-width: 0;
     }
 
     .store-hero-banner:active {
@@ -673,12 +699,20 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .task-header > div:first-child {
+      min-width: 0;
+      flex: 1;
     }
 
     .task-title {
       font-weight: 700;
       font-size: 15px;
       line-height: 1.5;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .points-badge {
@@ -779,11 +813,13 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
+      max-width: 100%;
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 8px 2px;
       z-index: 50;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
     }
@@ -796,12 +832,15 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 4px 2px;
       border-radius: 10px;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
     }
 
     .nav-btn.active.child-nav {
@@ -1076,6 +1115,41 @@
       border: 3px solid #fbbf24;
       margin-bottom: 14px;
       text-align: center;
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 12px 10px 92px;
+      }
+      .card {
+        padding: 14px 12px;
+      }
+      .pet-stage {
+        gap: 10px;
+      }
+      .pet-avatar-box {
+        width: 68px;
+        height: 68px;
+        font-size: 40px;
+      }
+      .pet-selector-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .store-hero-banner {
+        padding: 14px 12px;
+        gap: 10px;
+      }
+      .store-hero-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 36px;
+      }
+      .stat-value {
+        font-size: 20px;
+      }
+      .nav-btn {
+        font-size: 9.5px;
+      }
     }
   </style>
 </head>
