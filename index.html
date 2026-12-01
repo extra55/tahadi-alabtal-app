@@ -2992,11 +2992,34 @@
       ctx.fillText(`🔥 أيام الالتزام المتواصلة: ${ch.streakCount || 0} أيام`, 360, 374);
       ctx.fillText(`⭐ أكثر عادة التزم بها: ${ch.topWeeklyHabit || "الالتزام بالمهام"}`, 360, 424);
 
-      const link = document.createElement("a");
-      link.download = `بطاقة_انجاز_${ch.name}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      showToast("تم تحميل بطاقة الإنجاز كصورة أنيقة! يمكنك إرسالها الآن على واتساب 🖼️");
+      canvas.toBlob(async (blob) => {
+        const fileName = `بطاقة_انجاز_${ch.name}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: "بطاقة الإنجاز الأسبوعي"
+            });
+            showToast("تم تجهيز بطاقة الإنجاز كصورة أنيقة! يمكنك إرسالها أو حفظها الآن 🖼️");
+            return;
+          } catch (err) {
+            if (err.name === "AbortError") return;
+          }
+        }
+
+        const imgUrl = canvas.toDataURL("image/png");
+        const modal = document.createElement("div");
+        modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;";
+        modal.innerHTML = `
+          <p style="color:#fff;font-size:16px;margin-bottom:12px;font-family:Cairo,sans-serif;">اضغط مطولاً على الصورة بالأسفل واختر <b>حفظ الصورة</b></p>
+          <img src="${imgUrl}" style="max-width:92%;max-height:70vh;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.5);" />
+          <button onclick="this.parentElement.remove()" style="margin-top:16px;padding:10px 28px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-size:15px;font-family:Cairo,sans-serif;cursor:pointer;">إغلاق</button>
+        `;
+        document.body.appendChild(modal);
+        showToast("تم تجهيز بطاقة الإنجاز كصورة أنيقة! اضغط مطولاً عليها لحفظها 🖼️");
+      }, "image/png");
     }
 
     // الميزة 7: زر خصم النقاط التربوي (العواقب الهادئة)
