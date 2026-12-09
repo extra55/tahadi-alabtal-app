@@ -236,7 +236,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* شريط تنبيه انقطاع الإنترنت */
+    /* شريط تنبيه انقطاع الإنترنت والمزامنة */
     .offline-banner {
       background: #fef2f2;
       border: 1.5px solid #fca5a5;
@@ -250,6 +250,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-queue-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* مؤشر التحميل (Loading Overlay & Skeleton) */
@@ -1037,6 +1054,41 @@
       overflow-y: auto;
     }
 
+    /* جولة تعريفية تفاعلية (Onboarding) */
+    .onboarding-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .onboarding-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    .onboarding-dot.active {
+      width: 26px;
+      background: #ff6f00;
+    }
+
+    /* بطاقة تفعيل الإشعارات الفورية */
+    .notif-optin-bar {
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .status-pill {
       padding: 3px 10px;
       border-radius: 999px;
@@ -1262,6 +1314,27 @@
     <span>جاري التحميل ...</span>
   </div>
 
+  <!-- نافذة الجولة التعريفية التفاعلية (Onboarding - 3 خطوات) -->
+  <div id="onboardingModal" class="modal-backdrop hidden">
+    <div class="modal-card" onclick="event.stopPropagation()" style="background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);">
+      <div id="onboardingStepEmoji" style="font-size:62px; margin-bottom:8px;">🦁🚀</div>
+      <div style="font-size:12px; font-weight:800; color:#ea580c; margin-bottom:4px;" id="onboardingStepCounter">الخطوة 1 من 3</div>
+      <h3 id="onboardingStepTitle" style="margin:0 0 8px; color:#0f172a; font-size:20px;">مرحباً بكم في عالم الأبطال!</h3>
+      <p id="onboardingStepDesc" style="font-size:14px; line-height:1.75; color:#475569; margin:0 0 6px;">
+        تطبيق ذكي يجمع الأهل والأطفال في رحلة ممتعة لبناء العادات الإيجابية وتحويل الالتزام اليومي إلى إنجاز ومكافآت.
+      </p>
+      <div class="onboarding-dots">
+        <span class="onboarding-dot active" id="onbDot0"></span>
+        <span class="onboarding-dot" id="onbDot1"></span>
+        <span class="onboarding-dot" id="onbDot2"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-primary" style="flex:2;" id="onboardingNextBtn" onclick="nextOnboardingStep()">التالي ⬅️</button>
+        <button type="button" class="btn btn-ghost" style="flex:1;" onclick="finishOnboarding()">تخطي</button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة رسالة الميزات الحصرية للحساب المجاني -->
   <div id="storeLockedModal" class="modal-backdrop hidden" onclick="closeStoreLockedModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -1427,8 +1500,14 @@
   <div class="container">
     <!-- تنبيه وضع عدم الاتصال بالإنترنت -->
     <div id="offlineFallbackBanner" class="offline-banner hidden">
-      <span>📡 لا يوجد اتصال بالإنترنت — يتم عرض آخر بيانات محفوظة.</span>
+      <span>📡 لا يوجد اتصال بالإنترنت — يمكنك إرسال مهامك الآن وستتم المزامنة تلقائياً فور عودة الاتصال.</span>
       <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="manualRefreshActiveDashboard()">إعادة المحاولة</button>
+    </div>
+
+    <!-- شريط العمليات المعلقة للمزامنة التلقائية (Offline Sync Queue) -->
+    <div id="offlineSyncQueueBanner" class="sync-queue-banner hidden">
+      <span id="offlineSyncQueueText">🔄 لديك إنجازات محفوظة محلياً بانتظار عودة الإنترنت للمزامنة التلقائية...</span>
+      <button type="button" class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="syncOfflineQueue(false)">مزامنة الآن</button>
     </div>
 
     <!-- 1. شاشة البداية: اختيار نوع الحساب -->
@@ -1450,6 +1529,12 @@
           <span class="role-icon">👨‍👩‍👧‍👦🛡️</span>
           <span class="role-name">حساب الأبوين</span>
           <span class="role-desc">أدر حسابات الأطفال، وراجع المهام والمكافآت</span>
+        </button>
+      </div>
+
+      <div style="margin-top:4px;">
+        <button type="button" class="btn btn-ghost" style="font-size:12px; padding:7px 14px;" onclick="openOnboardingTour(true)">
+          💡 كيف يعمل التطبيق؟ (جولة سريعة في 3 خطوات)
         </button>
       </div>
     </div>
@@ -1520,10 +1605,17 @@
           <span id="childStreakPill" class="points-badge">🔥 0</span>
         </div>
         <div class="top-actions-row">
+          <button type="button" class="icon-action-btn" onclick="openOnboardingTour(true)" title="شرح التطبيق">💡</button>
           <button type="button" class="icon-action-btn" id="childSoundToggleBtn" onclick="toggleSoundEffects()" title="كتم/تفعيل الصوت">🔊</button>
           <button type="button" class="icon-action-btn" id="childRefreshBtn" onclick="manualRefreshActiveDashboard()" title="تحديث البيانات">🔄</button>
           <button class="btn btn-ghost" onclick="logout()">خروج</button>
         </div>
+      </div>
+
+      <!-- شريط تفعيل الإشعارات الفورية للطفل -->
+      <div id="childPushOptinBar" class="notif-optin-bar hidden">
+        <span style="font-size:12px; font-weight:700; color:#0369a1;">🔔 فعّل الإشعارات لتصلك تنبيهات المهام الجديدة والتشجيع فوراً!</span>
+        <button type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="requestAppNotificationPermission()">تفعيل الإشعارات</button>
       </div>
 
       <!-- تبويب الرئيسية -->
@@ -1813,11 +1905,18 @@
           <span id="parentFamilyCode" class="tag-once"></span>
         </div>
         <div class="top-actions-row">
+          <button type="button" class="icon-action-btn" onclick="openOnboardingTour(true)" title="شرح التطبيق">💡</button>
           <button type="button" class="icon-action-btn" id="parentSoundToggleBtn" onclick="toggleSoundEffects()" title="كتم/تفعيل الصوت">🔊</button>
           <button type="button" class="icon-action-btn" id="parentRefreshBtn" onclick="manualRefreshActiveDashboard()" title="تحديث البيانات">🔄</button>
           <button id="supportWhatsappBtn" class="btn btn-whatsapp hidden" style="padding:8px 10px;" onclick="openSupportWhatsapp()">💬</button>
           <button class="btn btn-ghost" style="padding:8px 12px;" onclick="logout()">خروج</button>
         </div>
+      </div>
+
+      <!-- شريط تفعيل الإشعارات الفورية للأبوين -->
+      <div id="parentPushOptinBar" class="notif-optin-bar hidden">
+        <span style="font-size:12px; font-weight:700; color:#0f766e;">🔔 فعّل الإشعارات ليصلك تنبيه فوري عند إنجاز أطفالك لمهامهم!</span>
+        <button type="button" class="btn btn-parent" style="padding:5px 12px; font-size:12px;" onclick="requestAppNotificationPermission()">تفعيل الإشعارات</button>
       </div>
 
       <!-- الرئيسية للأبوين -->
@@ -2176,6 +2275,9 @@
     const SOUND_MUTE_KEY = "tahadi_alabtal_sound_muted_v1";
     const CACHE_CHILD_DASH_PREFIX = "tahadi_alabtal_child_cache_";
     const CACHE_PARENT_DASH_PREFIX = "tahadi_alabtal_parent_cache_";
+    const OFFLINE_SYNC_QUEUE_KEY = "tahadi_alabtal_offline_queue_v1";
+    const ONBOARDING_SEEN_KEY = "tahadi_alabtal_onboarding_seen_v1";
+    const NOTIF_SEEN_SNAPSHOT_KEY = "tahadi_alabtal_notif_snapshot_v1";
     const PARENT_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 دقائق
 
     // الملصقات والإيموجي السريعة للدردشة
@@ -2235,6 +2337,25 @@
       ]
     };
 
+    // خطوات الجولة التعريفية التفاعلية (Onboarding)
+    const ONBOARDING_STEPS = [
+      {
+        emoji: "🦁🚀",
+        title: "1. مهام يومية ومرافق ذكي يكبر معك",
+        desc: "يحدد الأبوان المهام اليومية للأطفال (مثل الصلاة، المذاكرة، وترتيب الغرفة). كل مهمة ينجزها الطفل تطعم مرافقه الذكي وترفع مستواه!"
+      },
+      {
+        emoji: "🎁🏦",
+        title: "2. اجمع النقاط، ادّخر، أو اشترِ المكافآت",
+        desc: "عند موافقة الأهل تُضاف النقاط فوراً؛ يمكن للطفل استبدالها بامتيازات من المتجر أو ادخارها في الحصالة لتحقيق هدفه الكبير."
+      },
+      {
+        emoji: "🔔📡",
+        title: "3. يعمل حتى بدون إنترنت مع إشعارات فورية",
+        desc: "يمكن للطفل تسجيل إنجازاته حتى لو انقطع الإنترنت وستتم المزامنة تلقائياً عند عودة الشبكة، مع تنبيهات فورية للأهل والأطفال!"
+      }
+    ];
+
     let selectedRole = null;
     let currentUser = null;
     let childDataCache = null;
@@ -2253,6 +2374,385 @@
     let isParentPinVerified = false;
     let isSoundMuted = localStorage.getItem(SOUND_MUTE_KEY) === "true";
     let chatPollingTimer = null;
+    let backgroundNotifTimer = null;
+    let isSyncingOfflineQueue = false;
+    let currentOnboardingStep = 0;
+
+    // --- 1. جولة تعريفية تفاعلية (Onboarding) ---
+    function openOnboardingTour(forceOpen = false) {
+      if (!forceOpen) {
+        try {
+          if (localStorage.getItem(ONBOARDING_SEEN_KEY) === "true") return;
+        } catch (e) {}
+      }
+      currentOnboardingStep = 0;
+      renderOnboardingStep();
+      document.getElementById("onboardingModal").classList.remove("hidden");
+    }
+
+    function renderOnboardingStep() {
+      const step = ONBOARDING_STEPS[currentOnboardingStep] || ONBOARDING_STEPS[0];
+      document.getElementById("onboardingStepEmoji").textContent = step.emoji;
+      document.getElementById("onboardingStepCounter").textContent = `الخطوة ${currentOnboardingStep + 1} من ${ONBOARDING_STEPS.length}`;
+      document.getElementById("onboardingStepTitle").textContent = step.title;
+      document.getElementById("onboardingStepDesc").textContent = step.desc;
+
+      for (let i = 0; i < ONBOARDING_STEPS.length; i++) {
+        const dot = document.getElementById("onbDot" + i);
+        if (dot) dot.classList.toggle("active", i === currentOnboardingStep);
+      }
+
+      const nextBtn = document.getElementById("onboardingNextBtn");
+      if (nextBtn) {
+        nextBtn.textContent = currentOnboardingStep >= ONBOARDING_STEPS.length - 1 ? "ابدأ الآن! 🚀" : "التالي ⬅️";
+      }
+    }
+
+    function nextOnboardingStep() {
+      playSoundEffect("click");
+      if (currentOnboardingStep < ONBOARDING_STEPS.length - 1) {
+        currentOnboardingStep++;
+        renderOnboardingStep();
+      } else {
+        finishOnboarding();
+      }
+    }
+
+    function finishOnboarding() {
+      try { localStorage.setItem(ONBOARDING_SEEN_KEY, "true"); } catch (e) {}
+      document.getElementById("onboardingModal").classList.add("hidden");
+    }
+
+    // --- 2. نظام الإشعارات الفورية (Push / Local Web Notifications) ---
+    const NOTIF_ENABLED_LOCAL_KEY = "tahadi_alabtal_notif_enabled_v1";
+
+    function updateNotificationOptInBars(forcedStatus = null) {
+      const cBar = document.getElementById("childPushOptinBar");
+      const pBar = document.getElementById("parentPushOptinBar");
+      if (!("Notification" in window)) {
+        if (cBar) cBar.classList.add("hidden");
+        if (pBar) pBar.classList.add("hidden");
+        return;
+      }
+
+      const savedLocal = localStorage.getItem(NOTIF_ENABLED_LOCAL_KEY) === "true";
+      const perm = forcedStatus || Notification.permission;
+      const isEnabled = savedLocal && perm !== "denied";
+
+      [cBar, pBar].forEach(bar => {
+        if (!bar) return;
+        const textEl = bar.querySelector("span");
+        const btn = bar.querySelector("button");
+        if (btn) {
+          btn.disabled = false;
+          if (isEnabled) {
+            if (textEl) textEl.textContent = "🔔 الإشعارات الفورية مفعّلة حالياً";
+            btn.textContent = "إيقاف الإشعارات 🔕";
+            btn.style.background = "#64748b";
+            btn.style.color = "#fff";
+            btn.onclick = disableAppNotifications;
+          } else {
+            if (textEl) textEl.textContent = selectedRole === "parent"
+              ? "🔔 فعّل الإشعارات ليصلك تنبيه فوري عند إنجاز أطفالك لمهامهم!"
+              : "🔔 فعّل الإشعارات لتصلك تنبيهات المهام الجديدة والتشجيع فوراً!";
+            btn.textContent = "تفعيل الإشعارات";
+            btn.style.background = "";
+            btn.style.color = "";
+            btn.onclick = requestAppNotificationPermission;
+          }
+        }
+      });
+
+      if (cBar) cBar.classList.toggle("hidden", selectedRole !== "child");
+      if (pBar) pBar.classList.toggle("hidden", selectedRole !== "parent");
+    }
+
+    function disableAppNotifications() {
+      try { localStorage.removeItem(NOTIF_ENABLED_LOCAL_KEY); } catch (e) {}
+      updateNotificationOptInBars("default");
+      showToast("تم إيقاف الإشعارات داخل التطبيق 🔕");
+    }
+
+    async function requestAppNotificationPermission() {
+      if (!("Notification" in window)) {
+        return showToast("متصفحك الحالي لا يدعم الإشعارات الفورية");
+      }
+      try {
+        const result = await Notification.requestPermission();
+        if (result === "granted") {
+          try { localStorage.setItem(NOTIF_ENABLED_LOCAL_KEY, "true"); } catch (e) {}
+          updateNotificationOptInBars("granted");
+          playSoundEffect("task");
+          showToast("تم تفعيل الإشعارات الفورية بنجاح! 🔔✨");
+          sendSystemNotification("تحدي الأبطال ⭐", "تم تفعيل الإشعارات الفورية بنجاح! ستصلك التنبيهات أولاً بأول.");
+        } else if (result === "denied") {
+          try { localStorage.removeItem(NOTIF_ENABLED_LOCAL_KEY); } catch (e) {}
+          updateNotificationOptInBars("denied");
+          showToast("تم رفض إذن الإشعارات من المتصفح");
+        } else {
+          updateNotificationOptInBars(result);
+        }
+      } catch (e) {
+        showToast("تعذر طلب إذن الإشعارات");
+         }
+    }
+
+    function sendSystemNotification(title, body) {
+      if (localStorage.getItem(NOTIF_ENABLED_LOCAL_KEY) !== "true") return;
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then(reg => {
+            reg.showNotification(title, {
+              body,
+              icon: "icon-512.png",
+              badge: "icon-512.png",
+              dir: "rtl",
+              lang: "ar"
+            });
+          }).catch(() => {
+            new Notification(title, { body, icon: "icon-512.png" });
+          });
+        } else {
+          new Notification(title, { body, icon: "icon-512.png" });
+        }
+      } catch (e) {}
+    }
+
+    function checkAndTriggerSmartNotifications(role, data) {
+      if (!currentUser || !data) return;
+      const snapKey = `${NOTIF_SEEN_SNAPSHOT_KEY}_${role}_${currentUser.id}`;
+      let prevSnap = null;
+      try {
+        const raw = localStorage.getItem(snapKey);
+        if (raw) prevSnap = JSON.parse(raw);
+      } catch (e) {}
+
+      if (role === "child") {
+        const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+        const txs = Array.isArray(data.transactions) ? data.transactions : [];
+        const currentTaskIds = tasks.map(t => String(t.id));
+        const deductTxs = txs.filter(tr => Number(tr.pointsChange || 0) < 0);
+        const approvedTxs = txs.filter(tr => String(tr.status) === "Approved" && Number(tr.pointsChange || 0) > 0);
+
+        if (prevSnap) {
+          // 1) مهمة جديدة أضيفت للطفل
+          const newTasks = tasks.filter(t => !prevSnap.taskIds.includes(String(t.id)));
+          if (newTasks.length > 0) {
+            const firstTitle = newTasks[0].title;
+            playSoundEffect("task");
+            showToast(`⭐ مهمة جديدة بانتظارك: ${firstTitle}`);
+            sendSystemNotification("مهمة جديدة يا بطل! ⭐", `أضاف الأهل مهمة: "${firstTitle}" (+${newTasks[0].points} نقطة)`);
+          }
+
+          // 2) تنبيه هادئ (خصم نقاط تربوي)
+          if (deductTxs.length > prevSnap.deductCount) {
+            const latestDeduct = deductTxs[0];
+            showToast(`⚖️ تنبيه هادئ من الأهل: ${latestDeduct.details}`);
+            sendSystemNotification("تنبيه هادئ من الأهل ⚖️", latestDeduct.details || "يرجى الانتباه للسلوك والمهام.");
+          }
+
+          // 3) موافقة الأهل على إنجاز مهمة
+          if (approvedTxs.length > prevSnap.approvedCount && newTasks.length === 0) {
+            const latestApp = approvedTxs[0];
+            playSoundEffect("reward");
+            showToast(`🎉 تمت الموافقة على إنجازك! (+${latestApp.pointsChange} نقطة)`);
+            sendSystemNotification("أحسنت يا بطل! 🎉", `وافق الأهل على إنجازك وأضيفت +${latestApp.pointsChange} نقطة لرصيدك!`);
+          }
+        }
+
+        try {
+          localStorage.setItem(snapKey, JSON.stringify({
+            taskIds: currentTaskIds,
+            deductCount: deductTxs.length,
+            approvedCount: approvedTxs.length
+          }));
+        } catch (e) {}
+      } else if (role === "parent") {
+        const pending = Array.isArray(data.pendingTasks) ? data.pendingTasks : [];
+        const currentReqIds = pending.map(p => String(p.reqId));
+
+        if (prevSnap) {
+          const newReqs = pending.filter(p => !prevSnap.reqIds.includes(String(p.reqId)));
+          if (newReqs.length > 0) {
+            const latest = newReqs[0];
+            playSoundEffect("task");
+            showToast(`🔔 أنجز ${latest.childName}: "${latest.taskTitle}" ويطلب المراجعة!`);
+            sendSystemNotification(
+              `طلب مراجعة مهمة من ${latest.childName} ✅`,
+              `أنجز "${latest.taskTitle}" (+${latest.points} نقطة) وبانتظار موافقتك.`
+            );
+          }
+        }
+
+        try {
+          localStorage.setItem(snapKey, JSON.stringify({
+            reqIds: currentReqIds
+          }));
+        } catch (e) {}
+      }
+    }
+
+    function startBackgroundNotificationPolling() {
+      stopBackgroundNotificationPolling();
+      backgroundNotifTimer = setInterval(async () => {
+        if (!currentUser || !navigator.onLine || document.hidden) return;
+        try {
+          if (selectedRole === "child") {
+            const res = await callApi({ action: "getChildDashboard", childId: currentUser.id }, true);
+            if (res && res.success) {
+              try { localStorage.setItem(CACHE_CHILD_DASH_PREFIX + currentUser.id, JSON.stringify(res)); } catch (e) {}
+              applyChildDashboardData(res);
+            }
+          } else if (selectedRole === "parent") {
+            const res = await callApi({ action: "getParentDashboard", parentId: currentUser.id }, true);
+            if (res && res.success) {
+              try { localStorage.setItem(CACHE_PARENT_DASH_PREFIX + currentUser.id, JSON.stringify(res)); } catch (e) {}
+              applyParentDashboardData(res);
+            }
+          }
+        } catch (e) {}
+      }, 30000); // فحص هادئ كل 30 ثانية للتنبيهات الفورية
+    }
+
+    function stopBackgroundNotificationPolling() {
+      if (backgroundNotifTimer) {
+        clearInterval(backgroundNotifTimer);
+        backgroundNotifTimer = null;
+      }
+    }
+
+    // --- 3. طابور العمل بدون إنترنت والمزامنة التلقائية (Offline Sync Queue) ---
+    function getOfflineQueue() {
+      try {
+        const raw = localStorage.getItem(OFFLINE_SYNC_QUEUE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOfflineQueue(queue) {
+      try {
+        localStorage.setItem(OFFLINE_SYNC_QUEUE_KEY, JSON.stringify(queue));
+      } catch (e) {}
+      updateOfflineQueueBanner();
+    }
+
+    function enqueueOfflineAction(actionPayload, label) {
+      const queue = getOfflineQueue();
+      // منع تكرار نفس المهمة في نفس اليوم داخل الطابور المحلي
+      if (actionPayload.action === "submitTask") {
+        const exists = queue.some(item =>
+          item.payload &&
+          item.payload.action === "submitTask" &&
+          String(item.payload.childId) === String(actionPayload.childId) &&
+          String(item.payload.taskId) === String(actionPayload.taskId)
+        );
+        if (exists) return false;
+      }
+      queue.push({
+        id: "off_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        payload: actionPayload,
+        label: label || "عملية معلقة",
+        queuedAt: new Date().toISOString()
+      });
+      saveOfflineQueue(queue);
+      return true;
+    }
+
+    function updateOfflineQueueBanner() {
+      const banner = document.getElementById("offlineSyncQueueBanner");
+      const textEl = document.getElementById("offlineSyncQueueText");
+      if (!banner || !textEl) return;
+      const queue = getOfflineQueue();
+      if (!queue.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      textEl.textContent = navigator.onLine
+        ? `🔄 لديك (${formatNumber(queue.length)}) إنجاز محفوظ محلياً — جاري المزامنة مع السحابة...`
+        : `💾 تم حفظ (${formatNumber(queue.length)}) إنجاز محلياً بدون إنترنت — ستتم المزامنة تلقائياً فور عودة الاتصال.`;
+    }
+
+    async function syncOfflineQueue(silent = true) {
+      if (isSyncingOfflineQueue || !navigator.onLine) return;
+      const queue = getOfflineQueue();
+      if (!queue.length) {
+        updateOfflineQueueBanner();
+        return;
+      }
+
+      isSyncingOfflineQueue = true;
+      updateOfflineQueueBanner();
+      let syncedCount = 0;
+      const remaining = [];
+
+      for (let i = 0; i < queue.length; i++) {
+        const item = queue[i];
+        try {
+          const res = await callApi(item.payload, true);
+          if (res && (res.success || res.message)) {
+            syncedCount++;
+          } else {
+            remaining.push(item);
+          }
+        } catch (err) {
+          remaining.push(item);
+          // إذا انقطع الإنترنت أثناء المزامنة نحتفظ بباقي العناصر
+          for (let j = i + 1; j < queue.length; j++) {
+            remaining.push(queue[j]);
+          }
+          break;
+        }
+      }
+
+      saveOfflineQueue(remaining);
+      isSyncingOfflineQueue = false;
+
+      if (syncedCount > 0) {
+        playSoundEffect("task");
+        showToast(`✅ تمت مزامنة (${formatNumber(syncedCount)}) إنجاز بنجاح بعد عودة الإنترنت!`);
+        if (currentUser && selectedRole === "child") {
+          await refreshChildDashboard();
+        } else if (currentUser && selectedRole === "parent") {
+          await refreshParentDashboard();
+        }
+      } else if (!silent && remaining.length > 0) {
+        showToast("تعذر إتمام المزامنة حالياً، سيتم المحاولة تلقائياً عند استقرار الشبكة");
+      }
+    }
+
+    function mergeOfflineQueuedTasksIntoChildData(res) {
+      if (!res || !res.child) return res;
+      const queue = getOfflineQueue().filter(item =>
+        item.payload &&
+        item.payload.action === "submitTask" &&
+        String(item.payload.childId) === String(res.child.id)
+      );
+      if (!queue.length) return res;
+
+      const cloned = JSON.parse(JSON.stringify(res));
+      cloned.todayStatus = cloned.todayStatus || {};
+      cloned.pendingTaskRequests = Array.isArray(cloned.pendingTaskRequests) ? cloned.pendingTaskRequests : [];
+
+      queue.forEach(item => {
+        const tId = String(item.payload.taskId);
+        if (!cloned.todayStatus[tId]) {
+          cloned.todayStatus[tId] = "PendingOffline";
+          const taskObj = (cloned.tasks || []).find(t => String(t.id) === tId);
+          cloned.pendingTaskRequests.unshift({
+            reqId: item.id,
+            taskTitle: (taskObj ? taskObj.title : item.label) + " (محفوظ محلياً للمزامنة 📡)",
+            points: taskObj ? taskObj.points : 0,
+            date: item.queuedAt.slice(0, 16).replace("T", " ")
+          });
+        }
+      });
+      return cloned;
+    }
 
     // دالة الحماية من XSS لتنظيف النصوص قبل إدراجها في innerHTML
     function escapeHTML(str) {
@@ -2352,17 +2852,19 @@
       if (banner) {
         banner.classList.toggle("hidden", !isOffline);
       }
+      updateOfflineQueueBanner();
     }
 
-    window.addEventListener("online", () => {
+    window.addEventListener("online", async () => {
       updateOfflineBannerState(false);
-      showToast("عادت الشبكة! جاري تحديث البيانات... 🌐");
-      manualRefreshActiveDashboard();
+      showToast("عادت الشبكة! جاري مزامنة البيانات... 🌐");
+      await syncOfflineQueue(true);
+      await manualRefreshActiveDashboard();
     });
 
     window.addEventListener("offline", () => {
       updateOfflineBannerState(true);
-      showToast("انقطع الاتصال بالإنترنت — وضع العرض دون اتصال 📡");
+      showToast("انقطع الاتصال بالإنترنت — يمكنك إرسال مهامك وستتم المزامنة تلقائياً عند عودة الشبكة 📡");
     });
 
     function setLoadingState(isLoading) {
@@ -2377,6 +2879,9 @@
     async function manualRefreshActiveDashboard() {
       playSoundEffect("click");
       if (!currentUser) return;
+      if (navigator.onLine) {
+        await syncOfflineQueue(true);
+      }
       if (selectedRole === "child") {
         if (currentViewState.tab === "chat") {
           await refreshFamilyChat(false);
@@ -2420,6 +2925,7 @@
     function translateStatusArabic(status) {
       const s = String(status || "").trim();
       if (s === "Pending") return "قيد المراجعة";
+      if (s === "PendingOffline") return "محفوظ للمزامنة 📡";
       if (s === "Approved") return "تمت الموافقة";
       if (s === "Rejected") return "مرفوض";
       return s;
@@ -2478,10 +2984,15 @@
       if (document.hidden) {
         recordParentHiddenTime();
         stopChatPolling();
+        stopBackgroundNotificationPolling();
       } else {
         checkParentIdleExpiry();
-        if (currentUser && currentViewState.tab === "chat") {
-          startChatPolling();
+        if (currentUser) {
+          startBackgroundNotificationPolling();
+          if (navigator.onLine) syncOfflineQueue(true);
+          if (currentViewState.tab === "chat") {
+            startChatPolling();
+          }
         }
       }
     });
@@ -2562,6 +3073,7 @@
     window.addEventListener("load", async () => {
       updateSoundButtonsUI();
       updateOfflineBannerState(false);
+      updateOfflineQueueBanner();
       renderChatStickerBars();
       selectTaskCategory("prayer", document.querySelector("#taskTemplateCategories .cat-tab-btn"));
       try {
@@ -2580,6 +3092,7 @@
                   clearAppState();
                   history.replaceState({ view: "gate", role: null, tab: "home" }, "");
                   showToast("تم تسجيل الخروج تلقائياً من حساب الأبوين لمرور 5 دقائق لحماية الحساب 🔒");
+                  openOnboardingTour(false);
                   return;
                 }
                 localStorage.removeItem(PARENT_HIDDEN_AT_KEY);
@@ -2592,12 +3105,16 @@
 
             document.getElementById("gateScreen").classList.add("hidden");
             document.getElementById("loginScreen").classList.add("hidden");
+            updateNotificationOptInBars();
+            startBackgroundNotificationPolling();
+            if (navigator.onLine) await syncOfflineQueue(true);
 
             if (selectedRole === "child") {
               document.body.classList.remove("parent-mode");
               document.getElementById("childApp").classList.remove("hidden");
               switchChildTab(targetTab, true);
               history.replaceState({ view: "child", role: "child", tab: targetTab }, "");
+              openOnboardingTour(false);
               await refreshChildDashboard();
               return;
             } else if (selectedRole === "parent") {
@@ -2610,6 +3127,7 @@
               switchParentTab(targetTab, true);
               history.replaceState({ view: "parent", role: "parent", tab: targetTab }, "");
               checkAndPromptParentPin();
+              openOnboardingTour(false);
               await refreshParentDashboard();
               return;
             }
@@ -2619,10 +3137,12 @@
         if (savedView && savedView.view === "login" && savedView.role) {
           openLogin(savedView.role, true);
           history.replaceState({ view: "login", role: savedView.role, tab: "home" }, "");
+          openOnboardingTour(false);
           return;
         }
 
         history.replaceState({ view: "gate", role: null, tab: "home" }, "");
+        openOnboardingTour(false);
       } catch (e) {
         try {
           history.replaceState({ view: "gate", role: null, tab: "home" }, "");
@@ -2634,7 +3154,7 @@
       const openModals = [
         "logoutConfirmModal", "storeLockedModal", "treasureChestModal",
         "weeklyReportModal", "deductPointsModal", "forgotParentPassModal",
-        "deleteChildConfirmModal"
+        "deleteChildConfirmModal", "onboardingModal"
       ];
       for (const mId of openModals) {
         const mEl = document.getElementById(mId);
@@ -2804,6 +3324,7 @@
 
     function performLogout() {
       stopChatPolling();
+      stopBackgroundNotificationPolling();
       currentUser = null;
       selectedRole = null;
       childDataCache = null;
@@ -2814,6 +3335,7 @@
       isParentPinVerified = false;
       clearAppState();
       updateSupportButtonUI(false, "");
+      updateNotificationOptInBars();
       cancelEditTask();
       document.getElementById("childApp").classList.add("hidden");
       document.getElementById("parentApp").classList.add("hidden");
@@ -2838,10 +3360,13 @@
         isParentPinVerified = true;
         try { localStorage.removeItem(PARENT_HIDDEN_AT_KEY); } catch (e) {}
         document.getElementById("loginScreen").classList.add("hidden");
+        updateNotificationOptInBars();
+        startBackgroundNotificationPolling();
 
         if (selectedRole === "child") {
           document.getElementById("childApp").classList.remove("hidden");
           switchChildTab("home");
+          openOnboardingTour(false);
           await refreshChildDashboard();
         } else {
           document.getElementById("parentApp").classList.remove("hidden");
@@ -2850,6 +3375,7 @@
           document.getElementById("parentNewUser").value = currentUser.username;
           updateSupportButtonUI(currentUser.isSubscribed, currentUser.supportWhatsapp);
           switchParentTab("home");
+          openOnboardingTour(false);
           await refreshParentDashboard();
         }
       } catch (e) {
@@ -3166,7 +3692,8 @@
       document.getElementById("storeLockedModal").classList.add("hidden");
     }
 
-    function applyChildDashboardData(res) {
+    function applyChildDashboardData(rawRes) {
+      const res = mergeOfflineQueuedTasksIntoChildData(rawRes);
       childDataCache = res;
       const c = res.child;
       document.getElementById("childNameDisplay").textContent = c.name;
@@ -3279,6 +3806,7 @@
           return;
         }
         try { localStorage.setItem(cacheKey, JSON.stringify(res)); } catch (e) {}
+        checkAndTriggerSmartNotifications("child", res);
         applyChildDashboardData(res);
       } catch (err) {
         updateOfflineBannerState(true);
@@ -3576,7 +4104,9 @@
         const isLocked = !!doneToday;
         let btnLabel = "إنجاز";
         if (isLocked) {
-          btnLabel = doneToday === "Approved" ? "تم الإنجاز اليوم ✅" : "قيد المراجعة ⏳";
+          if (doneToday === "Approved") btnLabel = "تم الإنجاز اليوم ✅";
+          else if (doneToday === "PendingOffline") btnLabel = "محفوظ للمزامنة 📡";
+          else btnLabel = "قيد المراجعة ⏳";
         }
 
         return `
@@ -3602,13 +4132,31 @@
         btnEl.disabled = true;
         btnEl.textContent = "جاري الإرسال... ⏳";
       }
+      const payload = {
+        action: "submitTask",
+        childId: currentUser.id,
+        childName: currentUser.name,
+        taskId
+      };
+      const taskObj = childDataCache && Array.isArray(childDataCache.tasks)
+        ? childDataCache.tasks.find(t => String(t.id) === String(taskId))
+        : null;
+      const taskTitle = taskObj ? taskObj.title : "مهمة يومية";
+
+      // إذا كان الجهاز بدون إنترنت نحفظ الإنجاز محلياً للمزامنة التلقائية
+      if (!navigator.onLine) {
+        const added = enqueueOfflineAction(payload, taskTitle);
+        playSoundEffect("task");
+        showToast(added
+          ? "💾 تم حفظ إنجازك محلياً بدون إنترنت! ستتم المزامنة تلقائياً فور عودة الاتصال."
+          : "هذا الإنجاز محفوظ مسبقاً بانتظار عودة الإنترنت 📡"
+        );
+        if (childDataCache) applyChildDashboardData(childDataCache);
+        return;
+      }
+
       try {
-        const res = await callApi({
-          action: "submitTask",
-          childId: currentUser.id,
-          childName: currentUser.name,
-          taskId
-        });
+        const res = await callApi(payload);
         showToast(res.message);
         if (res.success) {
           playSoundEffect("task");
@@ -3618,11 +4166,14 @@
           btnEl.textContent = "إنجاز";
         }
       } catch (e) {
-        showToast("تعذر الاتصال بالخادم، حاول مرة أخرى");
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = "إنجاز";
-        }
+        // في حال فشل الشبكة فجأة أثناء الإرسال ننقله لطابور المزامنة التلقائية
+        const added = enqueueOfflineAction(payload, taskTitle);
+        playSoundEffect("task");
+        showToast(added
+          ? "💾 انقطع الإنترنت! تم حفظ إنجازك محلياً وستتم مزامنته تلقائياً عند عودة الشبكة."
+          : "هذا الإنجاز محفوظ مسبقاً للمزامنة التلقائية 📡"
+        );
+        if (childDataCache) applyChildDashboardData(childDataCache);
       }
     }
 
@@ -3828,6 +4379,7 @@
         const res = await callApi({ action: "getParentDashboard", parentId: currentUser.id });
         if (!res.success) return;
         try { localStorage.setItem(cacheKey, JSON.stringify(res)); } catch (e) {}
+        checkAndTriggerSmartNotifications("parent", res);
         applyParentDashboardData(res);
       } catch (err) {
         updateOfflineBannerState(true);
@@ -3919,8 +4471,10 @@
       const uName = currentUser && currentUser.username ? currentUser.username : "";
       const priceText = formatNumber(currentSubscriptionPrice || 3000);
       const msg = encodeURIComponent(
-        `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.\n` +
-        `اسم الحساب: ${uName}\n` +
+        `مرحباً، أرغب بالاشتراك في باقة الأبطال بلس (VIP) بقيمة ${priceText} دينار شهرياً.
+` +
+        `اسم الحساب: ${uName}
+` +
         `كود العائلة: ${famCode}`
       );
       window.open(`https://wa.me/${cleanNum}?text=${msg}`, "_blank");
@@ -3980,12 +4534,20 @@
       const ch = activeReportChild;
       const rank = computeChildRank(ch.totalEarnedPoints || ch.points);
       const msg = encodeURIComponent(
-        `🏆 *بطاقة فخر وإنجاز أسبوعي* 🏆\n\n` +
-        `${ch.avatar || "🦁"} البطل: *${ch.name}*\n` +
-        `🎖️ الرتبة: *${rank.title}*\n` +
-        `🌟 مجموع النقاط: *${formatNumber(ch.totalEarnedPoints || ch.points)} نقطة*\n` +
-        `🔥 أيام الالتزام المتواصلة: *${ch.streakCount || 0} أيام*\n` +
-        `⭐ أكثر عادة التزم بها هذا الأسبوع: *${ch.topWeeklyHabit || "الالتزام بالمهام اليومية"}*\n\n` +
+        `🏆 *بطاقة فخر وإنجاز أسبوعي* 🏆
+
+` +
+        `${ch.avatar || "🦁"} البطل: *${ch.name}*
+` +
+        `🎖️ الرتبة: *${rank.title}*
+` +
+        `🌟 مجموع النقاط: *${formatNumber(ch.totalEarnedPoints || ch.points)} نقطة*
+` +
+        `🔥 أيام الالتزام المتواصلة: *${ch.streakCount || 0} أيام*
+` +
+        `⭐ أكثر عادة التزم بها هذا الأسبوع: *${ch.topWeeklyHabit || "الالتزام بالمهام اليومية"}*
+
+` +
         `فخورون بك جداً يا بطل! استمر في التميز 👏✨`
       );
       window.open(`https://wa.me/?text=${msg}`, "_blank");
